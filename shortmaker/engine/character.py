@@ -289,7 +289,7 @@ def draw_head(img, cx, cy, k, state, expr=None, S=1):
     return p
 
 
-def draw_bust(img, cx, cy, k, state, expr=None, S=1):
+def draw_bust(img, cx, cy, k, state, expr=None, S=1, head=True):
     """Neck + torso + head. (cx,cy) is the head center."""
     pal = PAL[state]
     p = Pen(img, cx, cy, k, S)
@@ -331,4 +331,5 @@ def draw_bust(img, cx, cy, k, state, expr=None, S=1):
             p.ell(c, rx, ry, (128, 86, 44), None, 0)  # stains
         p.poly([(-150, 600), (-132, 590), (-122, 604), (-140, 616)], (226, 196, 130), None, 0)  # crumb
         p.line([(-300, 280), (-250, 250)], (120, 140, 120, 120), 6, smooth=False)
-    draw_head(img, cx, cy, k, state, expr, S)
+    if head:
+        draw_head(img, cx, cy, k, state, expr, S)

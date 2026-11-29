@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
-"""shortmaker: build a vertical short from a story module.
+"""shortmaker: build a vertical short from a story module (free, local tools only).
 
-  python3 build.py stories/story_001.py                 # full video -> output/<story>.mp4
-  python3 build.py stories/story_001.py --stills 0.1,3.5  # preview stills -> build/stills/
-  python3 build.py stories/story_001.py --audio-only      # voices + mix only
+  python3 build.py stories/story_002.py                 # full video -> output/<story>.mp4
+  python3 build.py stories/story_002.py --stills 0.1,3.5  # preview stills -> build/<story>/stills/
+  python3 build.py stories/story_002.py --audio-only      # voices + mix only
 """
-import argparse, importlib.util, json, os, re, subprocess, sys, wave
+import argparse, importlib.util, json, os, re, subprocess, sys
 from multiprocessing import Pool
 import numpy as np
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
-from engine import audio, draw  # noqa
-from engine.draw import ease_out, ease_back, clamp  # noqa
+from engine import audio, draw, sprites  # noqa
+from engine.draw import ease_out, ease_back, W  # noqa
 
 FPS = 30
+SPEEDS = [1.15, 1.2, 1.27, 1.35, 1.45]     # fast but natural; first one that fits the slot wins
 
 
 def load_story(path):
@@ -27,94 +28,102 @@ def load_story(path):
 # ------------------------------------------------------------------ voices + caption timing
 def make_voices(story, bdir):
     os.makedirs(os.path.join(bdir, "tts"), exist_ok=True)
-    clips, caps = [], []
+    default = getattr(story, "VOICE", {})
+    clips, caps, cues = [], [], {}
     for n in story.NARRATION:
         wav = os.path.join(bdir, "tts", n["id"] + ".wav")
-        if n["voice"] == "piper":
-            audio.tts_piper(n["text"], wav, n.get("ls", 1.0))
-        else:
-            audio.tts_espeak(n["text"], wav, n.get("pitch", 88), n.get("speed", 150))
-        x = audio.read_wav(wav)
-        a, b = audio.speech_region(x)
-        if n["voice"] == "espeak":  # squeaky tiny-moth pitch (resample up 1.18x)
-            from scipy import signal
-            x = signal.resample_poly(x, 100, 118).astype(np.float32)
-            a, b = a / 1.18, b / 1.18
-        clips.append((x, n["start"], n["gain"]))
-        n["_dur"] = len(x) / audio.SR
+        kind = n.get("voice", default.get("voice", "kokoro"))
+        used = None
+        for sp in (SPEEDS if "max_end" in n else SPEEDS[:1]):
+            if kind in ("kokoro", "am_adam"):
+                audio.tts_kokoro(n["text"], wav, n.get("voice_name", "am_adam"), sp)
+            else:
+                raise SystemExit(f"voice engine '{kind}' not enabled in this build")
+            x = audio.read_wav(wav)
+            a, b = audio.speech_region(x)
+            used = sp
+            if "max_end" not in n or n["start"] + b <= n["max_end"]:
+                break
+        clips.append((x, n["start"], n.get("gain", 1.0)))
         n["_voiced"] = (n["start"] + a, n["start"] + b)
-        print(f"  {n['id']:4s} {n['start']:5.2f}s -> {n['start'] + b:5.2f}s  ({len(n['text'].split())} words)")
-        caps += word_chunks(n)
-    for (x, s, g), n in zip(clips, story.NARRATION):
-        nxt = [m for m in story.NARRATION if m["start"] > n["start"]]
-        if nxt and n["_voiced"][1] > nxt[0]["start"] + 0.05:
-            print(f"  WARNING: {n['id']} overlaps the next line")
-    return clips, caps
+        wc = len(n["text"].split())
+        print(f"  {n['id']:3s} speed {used:.2f}  {n['start']:5.2f}s -> {n['start'] + b:5.2f}s  {wc:2d} words  {wc / (b - a):.1f} w/s")
+        chunks, wt = word_chunks(n)
+        caps += chunks
+        for i, tw in enumerate(wt):
+            cues[f"{n['id']}:{i}"] = tw
+    for n, m in zip(story.NARRATION, story.NARRATION[1:]):
+        if n["_voiced"][1] > m["start"] + 0.05:
+            print(f"  WARNING: {n['id']} overlaps {m['id']}")
+    return clips, caps, cues
 
 
-def word_chunks(n, max_words=4):
+def word_chunks(n, max_words=3):
     words = n["text"].split()
     a, b = n["_voiced"]
     w = [len(re.sub(r"\W", "", x)) + 1.5 + (3 if x[-1] in ",.:;!?" else 0) for x in words]
-    tot = sum(w)
-    t, times = a, []
+    tot, t, times = sum(w), a, []
     for x, wi in zip(words, w):
         d = (b - a) * wi / tot
         times.append((t, t + d))
         t += d
-    # split into sentences, then <= max_words chunks
-    chunks, cur = [], []
+    # split into chunks of <= max_words, breaking at sentence ends
+    sent, cur = [], []
     for i, x in enumerate(words):
         cur.append(i)
-        if x[-1] in ".!?" or len(cur) == max_words:
-            chunks.append(cur); cur = []
+        if x[-1] in ".!?" or x[-1] == ",":
+            sent.append(cur); cur = []
     if cur:
-        chunks.append(cur)
+        sent.append(cur)
+    chunks = []
+    for s in sent:
+        k = int(np.ceil(len(s) / max_words))
+        per = int(np.ceil(len(s) / k))
+        chunks += [s[i:i + per] for i in range(0, len(s), per)]
     out = []
     for ch in chunks:
-        out.append(dict(words=[re.sub(r"[.!?]$", "", words[i]).upper() for i in ch],
-                        times=[times[i] for i in ch], start=times[ch[0]][0], end=times[ch[-1]][1] + 0.12))
-    return out
+        out.append(dict(words=[re.sub(r"[.!?,]$", "", words[i]).upper() for i in ch], times=[times[i] for i in ch],
+                        start=times[ch[0]][0], end=times[ch[-1]][1] + 0.10))
+    return out, times
 
 
 # ------------------------------------------------------------------ frame rendering
-_story = None
-_caps = None
+_story, _caps = None, None
 
-def _init(path, caps):
+def _init(path, caps, cues):
     global _story, _caps
     _story, _caps = load_story(path), caps
+    _story.CUES.update(cues)
 
 def frame_image(t):
     s = _story
     v = s.render(t)
-    # hook caption (first ~3 s)
     h = s.HOOK
     if h["start"] <= t < h["end"]:
         age = t - h["start"]
-        pop = 0.75 + 0.25 * ease_back(age / 0.18) if age < 0.18 else 1.0 + 0.02 * np.sin(age * 14)
+        pop = 0.7 + 0.3 * ease_back(age / 0.2) if age < 0.2 else 1.0 + 0.02 * np.sin(age * 14)
         for i, line in enumerate(h["lines"]):
-            v.text_screen(line, 540, 330 + i * 170, 150, (255, 200, 60) if i else (255, 255, 255), stroke_w=16, scale=pop)
-    # narration captions
+            v.text_screen(line, 540, 300 + i * 190, 190, (255, 200, 60) if i else (255, 255, 255), stroke_w=18, scale=pop)
+    cy = getattr(s, "caption_y", lambda t: 1290)(t)
     for c in _caps:
         if c["start"] <= t < c["end"]:
             act = max(i for i, (a, b) in enumerate(c["times"]) if a <= t + 0.001) if t >= c["times"][0][0] else 0
             age = t - c["times"][act][0]
             pop = 1.0 + 0.22 * (1 - ease_out(age / 0.14)) if 0 <= age < 0.14 else 1.0
-            draw.draw_caption_words(v, c["words"], act, y=1290, size=104, pop=pop)
+            draw.draw_caption_words(v, c["words"], act, y=cy, size=104, pop=pop, max_w=W - 40)
             break
     img = v.out()
-    for tc, hw in s.WHIPS:
+    for tc, hw in getattr(s, "WHIPS", []):
         if tc - hw <= t < tc:
             img = draw.whip(img, (t - (tc - hw)) / hw, -1)
         elif tc <= t < tc + hw:
             img = draw.whip(img, 1 - (t - tc) / hw, 1)
-    for t0, st in s.FLASHES:
+    for t0, st in getattr(s, "FLASHES", []):
         if t0 <= t < t0 + 0.3:
             img = draw.flash(img, st * (1 - (t - t0) / 0.3))
-    img = draw.vignette(img)
-    img = draw.film_grain(img, int(t * FPS))
-    if t >= s.BLACK_FROM:
+    img = draw.vignette(img, 0.22)
+    img = draw.film_grain(img, int(t * FPS), 5)
+    if t >= getattr(s, "BLACK_FROM", 999):
         img = img.point(lambda p: 0)
     return img
 
@@ -123,11 +132,14 @@ def _render_one(args):
     frame_image(i / FPS).save(os.path.join(out, f"{i:04d}.png"), compress_level=1)
     return i
 
+def _spr(j):
+    return sprites.build(*j)
+
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("story")
-    ap.add_argument("--stills", help="comma-separated seconds to preview")
+    ap.add_argument("--stills")
     ap.add_argument("--audio-only", action="store_true")
     ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args()
@@ -138,35 +150,41 @@ def main():
     os.makedirs(bdir, exist_ok=True)
 
     print("voices:")
-    clips, caps = make_voices(story, bdir)
+    clips, caps, cues = make_voices(story, bdir)
+    json.dump({"cues": cues, "caps": caps}, open(os.path.join(bdir, "timing.json"), "w"))
+
+    if not a.audio_only:
+        with Pool(a.workers) as p:
+            p.map(_spr, sprites.all_jobs(os.path.join(ROOT, "build", "sprites")))
 
     if a.stills:
         sd = os.path.join(bdir, "stills"); os.makedirs(sd, exist_ok=True)
-        _init(a.story, caps)
+        _init(a.story, caps, cues)
         for ts in a.stills.split(","):
-            p = os.path.join(sd, f"t{float(ts):05.2f}.png")
-            frame_image(float(ts)).save(p)
-            print("  still", p)
+            pth = os.path.join(sd, f"t{float(ts):05.2f}.png")
+            frame_image(float(ts)).save(pth)
+        print("stills ->", sd)
         return
 
     print("audio mix...")
-    mix_path = audio.mix_all(story.DURATION, clips, story.SFX, out_path=os.path.join(bdir, "mix.wav"))
+    mix_path = audio.mix_all(story.DURATION, clips, story.SFX, out_path=os.path.join(bdir, "mix.wav"), bpm=100, rain=0.0)
     if a.audio_only:
         print("wrote", mix_path); return
 
     fdir = os.path.join(bdir, "frames"); os.makedirs(fdir, exist_ok=True)
     n = int(story.DURATION * FPS)
     print(f"rendering {n} frames with {a.workers} workers...")
-    with Pool(a.workers, initializer=_init, initargs=(a.story, caps)) as p:
+    with Pool(a.workers, initializer=_init, initargs=(a.story, caps, cues)) as p:
         for k, _ in enumerate(p.imap_unordered(_render_one, [(i, fdir) for i in range(n)], chunksize=4)):
-            if k % 100 == 0:
+            if k % 150 == 0:
                 print(f"  {k}/{n}", flush=True)
 
     out = os.path.join(ROOT, "output", f"{name}.mp4")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(fdir, "%04d.png"),
-                    "-i", mix_path, "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
-                    "-r", str(FPS), "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out], check=True)
+                    "-i", mix_path, "-af", "loudnorm=I=-18.8:TP=-1.0:LRA=9",
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS),
+                    "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-shortest", "-movflags", "+faststart", out], check=True)
     print("wrote", out)
 
 if __name__ == "__main__":

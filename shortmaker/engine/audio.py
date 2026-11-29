@@ -76,6 +76,19 @@ def speech_region(x, thr=0.02):
     return idx[0] / SR, idx[-1] / SR
 
 
+_kokoro = None
+def tts_kokoro(text, out_wav, voice="am_adam", speed=1.2):
+    """Free local neural TTS (Kokoro-82M, ONNX)."""
+    global _kokoro
+    import soundfile as sf
+    if _kokoro is None:
+        from kokoro_onnx import Kokoro
+        d = os.path.join(HERE, "..", "voices")
+        _kokoro = Kokoro(os.path.join(d, "kokoro-v1.0.onnx"), os.path.join(d, "voices-v1.0.bin"))
+    a, sr = _kokoro.create(text, voice=voice, speed=speed, lang="en-us")
+    sf.write(out_wav, a, sr)
+
+
 # ---------------------------------------------------------------- SFX (all synthesized here)
 def sfx_sneeze():
     """Cartoon 'AH-CHOO' blast: breathy burst + thump + squeak tail."""
@@ -187,7 +200,58 @@ def sfx_dust():
 def sfx_zing():
     return sweep(1800, 600, 0.35, "sine") * env_exp(int(0.35 * SR), 0.12) * 0.4
 
+def sfx_scratch():
+    """Record scratch."""
+    n = noise(0.45)
+    sw = sweep(1500, 180, 0.45, "saw", 0.6)
+    x = (band(n, 800, 6000) * 0.6 + band(sw, 300, 4000) * 0.9) * np.sin(np.pi * np.linspace(0, 1, len(n))) ** 0.5
+    return fade(x * 0.9, 0.005, 0.05)
+
+def sfx_fanfare():
+    out = np.zeros(int(1.3 * SR), np.float32)
+    for i, f in enumerate([523, 659, 784, 1047]):
+        o = int(i * 0.11 * SR)
+        d = int((0.9 if i == 3 else 0.35) * SR)
+        t = np.arange(d) / SR
+        x = (signal.square(2 * np.pi * f * t) * 0.35 + np.sin(2 * np.pi * f * t)) * np.exp(-t / (0.5 if i == 3 else 0.25))
+        out[o:o + d] += lowp(x, 4500)[: len(out) - o] * 0.5
+    return out
+
+def sfx_ding():
+    t = t_arr(0.5)
+    return (np.sin(2 * np.pi * 1318 * t) + 0.4 * np.sin(2 * np.pi * 2637 * t)) * np.exp(-t / 0.12) * 0.5
+
+def sfx_womp():
+    out = np.zeros(int(1.0 * SR), np.float32)
+    for o, f0, f1 in [(0.0, 300, 220), (0.38, 240, 150)]:
+        w = sweep(f0, f1, 0.38, "tri") * np.hanning(int(0.38 * SR)) * 0.7
+        vib = 1 + 0.15 * np.sin(2 * np.pi * 6 * t_arr(0.38))
+        i = int(o * SR); out[i:i + len(w)] += w * vib
+    return out * 0.8
+
+def sfx_whirr(dur=1.2):
+    t = t_arr(dur)
+    x = lowp(noise(dur), 900) * (0.5 + 0.5 * np.sin(2 * np.pi * 14 * t)) + np.sin(2 * np.pi * (80 + 60 * t / dur) * t) * 0.4
+    return fade(x * 0.5, 0.05, 0.2)
+
+def sfx_boing():
+    t = t_arr(0.5)
+    return np.sin(2 * np.pi * np.cumsum(260 + 180 * np.sin(2 * np.pi * 9 * t)) / SR) * np.exp(-t / 0.18) * 0.5
+
+def sfx_splat():
+    n = noise(0.3)
+    return (lowp(n, 1200) * env_exp(len(n), 0.07) * 1.4 + sweep(220, 70, 0.3, "sine") * env_exp(len(n), 0.08)) * 0.8
+
+def sfx_type():
+    out = np.zeros(int(0.5 * SR), np.float32)
+    for i in range(4):
+        c = band(noise(0.03), 2000, 7000) * env_exp(int(0.03 * SR), 0.008)
+        o = int((0.04 + 0.11 * i) * SR); out[o:o + len(c)] += c * 0.9
+    return out
+
 SFX = {
+    "scratch": sfx_scratch, "fanfare": sfx_fanfare, "ding": sfx_ding, "womp": sfx_womp,
+    "whirr": sfx_whirr, "boing": sfx_boing, "splat": sfx_splat, "type": sfx_type,
     "sneeze": sfx_sneeze, "whistle": sfx_whistle_fall, "bonk": sfx_bonk, "bloop": sfx_bloop,
     "squawk": sfx_squawk, "whoosh": sfx_whoosh, "tiny_sneeze": sfx_tiny_sneeze, "pop": sfx_pop,
     "chime": sfx_chime, "swell": sfx_swell, "horn": sfx_horn, "thunder": sfx_thunder,
@@ -257,7 +321,7 @@ def duck_envelope(voice, depth_db=-12.0):
     g = 10 ** (depth_db / 20)
     return 1 - mask * (1 - g)
 
-def mix_all(dur, voice_clips, sfx_events, music_gain=1.0, out_path="mix.wav"):
+def mix_all(dur, voice_clips, sfx_events, music_gain=1.0, out_path="mix.wav", bpm=90, rain=0.012):
     """voice_clips: [(audio, start_s, gain)]; sfx_events: [(time, name, gain)]"""
     n = int(dur * SR)
     voice = np.zeros(n, np.float32)
@@ -266,10 +330,10 @@ def mix_all(dur, voice_clips, sfx_events, music_gain=1.0, out_path="mix.wav"):
     sfx = np.zeros(n, np.float32)
     for t, name, g in sfx_events:
         place(sfx, SFX[name](), t, g)
-    mus = music(dur) * music_gain
+    mus = music(dur, bpm) * music_gain
     mus *= duck_envelope(voice)
     # ambient rain bed (very quiet)
-    rain = band(noise(dur), 2500, 9000) * 0.012
+    rain = band(noise(dur), 2500, 9000) * rain
     tot = voice * 1.0 + sfx * 1.0 + mus + rain
     tot = tot * np.minimum(1, np.linspace(0, 1, n) * dur / 0.05)  # tiny fade-in guards clicks
     # gentle limiter then normalize to -1 dBFS

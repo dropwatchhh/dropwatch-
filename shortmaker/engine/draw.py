@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 W, H = 1080, 1920
 S = 2  # supersample factor
 FONT = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
+XS = 0.84  # horizontal squash to imitate a condensed bold face
 
 
 # ---------------------------------------------------------------- easing / keyframes
@@ -128,6 +129,7 @@ class View:
         layer = Image.new("RGBA", (int(W * S), int(size * S * 1.8)), (0, 0, 0, 0))
         ImageDraw.Draw(layer).text((layer.width / 2, layer.height / 2), s, font=font, fill=fill + (255,),
                                    stroke_width=int(stroke_w * S), stroke_fill=stroke + (255,), anchor="mm")
+        layer = layer.resize((int(layer.width * XS), layer.height), Image.LANCZOS)
         if scale != 1.0:
             layer = layer.resize((int(layer.width * scale), int(layer.height * scale)), Image.LANCZOS)
         self.img.paste(layer, (int(x * S - layer.width / 2), int(y * S - layer.height / 2)), layer)
@@ -138,7 +140,7 @@ class View:
 
 # ---------------------------------------------------------------- caption layout
 def text_width(s, size):
-    return ImageFont.truetype(FONT, int(size * S)).getlength(s) / S
+    return ImageFont.truetype(FONT, int(size * S)).getlength(s) * XS / S
 
 def draw_caption_words(v, words, active, x=W / 2, y=1250, size=104, hi=(255, 200, 60), pop=1.0,
                        max_w=W - 150):
