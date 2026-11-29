@@ -62,8 +62,8 @@ def setup():
     ]
     S_ = {n: (a, b) for n, a, b in SHOTS}
     FLASHES = [(0.0, 0.7), (o - 0.05, 0.9), (C("l2", 10), 0.35)]
-    ev = [(0.0, "fanfare", 1.0), (0.0, "cheer", 0.5), (o - 0.08, "scratch", 1.0), (o, "impact", 0.5)]
-    ev += [(0.15 + 0.27 * i, "step", 0.8) for i in range(5)]
+    ev = [(0.0, "fanfare_short", 1.3), (0.0, "impact", 0.6), (0.0, "cheer", 0.25), (o - 0.08, "scratch", 1.0), (o, "impact", 0.5)]
+    ev += [(0.12 + 0.27 * i, "step", 0.5) for i in range(2)]
     for n, a, b in SHOTS[1:]:
         ev.append((a, "whoosh", 0.5))
     ev += [(S_["tub"][0] + 0.45, "boing", 0.7), (S_["tub"][0] + 0.9, "splat", 0.9), (S_["tub"][0] + 1.2, "impact", 0.5),
@@ -73,10 +73,10 @@ def setup():
            (S_["chat"][0] + 0.75, "pop", 0.7), (S_["chat"][0] + 1.3, "type", 0.8),
            (S_["flash0"][1] - 0.6, "womp", 0.7), (S_["flash1"][1] - 0.05, "womp", 0.5), (S_["flash2"][1] - 0.05, "womp", 0.5),
            (S_["worry"][0], "swell", 0.6), (S_["hud"][0] + 0.12, "ding", 0.9), (S_["hud"][0] + 0.4, "pop", 0.8),
-           (S_["glow"][0] - 0.9, "riser", 0.8), (S_["glow"][0], "zing", 0.8), (S_["glow"][0] + 0.1, "impact", 0.7),
+           (S_["glow"][0] - 0.38, "swoosh_up", 0.7), (S_["glow"][0], "zing", 0.8), (S_["glow"][0] + 0.1, "impact", 0.7),
            (S_["fan"][0] + 0.2, "whirr", 0.8), (S_["fan"][0] + 1.5, "gasp", 0.8), (S_["fan"][0] + 1.55, "pop", 0.8),
            (S_["drawer"][0] + 0.02, "impact", 0.6),
-           (S_["poll"][0] - 0.8, "riser", 0.9), (S_["poll"][0] + 0.12, "pop", 0.8), (S_["poll"][0] + 0.42, "pop", 0.8),
+           (B("l6") - 0.32, "swoosh_up", 0.8), (S_["poll"][0] + 0.12, "pop", 0.8), (S_["poll"][0] + 0.42, "pop", 0.8),
            (C("l6", 6), "ding", 0.9), (C("l6", 13), "ding", 0.9), (B("l7"), "ding", 0.9), (dur - 0.4, "swoosh_up", 0.7)]
     SFX_EVENTS = sorted(ev)
     SECTIONS = [(S_["flash0"][0], S_["worry"][1], -9.0, "sad"), (S_["tub"][0], S_["phone"][1], -2.0, "bright"),

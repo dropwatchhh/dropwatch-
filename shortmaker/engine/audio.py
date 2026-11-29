@@ -290,7 +290,18 @@ def sfx_swoosh_up():
     k = np.linspace(0, 1, len(n))
     return band(n, 600, 7000) * k ** 1.5 * (1 - k) ** 0.3 * 0.9
 
+def sfx_fanfare_short():
+    out = np.zeros(int(0.5 * SR), np.float32)
+    for i, f in enumerate([523, 659, 784, 1047]):
+        o = int(i * 0.08 * SR)
+        d = int((0.26 if i == 3 else 0.14) * SR)
+        t = np.arange(d) / SR
+        x = (signal.square(2 * np.pi * f * t) * 0.35 + np.sin(2 * np.pi * f * t)) * np.exp(-t / (0.12 if i == 3 else 0.08))
+        out[o:o + d] += lowp(x, 4500)[: len(out) - o] * 0.6
+    return fade(out, 0.002, 0.06)
+
 SFX = {
+    "fanfare_short": sfx_fanfare_short,
     "impact": sfx_impact, "riser": sfx_riser, "step": sfx_step, "scuff": sfx_scuff, "cheer": sfx_cheer,
     "yawn": sfx_yawn, "gasp": sfx_gasp, "swoosh_up": sfx_swoosh_up,
     "scratch": sfx_scratch, "fanfare": sfx_fanfare, "ding": sfx_ding, "womp": sfx_womp,
@@ -436,7 +447,7 @@ def mix_dynamic(dur, voice_clips, sfx_events, sections, drum_ranges, out_path, b
     mus *= duck_envelope(voice, -15.0)
     dr = drums(dur, bpm, drum_ranges) * g_env * 0.45
     dr *= duck_envelope(voice, -20.0)
-    sfx_d = sfx * duck_envelope(voice, -5.0)
+    sfx_d = sfx * duck_envelope(voice, -10.0)
     # voice clarity: presence boost (2-4 kHz) and a gentle low cut
     vq = voice + 0.35 * band(voice, 2000, 4500) - 0.0
     vq = signal.sosfilt(signal.butter(2, 90, btype="high", fs=SR, output="sos"), vq)
