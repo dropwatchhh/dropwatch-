@@ -1,0 +1,8 @@
+{
+  "policy": "first",
+  "salt": "replace-with-a-random-string-kept-private",
+  "owner_ids": {"youtube": ["YOUR_CHANNEL_ID"], "instagram": ["YOUR_IG_USER_ID", "your_ig_username"]},
+  "episodes": {
+    "0": {"deadline": "2026-12-02T18:00:00+00:00", "youtube": "YOUTUBE_VIDEO_ID", "instagram": "INSTAGRAM_MEDIA_ID", "tiktok_manual": "counter/manual/tiktok_ep0.json"}
+  }
+}

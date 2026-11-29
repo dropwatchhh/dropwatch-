@@ -17,3 +17,9 @@ voices/*.bin
 *.pem
 secrets/
 tokens*.json
+
+# vote counter: private config, manual counts, reports
+counter/config.json
+counter/manual/
+counter/reports/
+counter/state/
