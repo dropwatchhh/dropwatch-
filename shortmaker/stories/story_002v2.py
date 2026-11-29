@@ -353,13 +353,13 @@ def sh_drawer(v, t, a, b):
     OR(v, 170, 560, 910, 1100, (170, 120, 76), 16, 7)
     OR(v, 440, 780, 640, 840, (230, 200, 120), 18, 6)
     OR(v, 220, 330, 860, 430, (110, 76, 48), 14, 7)
-    v.text_screen("UNSENT", 540, 700, 110, (255, 255, 255), stroke_w=10, scale=pop(t, a + 0.15))
+    sc.wtext(v, "UNSENT", 540, 700, 110, (255, 255, 255), stroke_w=10, scale=pop(t, a + 0.15))
     tp = rot([(40, 880), (1040, 880), (1040, 990), (40, 990)], 540, 935, -0.16)
     O(v, tp, (255, 200, 60), 6)
     for i in range(-1, 11):
         x = 40 + i * 110
         v.poly(rot([(x, 880), (x + 50, 880), (x + 20, 990), (x - 30, 990)], 540, 935, -0.16), (30, 24, 34))
-    v.text_screen("SEALED SINCE 2018", 540, 935, 58, (255, 255, 255), stroke_w=7)
+    sc.wtext(v, "SEALED SINCE 2018", 540, 935, 58, (255, 255, 255), stroke_w=7)
     M(v, "before", "peek_r", 170, 1130, 0.46, **idle(u))
     sticker(v, "?", 880, 480, GOLD, fg=(30, 24, 34), size=130, rot_deg=8, scale=pop(t, a + 0.7), stroke=0)
 

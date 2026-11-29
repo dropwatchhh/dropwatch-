@@ -27,6 +27,11 @@ def gradient_bg(v, top, bot):
         _bg.clear(); _bg[key] = Image.fromarray(arr.astype(np.uint8))
     v.img.paste(_bg[key])
 
+def wtext(v, s, x, y, size, fill, stroke=(10, 12, 24), stroke_w=10, scale=1.0):
+    """Text anchored in WORLD coordinates so it follows the camera like the props do."""
+    X, Y = v.P(x, y)
+    v.text_screen(s, X / S, Y / S, size * v.zoom, fill, stroke, stroke_w * v.zoom, scale)
+
 def motes(v, t, n=22, seed=3, color=(255, 240, 200)):
     rng = np.random.default_rng(seed)
     for i in range(n):
@@ -65,7 +70,7 @@ def apartment(v, t, glow=1.0, dim=0.0):
     # posters + sticky notes
     O(v, [(520, 250), (700, 250), (700, 500), (520, 500)], (110, 70, 190), 6)
     OE(v, 610, 360, 52, 52, (255, 200, 60), 5)
-    v.text_screen("TOUR", 610, 450, 44, (255, 255, 255), stroke_w=3) if False else None
+    wtext(v, "TOUR", 610, 450, 44, (255, 255, 255), stroke_w=3) if False else None
     O(v, [(750, 290), (930, 290), (930, 480), (750, 480)], (240, 120, 70), 6)
     v.poly([(750, 480), (840, 380), (930, 480)], (200, 70, 80))
     for i, (nx, ny, c) in enumerate([(960, 260, (255, 235, 120)), (990, 330, (255, 160, 190)), (940, 400, (150, 230, 190))]):
@@ -190,14 +195,14 @@ def party_door(v, t, which):
     # event dressing
     if which == 0:
         OR(v, 120, 560, 960, 720, (255, 255, 255), 16, 7)
-        v.text_screen("CONGRATS GRADS!", 540, 640, 78, (46, 70, 140), stroke_w=0)
+        wtext(v, "CONGRATS GRADS!", 540, 640, 78, (46, 70, 140), stroke_w=0)
         for i, c in enumerate([(214, 70, 70), (255, 200, 60), (80, 180, 255)]):
             by = 560 + 26 * math.sin(t * 2 + i)
             OE(v, 120 + i * 60, by, 60, 76, c, 5); v.line([(120 + i * 60, by + 76), (150, 920)], 4, OUT)
     elif which == 1:
         for i in range(9):
             O(v, [(140 + i * 100, 680), (240 + i * 100, 680), (190 + i * 100, 780)], [(255, 110, 150), (80, 200, 180), (255, 200, 60)][i % 3], 4)
-        v.text_screen("HAPPY BIRTHDAY", 540, 600, 80, (255, 240, 200), stroke_w=8)
+        wtext(v, "HAPPY BIRTHDAY", 540, 600, 80, (255, 240, 200), stroke_w=8)
         for i, c in enumerate([(255, 110, 150), (80, 180, 255), (255, 200, 60), (150, 110, 255)]):
             by = 560 + 30 * math.sin(t * 2.2 + i)
             OE(v, 840 + (i % 2) * 70, by + (i // 2) * 130, 56, 70, c, 5)
@@ -205,7 +210,7 @@ def party_door(v, t, which):
         OE(v, 540, 1080, 100, 110, (60, 150, 90), 7)
         OE(v, 540, 1080, 66, 76, (160, 90, 70), 5)
         OR(v, 300, 660, 780, 740, (255, 240, 200), 14, 6)
-        v.text_screen("HOME SWEET HOME", 540, 700, 56, (140, 90, 60), stroke_w=0)
+        wtext(v, "HOME SWEET HOME", 540, 700, 56, (140, 90, 60), stroke_w=0)
         for i in range(4):
             OR(v, 860 + (i % 2) * 90, 1400 - i * 70, 980 + (i % 2) * 90, 1460 - i * 70, (190, 140, 80), 8, 6)
     motes(v, t, 14, 6)
@@ -215,7 +220,7 @@ def party_door(v, t, which):
 def stage(v, t):
     gradient_bg(v, (46, 24, 90), (214, 130, 96))
     OR(v, 140, 140, 940, 640, (70, 40, 130), 14, 8)
-    v.text_screen("30", 540, 390, 340, (255, 214, 90), stroke_w=18)
+    wtext(v, "30", 540, 390, 340, (255, 214, 90), stroke_w=18)
     for sx in (-1, 1):
         v.poly([(540 + sx * 40, -100), (540 + sx * 130, -100), (540 + sx * 620, 1700), (540 + sx * 190, 1700)], (255, 236, 170))
         for k in range(4):

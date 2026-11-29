@@ -420,6 +420,8 @@ def smooth_env(dur, sections, default_db=0.0):
     g, lo = uniform_filter1d(g, k), uniform_filter1d(lo, k)
     return 10 ** (g / 20), lo
 
+SFX_GAIN, MUS_GAIN, DRUM_GAIN, LIMIT_DRIVE = 2.4, 1.3, 1.2, 0.8
+
 def mix_dynamic(dur, voice_clips, sfx_events, sections, drum_ranges, out_path, bpm=100):
     n = int(dur * SR)
     voice = np.zeros(n, np.float32)
@@ -434,17 +436,17 @@ def mix_dynamic(dur, voice_clips, sfx_events, sections, drum_ranges, out_path, b
     mus *= duck_envelope(voice, -15.0)
     dr = drums(dur, bpm, drum_ranges) * g_env * 0.45
     dr *= duck_envelope(voice, -20.0)
-    sfx_d = sfx * duck_envelope(voice, -8.0)
+    sfx_d = sfx * duck_envelope(voice, -5.0)
     # voice clarity: presence boost (2-4 kHz) and a gentle low cut
     vq = voice + 0.35 * band(voice, 2000, 4500) - 0.0
     vq = signal.sosfilt(signal.butter(2, 90, btype="high", fs=SR, output="sos"), vq)
-    tot = vq * 1.35 + sfx_d * 1.1 + mus * 0.9 + dr
+    tot = vq * 1.3 + sfx_d * SFX_GAIN + mus * MUS_GAIN + dr * DRUM_GAIN
     wave_out = out_path.replace("mix.wav", "voice_only.wav")
     with wave.open(wave_out, "wb") as wv:
         wv.setnchannels(1); wv.setsampwidth(2); wv.setframerate(SR)
         wv.writeframes((np.clip(voice / max(1e-6, np.abs(voice).max()), -1, 1) * 32767 * 0.9).astype(np.int16).tobytes())
     tot = tot * np.minimum(1, np.linspace(0, 1, n) * dur / 0.05)
-    tot = np.tanh(tot * 1.25) / np.tanh(1.25)
+    tot = np.tanh(tot * LIMIT_DRIVE) / np.tanh(LIMIT_DRIVE)
     tot *= 10 ** (-0.8 / 20) / max(1e-6, np.abs(tot).max())
     pcm = (np.clip(tot, -1, 1) * 32767).astype(np.int16)
     with wave.open(out_path, "wb") as w:

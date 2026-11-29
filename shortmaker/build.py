@@ -204,7 +204,7 @@ def main():
     out = os.path.join(ROOT, "output", f"{name}.mp4")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(fdir, "%04d.png"),
-                    "-i", mix_path, "-af", "loudnorm=I=-18.8:TP=-1.0:LRA=11",
+                    "-i", mix_path, "-af", "loudnorm=I=-18.2:TP=-0.5:LRA=11",
                     "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS),
                     "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-shortest", "-movflags", "+faststart", out], check=True)
     print("wrote", out)
