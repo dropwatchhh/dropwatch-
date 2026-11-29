@@ -10,7 +10,7 @@ Made with AI-assisted art and synthetic voices. Characters and story are origina
 Settings: not made for kids; AI use = Yes; visibility Public (owner-approved for Day 0).
 
 ## TikTok (caption 150 chars or fewer, 5 hashtags)
-Day 0: Marlo has 30 days to be a decent best man. You pick his upgrade! Comment A (outfit) or B (fitness). #glowup #storytime #cartoon #relatable #aicontent
+Day 0: Marlo has 30 days to fix his life. You pick his upgrade! Comment A (outfit) or B (fitness). #glowup #storytime #cartoon #relatable #aicontent
 Settings: AI-generated content label ON; visibility Everyone (owner-approved for Day 0).
 
 ## Instagram (Reel)
