@@ -6,3 +6,5 @@ build/
 output/
 __pycache__/
 *.pyc
+.reanimate/
+reference/
