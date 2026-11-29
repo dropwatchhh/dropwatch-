@@ -1,0 +1,6 @@
+# Downloaded voice models (re-download with: python3 -m piper.download_voices en_US-lessac-medium)
+voices/*.onnx
+voices/*.onnx.json
+# Build outputs
+build/
+output/
