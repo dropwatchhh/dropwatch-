@@ -112,7 +112,11 @@ def frame_image(t):
         age = t - h["start"]
         pop = 0.7 + 0.3 * ease_back(age / 0.2) if age < 0.2 else 1.0 + 0.02 * np.sin(age * 14)
         for i, line in enumerate(h["lines"]):
-            v.text_screen(line, 540, 300 + i * 190, 190, (255, 200, 60) if i else (255, 255, 255), stroke_w=18, scale=pop)
+            size = 190
+            wd = draw.text_width(line, size)
+            if wd > W - 120:                                   # auto-fit so a long hook never runs off the screen
+                size = int(size * (W - 120) / wd)
+            v.text_screen(line, 540, 300 + i * 190, size, (255, 200, 60) if i else (255, 255, 255), stroke_w=18, scale=pop)
     cy = getattr(s, "caption_y", lambda t: 1290)(t)
     for c in _caps:
         if c["start"] <= t < c["end"]:
