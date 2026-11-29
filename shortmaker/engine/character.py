@@ -10,6 +10,8 @@ from PIL import Image, ImageDraw, ImageChops, ImageFilter
 OUT = (38, 24, 30)
 
 PAL = {
+    "oldsuit": dict(skin=(222, 172, 130), shade=(190, 138, 104), blush=(228, 128, 112), hair=(98, 70, 54), hair_hi=(132, 98, 76),
+                    iris=(92, 58, 36), cloth=(150, 152, 168), cloth_d=(108, 110, 128), under=(236, 236, 242), nose=(214, 130, 108)),
     "before": dict(skin=(222, 172, 130), shade=(190, 138, 104), blush=(228, 128, 112), hair=(98, 70, 54), hair_hi=(132, 98, 76),
                    iris=(92, 58, 36), cloth=(214, 162, 54), cloth_d=(172, 122, 34), under=(150, 162, 150), nose=(214, 130, 108)),
     "after": dict(skin=(238, 188, 144), shade=(208, 152, 114), blush=(246, 150, 130), hair=(60, 38, 32), hair_hi=(168, 112, 84),

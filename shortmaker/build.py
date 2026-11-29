@@ -15,6 +15,8 @@ from engine import audio, draw, sprites, body  # noqa
 from engine.draw import ease_out, ease_back, W  # noqa
 
 FPS = 30
+MIN_SECONDS = 60.0          # house rule: every video must be LONGER than this (target 65-75 s)
+TARGET_RANGE = (65.0, 75.0)
 SPEEDS = [1.15, 1.2, 1.27, 1.35, 1.45]     # fast but natural; first one that fits the slot wins
 
 
@@ -145,6 +147,15 @@ def _spr(j):
     return sprites.build(*j)
 
 
+def check_length(seconds, label):
+    """Blocks any render of 60 s or less. Called before audio/video work and again on the finished file."""
+    if seconds <= MIN_SECONDS:
+        raise SystemExit(f"BLOCKED: {label} is {seconds:.1f}s. House rule: videos must be longer than {MIN_SECONDS:.0f}s "
+                         f"(target {TARGET_RANGE[0]:.0f}-{TARGET_RANGE[1]:.0f}s). Add story beats, not padding.")
+    if not (TARGET_RANGE[0] <= seconds <= TARGET_RANGE[1]):
+        print(f"  note: {seconds:.1f}s is outside the {TARGET_RANGE[0]:.0f}-{TARGET_RANGE[1]:.0f}s target (still above the {MIN_SECONDS:.0f}s minimum)")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("story")
@@ -169,6 +180,8 @@ def main():
             p.map(_spr, sprites.all_jobs(cd))
             p.map(body._job, body.all_jobs(cd))
 
+    if a.stills and hasattr(story, "setup"):
+        story.CUES.update(cues); story.setup()
     if a.stills:
         sd = os.path.join(bdir, "stills"); os.makedirs(sd, exist_ok=True)
         _init(a.story, caps, cues)
@@ -183,6 +196,7 @@ def main():
     if hasattr(story, "setup"):
         story.setup()
         print(f"timeline: {story.DURATION:.2f}s, shots: " + ", ".join(f"{n}@{a:.1f}" for n, a, _ in story.SHOTS))
+    check_length(story.DURATION, a.story)
     print("audio mix...")
     mix_path = os.path.join(bdir, "mix.wav")
     if hasattr(story, "SECTIONS"):
@@ -207,7 +221,14 @@ def main():
                     "-i", mix_path, "-af", "loudnorm=I=-18.2:TP=-0.5:LRA=11",
                     "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS),
                     "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-shortest", "-movflags", "+faststart", out], check=True)
-    print("wrote", out)
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out],
+                               capture_output=True, text=True).stdout.strip() or 0)
+    try:
+        check_length(dur, out)
+    except SystemExit:
+        os.remove(out)
+        raise
+    print("wrote", out, f"({dur:.1f}s)")
 
 if __name__ == "__main__":
     main()

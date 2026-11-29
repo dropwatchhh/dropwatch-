@@ -10,7 +10,7 @@ KB = 1.2   # render scale for body parts (px per local unit)
 # local boxes (x0, y0, x1, y1). arm/leg parts: origin (0,0) = joint pivot. torso: origin = head center.
 BOX = {"torso": (-270, 90, 270, 700), "uarm": (-110, -90, 110, 330), "larm": (-110, -90, 110, 360),
        "legL": (-170, -90, 170, 660), "legR": (-170, -90, 170, 660)}
-SH = {"L": (-212, 262), "R": (212, 262)}      # shoulders (viewer-left / viewer-right), head-centered units
+SH = {"L": (-248, 268), "R": (248, 268)}      # shoulders (viewer-left / viewer-right), head-centered units
 HIP = {"L": (-92, 612), "R": (92, 612)}
 UA, LA, LEG = 215, 215, 560                    # segment lengths
 
@@ -21,13 +21,13 @@ def _col(state):
 
 def draw_torso(p, state):
     pal = _col(state)
-    if state == "after":
+    if state in ("after", "oldsuit"):
         body = [(-232, 250), (-150, 208), (150, 208), (232, 250), (222, 430), (208, 640), (-208, 640), (-222, 430)]
         p.poly(body, pal["cloth"], OUT, 8, smooth=True)
         p.poly([(-70, 208), (70, 208), (0, 400)], pal["under"], OUT, 6)                       # shirt
         p.poly([(-70, 208), (-150, 222), (-60, 500), (0, 400)], pal["cloth_d"], OUT, 6)       # lapels
         p.poly([(70, 208), (150, 222), (60, 500), (0, 400)], pal["cloth_d"], OUT, 6)
-        p.poly([(-4, 260), (30, 330), (4, 440), (-26, 330)], (200, 70, 90), OUT, 5)              # tie
+        p.poly([(-4, 260), (30, 330), (4, 440), (-26, 330)], (200, 70, 90) if state == "after" else (90, 90, 160), OUT, 5)              # tie
         p.ell((-10, 560), 9, 9, (240, 190, 60), OUT, 3)
         p.poly([(120, 470), (170, 458), (176, 494), (140, 506)], (240, 190, 60), OUT, 4)        # pocket square
         p.line([(-200, 600), (200, 600)], pal["cloth_d"], 8, smooth=False)
@@ -48,33 +48,43 @@ def draw_torso(p, state):
     p.poly([(-58, 140), (-62, 224), (-16, 246), (-24, 160)], pal["shade"] + (190,), None, 0, smooth=True)
 
 
+def _limb(p, top_w, bot_w, y0, y1, fill, ow=7, ends=True):
+    """Tapered limb: filled shape with round ends, outlined along the sides only (so joints read as continuous)."""
+    p.poly([(-top_w, y0), (top_w, y0), (bot_w, y1), (-bot_w, y1)], fill, None, 0)
+    p.ell((0, y0), top_w, top_w * 0.85, fill, None, 0)
+    p.ell((0, y1), bot_w, bot_w * 0.85, fill, None, 0)
+    p.line([(-top_w, y0 + 18), (-(top_w + bot_w) / 2 - 2, (y0 + y1) / 2), (-bot_w, y1)], OUT, ow)
+    p.line([(top_w, y0 + 18), ((top_w + bot_w) / 2 + 2, (y0 + y1) / 2), (bot_w, y1)], OUT, ow)
+
+
 def draw_uarm(p, state):
     pal = _col(state)
-    p.poly([(-52, -10), (52, -10), (48, UA), (-48, UA)], pal["cloth"], OUT, 7)
-    p.ell((0, 0), 56, 50, pal["cloth"], OUT, 7)
-    p.ell((0, UA), 48, 40, pal["cloth"], OUT, 7)
-    p.line([(-20, 40), (-16, UA - 40)], pal["cloth_d"], 7, smooth=False)
+    _limb(p, 50, 40, 0, UA, pal["cloth"])
+    p.line([(-14, 150), (4, 168)], pal["cloth_d"], 6, smooth=False)         # elbow crease
+    p.line([(10, 158), (26, 150)], pal["cloth_d"], 5, smooth=False)
     if state == "before":
-        p.ell((10, 120), 20, 13, (128, 86, 44), None, 0)
+        p.ell((14, 96), 18, 12, (128, 86, 44), None, 0)
 
 
 def draw_larm(p, state):
     pal = _col(state)
-    p.ell((0, 0), 48, 40, pal["cloth"], OUT, 7)
-    p.poly([(-44, 0), (44, 0), (38, 180), (-38, 180)], pal["cloth"], OUT, 7)
-    p.poly([(-40, 170), (40, 170), (40, 204), (-40, 204)], pal["cloth_d"] if state == "before" else pal["under"], OUT, 6)  # cuff
-    p.ell((0, 252), 50, 52, pal["skin"], OUT, 7)                                   # hand
-    p.ell((40, 238), 20, 28, pal["skin"], OUT, 6)                                  # thumb
-    for dx in (-24, -4, 16):
-        p.line([(dx, 270), (dx + 2, 296)], pal["shade"], 6, smooth=False)         # fingers
+    skin, shade = pal["skin"], pal["shade"]
+    _limb(p, 40, 33, 0, 176, pal["cloth"])
+    cuff = pal["cloth_d"] if state == "before" else pal["under"]
+    p.poly([(-36, 160), (36, 160), (37, 196), (-37, 196)], cuff, OUT, 6)           # cuff
+    for dx in (-27, -9, 9, 27):                                                     # fingers
+        p.ell((dx, 292), 13, 24, skin, OUT, 5)
+    p.ell((0, 252), 47, 48, skin, OUT, 6)                                           # palm
+    p.ell((-44, 262), 17, 30, skin, OUT, 5)                                         # thumb
+    p.line([(-26, 248), (-8, 256), (12, 250)], shade, 5)                            # palm crease
     if state == "after":
-        p.ell((0, 186), 7, 7, (240, 190, 60), OUT, 3)
+        p.ell((0, 186), 6, 6, (240, 190, 60), OUT, 3)
 
 
 def draw_leg(p, state, side):
     pal = _col(state)
-    if state == "after":
-        pant = (28, 36, 64)
+    if state in ("after", "oldsuit"):
+        pant = (28, 36, 64) if state == "after" else (96, 98, 116)
         p.poly([(-82, -30), (82, -30), (70, 440), (-70, 440)], pant, OUT, 7)
         p.line([(-10, 0), (-6, 430)], (18, 24, 44), 7, smooth=False)
         p.poly([(-76, 430), (76, 430), (80, 470), (-80, 470)], (18, 24, 44), OUT, 6)
@@ -134,7 +144,7 @@ def build(kind, state, cache_dir):
 
 def all_jobs(cache_dir):
     os.makedirs(cache_dir, exist_ok=True)
-    return [(k, s, cache_dir) for s in ("before", "after") for k in BOX]
+    return [(k, s, cache_dir) for s in ("before", "after", "oldsuit") for k in BOX]
 
 def _job(j):
     return build(*j)
@@ -170,9 +180,18 @@ def blit(v, kind, state, cache_dir, wx, wy, angle, k, S=2, mirror=False):
     v.img.paste(t, (int(X - n / 2), int(Y - n / 2)), t)
 
 
-POSE0 = dict(bob=0.0, headdx=0.0, lsh=4.0, lel=-6.0, rsh=-4.0, rel=6.0, lhip=0.0, rhip=0.0, llift=0.0, rlift=0.0, squash=1.0)
+POSE0 = dict(bob=0.0, headdx=0.0, lsh=7.0, lel=-10.0, rsh=-7.0, rel=10.0, lhip=0.0, rhip=0.0, llift=0.0, rlift=0.0, squash=1.0)
 
-def puppet(v, state, expr, x, y, k, cache_dir, **pose):
+def hand_pos(x, y, k, side, sh, el, bob=0.0):
+    """World position of a hand (for props). Mirrors puppet() geometry."""
+    sx, sy = SH[side]
+    ax, ay = x + sx * k, y + bob + sy * k
+    a = math.radians(sh); a2 = math.radians(sh + el)
+    ex, ey = ax + math.sin(a) * UA * k, ay + math.cos(a) * UA * k
+    return ex + math.sin(a2) * 262 * k, ey + math.cos(a2) * 262 * k
+
+
+def puppet(v, state, expr, x, y, k, cache_dir, head_state=None, **pose):
     """Full body. (x,y) = head center in world coords; k = world px per local unit (~0.6 for full body)."""
     p = dict(POSE0); p.update(pose)
     bob = p["bob"]
@@ -192,12 +211,12 @@ def puppet(v, state, expr, x, y, k, cache_dir, **pose):
     b = BOX["torso"]
     v.img.paste(tor, (int(X - (-b[0] * KB) * s_), int(Y - (-b[1] * KB) * s_)), tor)
     # arms
-    for side, sh, el, mir in (("R", p["rsh"], p["rel"], False), ("L", p["lsh"], p["lel"], True)):
+    for side, sh, el, mir in (("R", p["rsh"], p["rel"], False), ("L", p["lsh"], p["lel"], True)):   # arms in front of torso
         sx, sy = SH[side]
         ax, ay = hx + sx * k, hy + sy * k
         a = math.radians(sh)
         ex, ey = ax + math.sin(a) * UA * k, ay + math.cos(a) * UA * k
-        blit(v, "larm", state, cache_dir, ex, ey, sh + el, k)
         blit(v, "uarm", state, cache_dir, ax, ay, sh, k)
+        blit(v, "larm", state, cache_dir, ex, ey, sh + el, k)
     # head
-    sprites.place(v, sprites.load("head", state, expr, cache_dir), "head", X + p["headdx"] * kk * 2, Y, kk, 2)
+    sprites.place(v, sprites.load("head", head_state or ("before" if state == "oldsuit" else state), expr, cache_dir), "head", X + p["headdx"] * kk * 2, Y, kk, 2)

@@ -300,7 +300,35 @@ def sfx_fanfare_short():
         out[o:o + d] += lowp(x, 4500)[: len(out) - o] * 0.6
     return fade(out, 0.002, 0.06)
 
+def sfx_rip():
+    n = noise(0.5)
+    k = np.linspace(0, 1, len(n))
+    return band(n, 1500, 9000) * (0.6 + 0.4 * np.sin(2 * np.pi * 60 * t_arr(0.5))) * np.hanning(len(n)) ** 0.4 * 0.8
+
+def sfx_buzz(dur=0.9):
+    t = t_arr(dur)
+    x = signal.sawtooth(2 * np.pi * 135 * t) * (0.6 + 0.4 * np.sin(2 * np.pi * 28 * t)) + band(noise(dur), 2000, 8000) * 0.25
+    return fade(lowp(x, 5000) * 0.45, 0.02, 0.08)
+
+def sfx_tick():
+    c = band(noise(0.04), 1800, 6000) * env_exp(int(0.04 * SR), 0.01)
+    return c * 0.9
+
+def sfx_shiver():
+    t = t_arr(0.7)
+    x = np.sin(2 * np.pi * np.cumsum(1500 + 300 * np.sin(2 * np.pi * 24 * t)) / SR) * np.exp(-t / 0.3)
+    return x * 0.35
+
+def sfx_heart():
+    out = np.zeros(int(0.9 * SR), np.float32)
+    for i, f in enumerate([880, 1175, 1568]):
+        t = np.arange(int(0.5 * SR)) / SR
+        x = np.sin(2 * np.pi * f * t) * np.exp(-t / 0.18) * 0.4
+        o = int(i * 0.1 * SR); out[o:o + len(x)] += x
+    return out
+
 SFX = {
+    "rip": sfx_rip, "buzz": sfx_buzz, "tick": sfx_tick, "shiver": sfx_shiver, "heart": sfx_heart,
     "fanfare_short": sfx_fanfare_short,
     "impact": sfx_impact, "riser": sfx_riser, "step": sfx_step, "scuff": sfx_scuff, "cheer": sfx_cheer,
     "yawn": sfx_yawn, "gasp": sfx_gasp, "swoosh_up": sfx_swoosh_up,

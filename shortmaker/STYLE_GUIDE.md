@@ -1,4 +1,4 @@
-# Short-Video Style Guide (v3 — from the reference recording)
+# Short-Video Style Guide (v4 — from the reference recording + house rules)
 
 **Source:** your screen recording `reference/ref.mp4`. I looked at frames (every 0.5 s) and measured the audio. Each line is tagged:
 - **SEEN** = I looked at the frames. **MEASURED** = computed from the file. **TRANSCRIBED** = Whisper (free, local) on the audio.
@@ -69,10 +69,17 @@ A "series episode" format:
 5. **33–39 s Cliffhanger prop:** a mystery object with a hook line.
 6. **39–43 s Call to action:** comment A or B, follow for the next day.
 
+## 0. HARD RULES (set by you; apply to every video)
+1. **Length: every video must be LONGER than 60 seconds. Target 65-75 seconds.** `build.py` enforces this: any story whose resolved timeline is 60 s or less is **blocked before rendering**, and a finished file of 60 s or less is deleted with an error.
+2. **No padding.** Reach the length with new story beats, surprises and animation, not slow pauses or repeated shots. Keep the fast pace (about 3.5-3.7 spoken words/s, pauses under about 0.4 s).
+3. **Keep the A/B choice ending** (both options on screen with pictures, read aloud, held long enough to read, then "Follow to see the winner").
+4. **Natural character animation:** arms and legs must move like a person's (tapered limbs, hands with fingers, slight natural bend at rest, follow-through on swings).
+5. Original characters, script, music and sounds every time; nothing from the reference is reused.
+
 ## 10. Our defaults for original videos (MY CHOICE)
 | Area | Choice |
 |---|---|
-| Length / format | 40–45 s, 9:16, 1080×1920, 30 fps, no platform end-card |
+| Length / format | **65–75 s (must be > 60 s)**, 9:16, 1080×1920, 30 fps, no platform end-card |
 | Characters | Original humans, never based on real people; made-up names |
 | Art | Flat vector with bold outlines, richer shading and lighting than the reference |
 | Hook | Something weird or funny in frame 1, a short caption from 0 s, a funny sound in the first second; open with the transformation |
