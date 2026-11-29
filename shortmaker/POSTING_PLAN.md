@@ -44,3 +44,14 @@ Instagram Reels via Buffer 3 s to 15 min (sources conflict, one says 90 s throug
 ## Secure key handling
 The owner creates the API key in the service's dashboard. It is entered only through the secure credential form (never in chat, never in git).
 Every API post needs the owner's explicit approval first (exact payload shown).
+
+## Upload-Post: pre-payment facts (official pages, read 2026-11-29)
+- Refund: pricing page promises a 15-day money-back guarantee on paid plans; Terms 7.3 says payments are generally non-refundable, case by case.
+  Start of the 15 days, request procedure and cancel-effective date are NOT stated. Only email found: info@upload-post.com (contact page 404).
+  Get the answers in writing BEFORE paying. No proration; auto-renews; cancel in account settings.
+- TikTok: included on Basic; vendor says it runs its own approved TikTok app (no audit). Public posting depends on the account allowing
+  PUBLIC_TO_EVERYONE; vendor recommends draft mode (post_mode=MEDIA_UPLOAD); 15 posts/day cap; not verified by TikTok documents.
+- Upload counting: one credit PER PLATFORM per upload (a 3-platform post = 3 credits); scheduled posts count when created, cancelling returns the credit.
+  Failed/deleted uploads: not documented. Usage readable free at GET /api/uploadposts/me (api_usage.used/limit/remaining).
+- Free plan: 10 credits/month, 2 profiles, no TikTok. Do NOT click "Try for free" on paid cards.
+- Header format: Authorization: Apikey <key>. Dashboard: app.upload-post.com (manage-users, api-keys).
