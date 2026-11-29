@@ -28,10 +28,10 @@ NARRATION = [
     dict(id="l3", text="Years ago, she saved him a seat at her graduation. He never showed.", gap=0.22, speed=1.2),
     dict(id="l3b", text="Her birthday. Her housewarming. Always too embarrassed to be seen.", gap=0.12, speed=1.2),
     dict(id="l4", text="Now he has thirty days to finally show up. And you control his glow up.", gap=0.30, speed=1.2),
-    dict(id="a1", text="Attempt one. A shower. The water heater has been broken since March.", gap=0.15, speed=1.22),
-    dict(id="a2", text="Attempt two. His old suit. It is from twenty nineteen. It does not forgive him.", gap=0.15, speed=1.22),
-    dict(id="a3", text="Attempt three. A home haircut. One stripe. One scream.", gap=0.15, speed=1.2),
-    dict(id="a4", text="Attempt four. A tutorial video. It buffers for eleven minutes.", gap=0.15, speed=1.22),
+    dict(id="a1", text="Try number one. A shower. The water heater has been broken since March.", gap=0.15, speed=1.22),
+    dict(id="a2", text="Try number two. His old suit. It is from twenty nineteen. It does not forgive him.", gap=0.15, speed=1.22),
+    dict(id="a3", text="Try number three. A home haircut. One stripe. One scream.", gap=0.15, speed=1.2),
+    dict(id="a4", text="Try number four. A tutorial video. It buffers for eleven minutes.", gap=0.15, speed=1.22),
     dict(id="r1", text="So he practices his best man speech. In the mirror.", gap=0.15, speed=1.2),
     dict(id="r2", text="Priya, you are like a sister to me. Wait. Not a sister. A... friend? A very good friend.", gap=0.12, speed=1.1, voice_name="am_michael"),
     dict(id="r3", text="It goes badly.", gap=0.12, speed=1.15),
@@ -64,7 +64,7 @@ def setup():
         ("drawer", C("l5", 8) - 0.05, L("t1")), ("text", L("t1"), B("l6") - 0.45), ("poll", B("l6") - 0.45, dur - 0.4), ("loop", dur - 0.4, dur),
     ]
     S_ = {n: (a, b) for n, a, b in SHOTS}
-    FLASHES = [(0.0, 0.7), (o - 0.05, 0.9), (C("l2", 10), 0.35), (C("a2", 11), 0.5), (C("a3", 6), 0.35)]
+    FLASHES = [(0.0, 0.7), (o - 0.05, 0.9), (C("l2", 10), 0.35), (C("a2", 12), 0.5), (C("a3", 7), 0.35)]
     ev = [(0.0, "fanfare_short", 1.3), (0.0, "impact", 0.6), (0.0, "cheer", 0.25), (o - 0.08, "scratch", 1.0), (o, "impact", 0.5)]
     ev += [(0.12 + 0.27 * i, "step", 0.5) for i in range(2)]
     for n, a, b in SHOTS[1:]:
@@ -80,18 +80,18 @@ def setup():
            (S_["worry"][0], "swell", 0.6), (S_["hud"][0] + 0.12, "ding", 0.9), (S_["hud"][0] + 0.4, "pop", 0.8),
            (S_["glow"][0] - 0.38, "swoosh_up", 0.7), (S_["glow"][0], "zing", 0.8), (S_["glow"][0] + 0.1, "impact", 0.7),
            (S_["a1"][0] + 0.1, "splat", 0.8), (S_["a1"][0] + 0.15, "gasp", 0.9), (S_["a1"][0] + 0.7, "shiver", 0.9), (S_["a1"][0] + 1.4, "shiver", 0.8),
-           (C("a1", 5), "pop", 0.8),
-           (C("a2", 5), "pop", 0.8), (C("a2", 9), "ding", 0.7), (C("a2", 11), "rip", 1.0), (C("a2", 11) + 0.05, "impact", 0.8),
-           (C("a2", 11) + 0.1, "pop", 0.8), (C("a2", 11) + 0.25, "pop", 0.8), (C("a2", 11) + 0.4, "pop", 0.8),
-           (S_["a3"][0] + 0.6, "buzz", 0.9), (C("a3", 7), "gasp", 0.9), (C("a3", 7) + 0.05, "pop", 0.8),
-           (S_["a4"][0] + 0.2, "type", 0.6), (C("a4", 5), "tick", 0.6), (C("a4", 8), "impact", 0.7), (C("a4", 8), "pop", 0.8),
+           (C("a1", 6), "pop", 0.8),
+           (C("a2", 6), "pop", 0.8), (C("a2", 10), "ding", 0.7), (C("a2", 12), "rip", 1.0), (C("a2", 12) + 0.05, "impact", 0.8),
+           (C("a2", 12) + 0.1, "pop", 0.8), (C("a2", 12) + 0.25, "pop", 0.8), (C("a2", 12) + 0.4, "pop", 0.8),
+           (S_["a3"][0] + 0.6, "buzz", 0.9), (C("a3", 8), "gasp", 0.9), (C("a3", 8) + 0.05, "pop", 0.8),
+           (S_["a4"][0] + 0.2, "type", 0.6), (C("a4", 6), "tick", 0.6), (C("a4", 9), "impact", 0.7), (C("a4", 9), "pop", 0.8),
            (S_["rehearse"][0] + 0.2, "scuff", 0.6), (C("r2", 0), "pop", 0.5), (C("r2", 8), "pop", 0.6), (C("r2", 12), "pop", 0.6),
            (C("r2", 14), "pop", 0.6), (B("r3"), "womp", 0.9), (B("r3") + 0.3, "impact", 0.8),
            (S_["fan"][0] + 0.2, "whirr", 0.8), (S_["fan"][0] + 1.5, "gasp", 0.8), (S_["fan"][0] + 1.55, "pop", 0.8),
            (S_["drawer"][0] + 0.02, "impact", 0.6),
            (S_["text"][0] + 0.1, "ding", 0.9), (C("tp", 0), "heart", 0.9), (B("t2"), "swell", 0.7),
            (B("l6") - 0.32, "swoosh_up", 0.8), (S_["poll"][0] + 0.12, "pop", 0.8), (S_["poll"][0] + 0.42, "pop", 0.8),
-           (C("l6", 6), "ding", 0.9), (C("l6", 13), "ding", 0.9), (B("l7"), "ding", 0.9), (dur - 0.4, "swoosh_up", 0.7)]
+           (C("l6", 6), "ding", 0.9), (C("l6", 13), "ding", 0.9), (B("l7") + 0.12, "pop", 0.45), (dur - 0.4, "swoosh_up", 0.7)]
     SFX_EVENTS = sorted(ev)
     SECTIONS = [(S_["flash0"][0], S_["worry"][1], -9.0, "sad"), (S_["tub"][0], S_["phone"][1], -2.0, "bright"),
                 (S_["hud"][0], S_["rehearse"][1], 1.0, "bright"), (S_["text"][0], S_["text"][1], -6.0, "sad"),
@@ -169,15 +169,15 @@ def sh_a1(v, t, a, b):
     for i in range(10):    # ice crystals
         ang = i * 0.7 + t * 2
         sparkle(v, 420 + 230 * math.cos(ang), 900 + 340 * math.sin(ang * 0.9), 18, (200, 240, 255))
-    sticker(v, "ATTEMPT 1", 190, 110, (255, 190, 40), fg=(30, 30, 40), size=60, rot_deg=-4, scale=pop(t, a + 0.1), stroke=0)
+    sticker(v, "TRY #1", 190, 110, (255, 190, 40), fg=(30, 30, 40), size=60, rot_deg=-4, scale=pop(t, a + 0.1), stroke=0)
     sticker(v, "COLD!", 760, 560, (80, 160, 255), size=110, rot_deg=6, scale=pop(t, a + 0.25))
-    if t > C("a1", 5):
-        sticker(v, "BROKEN SINCE MARCH", 700, 1100, (214, 70, 70), size=48, rot_deg=-5, scale=pop(t, C("a1", 5)))
+    if t > C("a1", 6):
+        sticker(v, "BROKEN SINCE MARCH", 700, 1100, (214, 70, 70), size=48, rot_deg=-5, scale=pop(t, C("a1", 6)))
 
 
 def sh_a2(v, t, a, b):
     u = t - a
-    rip = C("a2", 11)
+    rip = C("a2", 12)
     v.cam(lerp(1.0, 1.08, u / (b - a)), 540, 960, 14 * math.exp(-(t - rip) * 6) if t > rip else 0, t)
     sc.apartment(v, t, 1.0)
     k = 0.74
@@ -200,15 +200,15 @@ def sh_a2(v, t, a, b):
                 OE(v, bx, by, 14, 14, (240, 240, 240), 3)
         O(v, [(xin - 120 * k, marlo_head_y(1760, k) + 700 * k), (xin - 60 * k, marlo_head_y(1760, k) + 640 * k), (xin - 20 * k, marlo_head_y(1760, k) + 720 * k),
               (xin - 70 * k, marlo_head_y(1760, k) + 780 * k)], (250, 250, 250), 4)
-    sticker(v, "ATTEMPT 2", 190, 110, (255, 190, 40), fg=(30, 30, 40), size=60, rot_deg=-4, scale=pop(t, a + 0.1), stroke=0)
-    sticker(v, "SIZE: 2019", 800, 520, (120, 120, 150), size=60, rot_deg=5, scale=pop(t, C("a2", 5)))
+    sticker(v, "TRY #2", 190, 110, (255, 190, 40), fg=(30, 30, 40), size=60, rot_deg=-4, scale=pop(t, a + 0.1), stroke=0)
+    sticker(v, "SIZE: 2019", 800, 520, (120, 120, 150), size=60, rot_deg=5, scale=pop(t, C("a2", 6)))
     if t > rip:
         sticker(v, "RIP!", 300, 620, (214, 70, 70), size=140, rot_deg=-8, scale=pop(t, rip, 0.2))
 
 
 def sh_a3(v, t, a, b):
     u = t - a
-    stripe = C("a3", 6)
+    stripe = C("a3", 7)
     v.cam(lerp(1.0, 1.1, u / (b - a)), 540, 980, 8 * math.sin(t * 50) if (u > 0.5 and t < stripe + 0.1) else 0, t)
     sc.bathroom(v, t)
     OR(v, 250, 230, 830, 880, (236, 246, 250), 26, 9)                                   # big mirror
@@ -235,14 +235,14 @@ def sh_a3(v, t, a, b):
             if dt > 0:
                 O(v, rot([(X + (i - 5) * 30, Y - 150 * kk + 700 * dt * dt), (X + (i - 5) * 30 + 40, Y - 150 * kk + 700 * dt * dt + 14),
                           (X + (i - 5) * 30 + 10, Y - 150 * kk + 700 * dt * dt + 34)], X, Y, i), (98, 70, 54), 3)
-    sticker(v, "ATTEMPT 3", 190, 110, (255, 190, 40), fg=(30, 30, 40), size=60, rot_deg=-4, scale=pop(t, a + 0.1), stroke=0)
-    if t > C("a3", 7):
-        sticker(v, "OOPS", 760, 600, (214, 70, 70), size=130, rot_deg=7, scale=pop(t, C("a3", 7), 0.2))
+    sticker(v, "TRY #3", 190, 110, (255, 190, 40), fg=(30, 30, 40), size=60, rot_deg=-4, scale=pop(t, a + 0.1), stroke=0)
+    if t > C("a3", 8):
+        sticker(v, "OOPS", 760, 600, (214, 70, 70), size=130, rot_deg=7, scale=pop(t, C("a3", 8), 0.2))
 
 
 def sh_a4(v, t, a, b):
     u = t - a
-    p0 = C("a4", 5)
+    p0 = C("a4", 6)
     prog = clamp((t - p0) / max(0.1, (b - p0)))
     v.cam(1.0, 540, 960, 0, t)
     sc.apartment(v, t, 0.9, dim=0.1 + 0.3 * prog)
@@ -264,10 +264,10 @@ def sh_a4(v, t, a, b):
         for cx_, cy_, sg in ((0, 0, 1), (1080, 0, -1)):
             for r in (90, 180, 280):
                 v.line([(cx_ + sg * r * prog, cy_), (cx_ + sg * r * 0.7 * prog, cy_ + r * 0.7 * prog), (cx_, cy_ + r * prog)], 3, (235, 235, 235))
-    sticker(v, "ATTEMPT 4", 190, 110, (255, 190, 40), fg=(30, 30, 40), size=60, rot_deg=-4, scale=pop(t, a + 0.1), stroke=0)
+    sticker(v, "TRY #4", 190, 110, (255, 190, 40), fg=(30, 30, 40), size=60, rot_deg=-4, scale=pop(t, a + 0.1), stroke=0)
     sticker(v, "BUFFERING... %d%%" % min(99, int(40 + 59 * clamp(u / (b - a)))), 540, 560, (60, 90, 170), size=54, rot_deg=0, scale=pop(t, a + 0.3))
-    if t > C("a4", 8):
-        sticker(v, "11 MINUTES LATER", 540, 780, (214, 70, 70), size=70, rot_deg=-3, scale=pop(t, C("a4", 8)))
+    if t > C("a4", 9):
+        sticker(v, "11 MINUTES LATER", 540, 780, (214, 70, 70), size=70, rot_deg=-3, scale=pop(t, C("a4", 9)))
 
 
 def bubble(v, text, x, y, size=54, k=1.0):
@@ -285,7 +285,15 @@ def bubble(v, text, x, y, size=54, k=1.0):
 
 def sh_rehearse(v, t, a, b):
     u = t - a
-    v.cam(lerp(1.0, 1.06, u / (b - a)), 540, 960, 0, t)
+    c2_, c3_, r3_ = C("r2", 12), C("r2", 14), B("r3")
+    zoom = 1.06
+    if C("r2", 8) <= t < C("r2", 8) + 0.9:
+        zoom += 0.18 * ease_out((t - C("r2", 8)) / 0.2)
+    if c2_ <= t < c3_:
+        zoom += 0.3 * ease_out((t - c2_) / 0.2)
+    if r3_ <= t < r3_ + 1.2:
+        zoom += 0.2 * ease_out((t - r3_) / 0.15)
+    v.cam(zoom, 540, lerp(960, 860, clamp(zoom - 1.06) * 3), 7 * math.exp(-(t - r3_) * 6) if t >= r3_ else 0, t)
     sc.bathroom(v, t)
     OR(v, 200, 220, 880, 900, (236, 246, 250), 28, 9)
     v.line([(260, 840), (480, 280)], 14, (255, 255, 255))
@@ -301,8 +309,9 @@ def sh_rehearse(v, t, a, b):
         expr = "excited" if t < c1 else "peek_l" if t < c2 else "worried" if t < c3 else "flat"
     if t >= r3:
         pose = dict(bob=0, lsh=70, lel=-130, rsh=-70, rel=130); expr = "worried"
-    M(v, "before", expr, 540, hy, k, **pose)
-    hx, hy2 = body.hand_pos(540, hy, k, "R", pose["rsh"], pose["rel"])
+    px_ = 540 + (90 * math.sin(u * 1.5) if (c0 <= t < r3) else 0)
+    M(v, "before", expr, px_, hy, k, **pose)
+    hx, hy2 = body.hand_pos(px_, hy, k, "R", pose["rsh"], pose["rel"])
     if t < r3:
         for q in range(3):    # cue cards
             O(v, rot([(hx - 36 + q * 8, hy2 - 50 - q * 6), (hx + 36 + q * 8, hy2 - 50 - q * 6), (hx + 36 + q * 8, hy2 + 20 - q * 6), (hx - 36 + q * 8, hy2 + 20 - q * 6)], hx, hy2, 0.2 + q * 0.1), (255, 255, 255), 4)
@@ -358,7 +367,21 @@ def sh_text(v, t, a, b):
 
 
 NEW = {"invite": sh_invite, "a1": sh_a1, "a2": sh_a2, "a3": sh_a3, "a4": sh_a4, "rehearse": sh_rehearse, "text": sh_text}
-OLD = {"open": sh_open, "tub": sh_tub, "socks": sh_socks, "phone": sh_phone, "chat": sh_chat, "worry": sh_worry, "hud": sh_hud,
+def sh_tub3(v, t, a, b):
+    sh_tub(v, t, a, b)          # camera + scene set by the original shot
+    t0 = C("l1", 15)
+    if t >= t0:
+        k = clamp((t - t0) / 0.55)
+        x = lerp(600, 810, k); y = lerp(1130, 400, k) - 260 * math.sin(math.pi * k)
+        if k < 1:
+            OE(v, x, y, 15, 15, (200, 140, 60), 3)
+        else:
+            sparkle(v, 810, 400, 40 + 20 * math.sin((t - t0) * 20), (255, 240, 170))
+            OE(v, 810, 400, 15, 15, (200, 140, 60), 3)
+            sticker(v, "BULLSEYE!", 760, 560, (80, 180, 90), size=60, rot_deg=6, scale=pop(t, t0 + 0.55, 0.2))
+
+
+OLD = {"open": sh_open, "tub": sh_tub3, "socks": sh_socks, "phone": sh_phone, "chat": sh_chat, "worry": sh_worry, "hud": sh_hud,
        "glow": sh_glow, "fan": sh_fan, "drawer": sh_drawer, "poll": sh_poll, "loop": sh_loop}
 
 
