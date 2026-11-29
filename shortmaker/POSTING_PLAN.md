@@ -30,3 +30,17 @@ Instagram "AI info". Field names (vendor-documented, verify): TikTok is_aigc, Yo
 ## Length
 Our videos are 65-75 s. Platform limits found: YouTube Shorts up to 3 min; TikTok per-account (Buffer auto-publishes up to 10 min);
 Instagram Reels via Buffer 3 s to 15 min (sources conflict, one says 90 s through the Graph API). Test with the real file.
+
+## API-service comparison (official pages read 2026-11-29; unverified items marked)
+- Upload-Post: Free $0 (no TikTok, 10 uploads/mo, 2 profiles); Basic $24/mo ($16/mo annual) with TikTok. No free trial. Cancel in settings;
+  refund terms conflict (pricing page: 15-day money-back; Terms 7.3: non-refundable). Params: TikTok privacy_level SELF_ONLY, post_mode MEDIA_UPLOAD (draft);
+  YouTube privacyStatus private; Instagram media_type REELS (no private/draft option). AI labels: is_aigc / is_ai_generated / containsSyntheticMedia.
+  Daily caps per account: IG 50, TikTok 15, YouTube 30. Vendor says it runs its own approved TikTok app (unverified). Stores OAuth tokens.
+- Ayrshare: Premium $149/mo; trial is the $299 Launch plan for 28 days, card required. Cancel with 48 h refund option. Too expensive.
+- Publer Business: API only on Business; live price page unreadable; 14-day trial (card unknown); direct-vs-reminder TikTok unclear. Unverified.
+- Post Bridge: $39/mo, 7-day trial; API reference unreadable; privacy/AI-label params not found. Unverified.
+- Buffer free: API included but no upload endpoint (needs a public media URL); privacy and AI-label fields not found.
+
+## Secure key handling
+The owner creates the API key in the service's dashboard. It is entered only through the secure credential form (never in chat, never in git).
+Every API post needs the owner's explicit approval first (exact payload shown).
