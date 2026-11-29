@@ -1,0 +1,282 @@
+"""Audio engine: free local TTS (Piper / espeak-ng), synthesized SFX + music, ducking mixer."""
+import subprocess, wave, os, sys
+import numpy as np
+from scipy import signal
+from scipy.ndimage import uniform_filter1d
+
+SR = 44100
+HERE = os.path.dirname(os.path.abspath(__file__))
+VOICE_MODEL = os.path.join(HERE, "..", "voices", "en_US-lessac-medium.onnx")
+rng = np.random.default_rng(7)
+
+
+# ---------------------------------------------------------------- helpers
+def t_arr(dur):
+    return np.arange(int(dur * SR)) / SR
+
+def read_wav(path):
+    with wave.open(path) as w:
+        sr, n, ch = w.getframerate(), w.getnframes(), w.getnchannels()
+        x = np.frombuffer(w.readframes(n), dtype=np.int16).astype(np.float32) / 32768
+    if ch > 1:
+        x = x.reshape(-1, ch).mean(1)
+    if sr != SR:
+        g = np.gcd(sr, SR)
+        x = signal.resample_poly(x, SR // g, sr // g)
+    return x.astype(np.float32)
+
+def env_exp(n, decay):
+    return np.exp(-np.arange(n) / SR / decay)
+
+def sweep(f0, f1, dur, shape="sine", curve=1.0):
+    t = t_arr(dur)
+    k = (t / dur) ** curve
+    f = f0 + (f1 - f0) * k
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    if shape == "sine":
+        return np.sin(ph)
+    if shape == "tri":
+        return signal.sawtooth(ph, 0.5)
+    if shape == "square":
+        return signal.square(ph) * 0.6
+    return signal.sawtooth(ph)
+
+def band(x, lo, hi):
+    sos = signal.butter(4, [lo, hi], btype="band", fs=SR, output="sos")
+    return signal.sosfilt(sos, x)
+
+def lowp(x, fc):
+    return signal.sosfilt(signal.butter(4, fc, btype="low", fs=SR, output="sos"), x)
+
+def noise(dur):
+    return rng.standard_normal(int(dur * SR)).astype(np.float32)
+
+def fade(x, a=0.005, b=0.01):
+    x = x.copy()
+    na, nb = int(a * SR), int(b * SR)
+    if na: x[:na] *= np.linspace(0, 1, na)
+    if nb: x[-nb:] *= np.linspace(1, 0, nb)
+    return x
+
+
+# ---------------------------------------------------------------- TTS (free, local)
+def tts_piper(text, out_wav, length_scale=1.0):
+    cmd = [sys.executable, "-m", "piper", "-m", VOICE_MODEL, "-f", out_wav,
+           "--length-scale", str(length_scale)]
+    subprocess.run(cmd, input=text.encode(), check=True, capture_output=True)
+
+def tts_espeak(text, out_wav, pitch=88, speed=150):
+    subprocess.run(["espeak-ng", "-v", "en-us", "-p", str(pitch), "-s", str(speed), "-w", out_wav, text],
+                   check=True, capture_output=True)
+
+def speech_region(x, thr=0.02):
+    """Return (start, end) seconds of the voiced region."""
+    a = np.abs(x)
+    idx = np.where(uniform_filter1d(a, 441) > thr * a.max())[0]
+    return idx[0] / SR, idx[-1] / SR
+
+
+# ---------------------------------------------------------------- SFX (all synthesized here)
+def sfx_sneeze():
+    """Cartoon 'AH-CHOO' blast: breathy burst + thump + squeak tail."""
+    n = noise(0.7)
+    burst = band(n, 500, 5000) * env_exp(len(n), 0.12) * 1.6
+    burst[: int(0.01 * SR)] *= np.linspace(0, 1, int(0.01 * SR))
+    thump = sweep(150, 40, 0.5, "sine") * env_exp(int(0.5 * SR), 0.12)
+    squeak = sweep(1300, 700, 0.35, "sine") * env_exp(int(0.35 * SR), 0.12) * 0.25
+    out = np.zeros(int(0.8 * SR), np.float32)
+    out[: len(burst)] += burst * 0.8
+    out[: len(thump)] += thump * 1.1
+    out[int(0.1 * SR): int(0.1 * SR) + len(squeak)] += squeak
+    return out
+
+def sfx_whistle_fall(dur=1.2):
+    """Slide-whistle flying + falling."""
+    up = sweep(500, 1700, dur * 0.4, "sine", 0.7)
+    dn = sweep(1700, 260, dur * 0.6, "sine", 1.0)
+    w = np.concatenate([up, dn]) * 0.35
+    vib = 1 + 0.08 * np.sin(2 * np.pi * 8 * t_arr(len(w) / SR))
+    return fade(w * vib, 0.02, 0.1)
+
+def sfx_bonk():
+    """Rubber squeak + hollow bonk."""
+    sq = sweep(480, 1150, 0.18, "tri") * env_exp(int(0.18 * SR), 0.12) * 0.5
+    bonk = sweep(320, 130, 0.25, "sine") * env_exp(int(0.25 * SR), 0.07)
+    out = np.zeros(int(0.4 * SR), np.float32)
+    out[: len(bonk)] += bonk * 1.1
+    out[: len(sq)] += sq
+    return out
+
+def sfx_bloop():
+    """Underwater bloop-bloop + splash."""
+    n = noise(0.6)
+    splash = band(n, 700, 7000) * env_exp(len(n), 0.12) * 0.9
+    out = np.zeros(int(1.2 * SR), np.float32)
+    out[: len(splash)] += splash
+    for i, f0 in enumerate([520, 400, 300]):
+        b = sweep(f0, f0 * 0.45, 0.2, "sine") * env_exp(int(0.2 * SR), 0.08) * 0.8
+        o = int((0.28 + 0.24 * i) * SR)
+        out[o: o + len(b)] += b[: len(out) - o]
+    return out
+
+def sfx_squawk():
+    """Annoyed gull: two formant-ish warbles."""
+    out = np.zeros(int(0.7 * SR), np.float32)
+    for o, f in [(0.0, 760), (0.3, 640)]:
+        base = sweep(f, f * 0.72, 0.28, "saw")
+        base = band(base, 500, 3200) * env_exp(int(0.28 * SR), 0.2)
+        mod = 1 + 0.5 * np.sin(2 * np.pi * 38 * t_arr(0.28))
+        s = base * mod
+        i = int(o * SR)
+        out[i: i + len(s)] += s * 0.7
+    return out
+
+def sfx_whoosh(dur=0.35, hi=5000):
+    n = noise(dur)
+    a = lowp(n, 700)
+    b = band(n, 700, hi)
+    k = np.linspace(0, 1, len(n))
+    env = np.sin(np.pi * k) ** 1.4
+    return (a * (1 - k) + b * k) * env * 0.8
+
+def sfx_tiny_sneeze():
+    n = noise(0.3)
+    x = band(n, 1500, 7000) * env_exp(len(n), 0.07)
+    sq = sweep(1700, 1100, 0.2, "sine") * env_exp(int(0.2 * SR), 0.06) * 0.4
+    x[: len(sq)] += sq
+    return x * 0.8
+
+def sfx_pop():
+    return sweep(900, 400, 0.08, "sine") * env_exp(int(0.08 * SR), 0.03) * 0.5
+
+def sfx_chime():
+    """Bright bell, long tail."""
+    out = np.zeros(int(2.6 * SR), np.float32)
+    for f, g, d in [(880, 1.0, 1.3), (1320, 0.7, 1.0), (1760, 0.5, 0.8), (2640, 0.3, 0.5), (3520, 0.18, 0.4)]:
+        x = np.sin(2 * np.pi * f * t_arr(2.6)) * env_exp(len(out), d) * g
+        out += x
+    return out * 0.35
+
+def sfx_swell(dur=1.0):
+    n = noise(dur)
+    x = band(n, 300, 6000) * np.linspace(0, 1, len(n)) ** 2
+    t = sweep(220, 880, dur, "tri") * np.linspace(0, 1, int(dur * SR)) ** 2 * 0.4
+    return (x * 0.5 + t) * 0.9
+
+def sfx_horn():
+    t = t_arr(0.9)
+    x = (np.sin(2 * np.pi * 110 * t) + 0.5 * np.sin(2 * np.pi * 220 * t) + 0.25 * np.sin(2 * np.pi * 330 * t))
+    return fade(x * 0.35, 0.08, 0.3) * np.hanning(len(t)) ** 0.3
+
+def sfx_thunder(dur=2.2):
+    n = lowp(noise(dur), 220)
+    return n * np.exp(-t_arr(dur) / 0.9) * 2.2 * np.minimum(1, t_arr(dur) / 0.05)
+
+def sfx_inhale(dur=1.5):
+    """Rising 'hhhhh' inhale + nostril whistle; built to loop into the opening sneeze."""
+    n = noise(dur)
+    k = np.linspace(0, 1, len(n))
+    x = band(n, 600, 3500) * k ** 1.5 * 0.9
+    wh = sweep(900, 1500, dur, "sine") * k ** 3 * 0.12
+    return fade(x + wh, 0.05, 0.0)
+
+def sfx_dust():
+    n = noise(0.5)
+    return band(n, 2500, 9000) * np.hanning(len(n)) * 0.35
+
+def sfx_zing():
+    return sweep(1800, 600, 0.35, "sine") * env_exp(int(0.35 * SR), 0.12) * 0.4
+
+SFX = {
+    "sneeze": sfx_sneeze, "whistle": sfx_whistle_fall, "bonk": sfx_bonk, "bloop": sfx_bloop,
+    "squawk": sfx_squawk, "whoosh": sfx_whoosh, "tiny_sneeze": sfx_tiny_sneeze, "pop": sfx_pop,
+    "chime": sfx_chime, "swell": sfx_swell, "horn": sfx_horn, "thunder": sfx_thunder,
+    "inhale": sfx_inhale, "dust": sfx_dust, "zing": sfx_zing,
+}
+
+
+# ---------------------------------------------------------------- music (original, synthesized)
+def music(dur, bpm=90):
+    """Warm pad + soft pluck arpeggio. Original progression written for this project."""
+    beat = 60 / bpm
+    bar = beat * 4
+    n = int(dur * SR)
+    out = np.zeros(n, np.float32)
+    # chords (MIDI): Am - F - C - G(add9) cycling; last 2 bars lift to major feel
+    prog = [[57, 60, 64], [53, 57, 60], [48, 55, 64], [55, 59, 62, 66]]
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+    nbars = int(np.ceil(dur / bar))
+    for b in range(nbars):
+        ch = prog[b % 4]
+        t0 = int(b * bar * SR)
+        ln = min(int(bar * 1.15 * SR), n - t0)
+        if ln <= 0:
+            break
+        tt = np.arange(ln) / SR
+        pad = np.zeros(ln, np.float32)
+        for m in ch:
+            f = hz(m)
+            pad += np.sin(2 * np.pi * f * tt) + 0.4 * np.sin(2 * np.pi * (f * 1.004) * tt)
+        env = np.minimum(1, tt / 0.25) * np.minimum(1, (bar * 1.15 - tt) / 0.5)
+        out[t0:t0 + ln] += pad * env * 0.05
+        # arpeggio: eighth notes
+        for i in range(8):
+            m = ch[i % len(ch)] + (12 if i % 2 else 24)
+            f = hz(m)
+            o = int((b * bar + i * beat / 2) * SR)
+            pl = int(0.5 * SR)
+            if o + pl > n:
+                break
+            tt2 = np.arange(pl) / SR
+            x = (np.sin(2 * np.pi * f * tt2) + 0.3 * np.sin(2 * np.pi * 2 * f * tt2)) * np.exp(-tt2 / 0.18)
+            out[o:o + pl] += x * 0.035
+        # soft bass on beat 1 and 3
+        for bt in (0, 2):
+            o = int((b * bar + bt * beat) * SR)
+            bl = int(0.6 * SR)
+            if o + bl > n:
+                break
+            tt3 = np.arange(bl) / SR
+            out[o:o + bl] += np.sin(2 * np.pi * hz(ch[0] - 12) * tt3) * np.exp(-tt3 / 0.3) * 0.09
+    return lowp(out, 5500)
+
+
+# ---------------------------------------------------------------- mixer
+def place(track, clip, at, gain=1.0):
+    i = int(at * SR)
+    if i >= len(track):
+        return
+    clip = clip[: len(track) - i]
+    track[i:i + len(clip)] += clip * gain
+
+def duck_envelope(voice, depth_db=-12.0):
+    a = np.abs(voice)
+    e = uniform_filter1d(a, int(0.12 * SR))
+    mask = np.clip(e / 0.02, 0, 1)
+    mask = uniform_filter1d(mask, int(0.25 * SR))
+    g = 10 ** (depth_db / 20)
+    return 1 - mask * (1 - g)
+
+def mix_all(dur, voice_clips, sfx_events, music_gain=1.0, out_path="mix.wav"):
+    """voice_clips: [(audio, start_s, gain)]; sfx_events: [(time, name, gain)]"""
+    n = int(dur * SR)
+    voice = np.zeros(n, np.float32)
+    for a, s, g in voice_clips:
+        place(voice, fade(a, 0.01, 0.03), s, g)
+    sfx = np.zeros(n, np.float32)
+    for t, name, g in sfx_events:
+        place(sfx, SFX[name](), t, g)
+    mus = music(dur) * music_gain
+    mus *= duck_envelope(voice)
+    # ambient rain bed (very quiet)
+    rain = band(noise(dur), 2500, 9000) * 0.012
+    tot = voice * 1.0 + sfx * 1.0 + mus + rain
+    tot = tot * np.minimum(1, np.linspace(0, 1, n) * dur / 0.05)  # tiny fade-in guards clicks
+    # gentle limiter then normalize to -1 dBFS
+    tot = np.tanh(tot * 1.1) / np.tanh(1.1)
+    tot *= 10 ** (-1 / 20) / max(1e-6, np.abs(tot).max())
+    pcm = (np.clip(tot, -1, 1) * 32767).astype(np.int16)
+    with wave.open(out_path, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes(pcm.tobytes())
+    return out_path
