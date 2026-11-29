@@ -2,9 +2,17 @@
 
 Status: waiting for owner OK. Nothing posts until the owner approves each video, caption and hashtag set.
 
-## Recommendation
-Publer (Business plan after a free trial), with Buffer as the backup. Reasons and caveats are in the chat report.
-Do not build our own poster: TikTok and YouTube API projects stay private-only until each passes its own audit.
+## Recommendation (revised after the free-tools search)
+Free-first, partly manual: upload once to Buffer's free plan (3 channels), or use each platform's own free scheduler as the zero-third-party fallback.
+No installs, no paid plan, no API keys needed to start. Publer Business (about $21/mo) stays the later option if full automation is wanted.
+Not recommended: self-hosting (Postiz/n8n) or building our own poster: TikTok and YouTube API projects stay private-only until each passes its own audit.
+
+## Free options reviewed (official APIs or approved services only)
+- Platform schedulers (Meta Business Suite, TikTok web, YouTube Studio): free, public, no reviews; manual uploads x3.
+- Buffer free: 3 channels, 10 scheduled posts per channel; direct publishing to Instagram/TikTok; reminders only for effects/audio.
+- Publer free: 3 accounts, 10 scheduled posts each, no API.
+- Upload-Post + guyaga skill: free plan has no TikTok (Basic $24/mo); skill is one commit (Mar 2026), docs-only, one host (api.upload-post.com), MIT.
+- Excluded by rules: browser-bot uploaders and unofficial-API libraries.
 
 ## Security rules
 - No passwords, API keys or tokens in chat or in git. `.gitignore` blocks `.env`, `*.key`, `*.pem`, `secrets/`, `tokens*.json`.
