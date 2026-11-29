@@ -9,3 +9,11 @@ __pycache__/
 .reanimate/
 reference/
 voices/*.bin
+
+# secrets: never commit keys or tokens
+.env
+.env.*
+*.key
+*.pem
+secrets/
+tokens*.json
