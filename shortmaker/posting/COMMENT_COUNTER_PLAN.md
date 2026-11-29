@@ -20,3 +20,14 @@ Episode k's A/B winner (owner-approved) decides a scene in episode k+7, so a rol
 posting (post is 2:00 PM ET). Owner approves the winner before it is used.
 
 ## Open decisions: publishing method (AI labels/visibility), where the counter runs, vote policy (first vs latest).
+
+## GitHub tool search (2026-11-29): five candidates, two shortlisted
+Reviewed (read-only, nothing run): trypostit/trypost-agent (docs-only skill, hosted MCP, OAuth), mysocialio/mysocial-intelligence (docs-only skills, hosted MCP, OAuth),
+guyaga/claude-code-social-media-skill (docs-only, Upload-Post). Not code-reviewed: gitroomhq/postiz-app and trypostit/trypost app repos, Mixpost.
+- Postiz (AGPL-3.0, 42.6k stars, active): Cloud Standard $29/mo (5 channels), 7-day trial needs a payment method, refund wording conflicts. MCP/CLI/API; AI fields made_with_ai
+  (YouTube/Instagram); TikTok SELF_ONLY; self-host needs own apps + platform reviews. No comment reading. Absolute UTC times in API (handle DST).
+- TryPost (AGPL-3.0, 1.6k stars, active): Cloud $19/mo ($190/yr); no trial/refund found; fields is_aigc (TikTok), is_ai_generated (YouTube/Instagram); privacy_level SELF_ONLY,
+  privacy_status private; drafts + pending_approval; per-channel IANA-timezone posting schedule. No comment reading.
+- Mysocial (MIT plugin, new): reads history incl. comments; comment analysis paid ($49/mo); Instagram comment collection currently off; TikTok comments via an
+  unspecified third-party data provider (conflicts with the no-scraper rule). Not suitable as a vote counter.
+- None counts A/B votes; none reads TikTok comments officially. Counter = our own read-only YouTube + Instagram API code; TikTok manual.
