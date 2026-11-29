@@ -23,7 +23,7 @@ GOLD = (255, 200, 60)
 # ---------------------------------------------------------------- script (original); lines follow each other with short gaps
 VOICE = dict(voice="am_adam")
 NARRATION = [
-    dict(id="l0", text="Day thirty. Sharp suit. Perfect hair.", gap=0.10, speed=1.15),
+    dict(id="l0", text="Day thirty. Sharp suit. Perfect hair.", gap=0.45, speed=1.15),
     dict(id="l1", text="But thirty days earlier? This is Marlo. Eating cereal in an empty bathtub. With a fork.", gap=0.10, speed=1.22),
     dict(id="l1b", text="Two years since his last haircut. Zero matching socks.", gap=0.12, speed=1.22),
     dict(id="l2", text="Then his best friend Priya texts. Her wedding is in thirty days. Is he still the best man?", gap=0.18, speed=1.2),
@@ -31,7 +31,7 @@ NARRATION = [
     dict(id="l3b", text="Her birthday. Her housewarming. Always too embarrassed to be seen.", gap=0.12, speed=1.2),
     dict(id="l4", text="Now he has thirty days to finally show up. And you control his glow up.", gap=0.35, speed=1.2),
     dict(id="l5", text="But first, there's a sock on his ceiling fan. And a drawer of unsent letters.", gap=0.15, speed=1.2),
-    dict(id="l6", text="You decide Marlo's next upgrade. Comment A for a new outfit, or B for a fitness glow up.", gap=0.30, speed=1.18),
+    dict(id="l6", text="You decide Marlo's next upgrade. Comment letter A, for a new outfit. Or letter B, for a fitness glow up.", gap=0.30, speed=1.18),
     dict(id="l7", text="Follow to see the winner.", gap=0.15, speed=1.15),
 ]
 HOOK = dict(lines=["DAY 30?!"], start=0.0, end=1.7)
@@ -62,7 +62,7 @@ def setup():
     ]
     S_ = {n: (a, b) for n, a, b in SHOTS}
     FLASHES = [(0.0, 0.7), (o - 0.05, 0.9), (C("l2", 10), 0.35)]
-    ev = [(0.0, "fanfare", 1.0), (0.0, "cheer", 0.7), (o - 0.08, "scratch", 1.0), (o, "impact", 0.5)]
+    ev = [(0.0, "fanfare", 1.0), (0.0, "cheer", 0.5), (o - 0.08, "scratch", 1.0), (o, "impact", 0.5)]
     ev += [(0.15 + 0.27 * i, "step", 0.8) for i in range(5)]
     for n, a, b in SHOTS[1:]:
         ev.append((a, "whoosh", 0.5))
@@ -75,9 +75,9 @@ def setup():
            (S_["worry"][0], "swell", 0.6), (S_["hud"][0] + 0.12, "ding", 0.9), (S_["hud"][0] + 0.4, "pop", 0.8),
            (S_["glow"][0] - 0.9, "riser", 0.8), (S_["glow"][0], "zing", 0.8), (S_["glow"][0] + 0.1, "impact", 0.7),
            (S_["fan"][0] + 0.2, "whirr", 0.8), (S_["fan"][0] + 1.5, "gasp", 0.8), (S_["fan"][0] + 1.55, "pop", 0.8),
-           (S_["drawer"][0] + 0.1, "swell", 0.7), (S_["drawer"][0] + 0.8, "impact", 0.6),
+           (S_["drawer"][0] + 0.02, "impact", 0.6),
            (S_["poll"][0] - 0.8, "riser", 0.9), (S_["poll"][0] + 0.12, "pop", 0.8), (S_["poll"][0] + 0.42, "pop", 0.8),
-           (C("l6", 6), "ding", 0.9), (C("l6", 12), "ding", 0.9), (B("l7"), "ding", 0.9), (dur - 0.4, "swoosh_up", 0.7)]
+           (C("l6", 6), "ding", 0.9), (C("l6", 13), "ding", 0.9), (B("l7"), "ding", 0.9), (dur - 0.4, "swoosh_up", 0.7)]
     SFX_EVENTS = sorted(ev)
     SECTIONS = [(S_["flash0"][0], S_["worry"][1], -9.0, "sad"), (S_["tub"][0], S_["phone"][1], -2.0, "bright"),
                 (S_["hud"][0], S_["fan"][1], 1.0, "bright"), (S_["poll"][0], dur, 3.0, "bright")]
@@ -370,7 +370,7 @@ def sh_poll(v, t, a, b):
     sc.apartment(v, t, 0.9, dim=0.25)
     hud(v, t, -9)
     a_in, b_in = ease_back((u - 0.1) / 0.35), ease_back((u - 0.35) / 0.35)
-    ta, tb = (C("l6", 6), C("l6", 6) + 1.3), (C("l6", 12), C("l6", 12) + 1.4)
+    ta, tb = (C("l6", 6), C("l6", 6) + 1.5), (C("l6", 13), C("l6", 13) + 1.6)
     ba = 1.0 if ta[0] - 0.1 <= t < ta[1] else 0.0
     bb = 1.0 if tb[0] - 0.1 <= t < tb[1] else 0.0
     bob = 6 * math.sin(t * 2.4)

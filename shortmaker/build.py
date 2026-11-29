@@ -150,6 +150,7 @@ def main():
     ap.add_argument("story")
     ap.add_argument("--stills")
     ap.add_argument("--audio-only", action="store_true")
+    ap.add_argument("--mux-only", action="store_true", help="reuse rendered frames, rebuild audio and mux")
     ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args()
 
@@ -162,7 +163,7 @@ def main():
     clips, caps, cues = make_voices(story, bdir)
     json.dump({"cues": cues, "caps": caps}, open(os.path.join(bdir, "timing.json"), "w"))
 
-    if not a.audio_only:
+    if not a.audio_only and not a.mux_only:
         with Pool(a.workers) as p:
             cd = os.path.join(ROOT, "build", "sprites")
             p.map(_spr, sprites.all_jobs(cd))
@@ -193,11 +194,12 @@ def main():
 
     fdir = os.path.join(bdir, "frames"); os.makedirs(fdir, exist_ok=True)
     n = int(story.DURATION * FPS)
-    print(f"rendering {n} frames with {a.workers} workers...")
-    with Pool(a.workers, initializer=_init, initargs=(a.story, caps, cues)) as p:
-        for k, _ in enumerate(p.imap_unordered(_render_one, [(i, fdir) for i in range(n)], chunksize=4)):
-            if k % 150 == 0:
-                print(f"  {k}/{n}", flush=True)
+    if not a.mux_only:
+        print(f"rendering {n} frames with {a.workers} workers...")
+        with Pool(a.workers, initializer=_init, initargs=(a.story, caps, cues)) as p:
+            for k, _ in enumerate(p.imap_unordered(_render_one, [(i, fdir) for i in range(n)], chunksize=4)):
+                if k % 150 == 0:
+                    print(f"  {k}/{n}", flush=True)
 
     out = os.path.join(ROOT, "output", f"{name}.mp4")
     os.makedirs(os.path.dirname(out), exist_ok=True)
