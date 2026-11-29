@@ -39,8 +39,8 @@ NARRATION = [
     dict(id="t1", text="Then she texts again.", gap=0.15, speed=1.15),
     dict(id="tp", text="No pressure. I just want you there.", gap=0.20, speed=1.0, voice_name="af_heart"),
     dict(id="t2", text="Marlo reads it. Twice.", gap=0.20, speed=1.15),
-    dict(id="l6", text="You decide Marlo's next upgrade. Comment letter A, for a new outfit. Or letter B, for a fitness glow up.", gap=0.30, speed=1.18),
-    dict(id="l7", text="Follow to see the winner.", gap=0.15, speed=1.15),
+    dict(id="l6", text="You decide Marlo's next upgrade. Comment letter A, for a new outfit. Or letter B, for a fitness glow up.", gap=0.30, speed=1.12),
+    dict(id="l7", text="Follow to see the winner.", gap=0.38, speed=1.15),
 ]
 HOOK = dict(lines=["DAY 30?!"], start=0.0, end=1.7)
 DURATION = 70.0
@@ -90,7 +90,7 @@ def setup():
            (S_["fan"][0] + 0.2, "whirr", 0.8), (S_["fan"][0] + 1.5, "gasp", 0.8), (S_["fan"][0] + 1.55, "pop", 0.8),
            (S_["drawer"][0] + 0.02, "impact", 0.6),
            (S_["text"][0] + 0.1, "ding", 0.9), (C("tp", 0), "heart", 0.9), (B("t2"), "swell", 0.7),
-           (B("l6") - 0.32, "swoosh_up", 0.8), (S_["poll"][0] + 0.12, "pop", 0.8), (S_["poll"][0] + 0.42, "pop", 0.8),
+           (B("l6") - 0.62, "swoosh_up", 0.55), (S_["poll"][0] + 0.12, "pop", 0.8), (S_["poll"][0] + 0.42, "pop", 0.8),
            (C("l6", 6), "ding", 0.9), (C("l6", 13), "ding", 0.9), (B("l7") + 0.12, "pop", 0.45), (dur - 0.4, "swoosh_up", 0.7)]
     SFX_EVENTS = sorted(ev)
     SECTIONS = [(S_["flash0"][0], S_["worry"][1], -9.0, "sad"), (S_["tub"][0], S_["phone"][1], -2.0, "bright"),

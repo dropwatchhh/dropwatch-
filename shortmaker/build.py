@@ -161,6 +161,7 @@ def main():
     ap.add_argument("story")
     ap.add_argument("--stills")
     ap.add_argument("--audio-only", action="store_true")
+    ap.add_argument("--from-frame", type=int, default=0, help="re-render only frames >= N (reuse earlier frames), then mux")
     ap.add_argument("--mux-only", action="store_true", help="reuse rendered frames, rebuild audio and mux")
     ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args()
@@ -211,7 +212,7 @@ def main():
     if not a.mux_only:
         print(f"rendering {n} frames with {a.workers} workers...")
         with Pool(a.workers, initializer=_init, initargs=(a.story, caps, cues)) as p:
-            for k, _ in enumerate(p.imap_unordered(_render_one, [(i, fdir) for i in range(n)], chunksize=4)):
+            for k, _ in enumerate(p.imap_unordered(_render_one, [(i, fdir) for i in range(a.from_frame, n)], chunksize=4)):
                 if k % 150 == 0:
                     print(f"  {k}/{n}", flush=True)
 
