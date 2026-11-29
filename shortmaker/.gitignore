@@ -4,3 +4,5 @@ voices/*.onnx.json
 # Build outputs
 build/
 output/
+__pycache__/
+*.pyc
