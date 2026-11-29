@@ -1,4 +1,6 @@
-# Posting plan (research only: nothing installed, connected or paid yet)
+# Posting plan (nothing installed, connected or paid)
+
+UPDATE: Upload-Post was dropped by the owner. Route is Buffer FREE, partly manual (Notify Me for TikTok/Instagram, YouTube Studio for YouTube).
 
 Status: waiting for owner OK. Nothing posts until the owner approves each video, caption and hashtag set.
 
