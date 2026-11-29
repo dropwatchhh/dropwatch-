@@ -125,13 +125,15 @@ class View:
 
     def text_screen(self, s, x, y, size, fill, stroke=(10, 12, 24), stroke_w=10, scale=1.0, anchor="mm"):
         """Text in screen space (output pixels), centered at x,y, optional pop scale."""
+        if scale <= 0.03:
+            return
         font = ImageFont.truetype(FONT, int(size * S))
         layer = Image.new("RGBA", (int(W * S), int(size * S * 1.8)), (0, 0, 0, 0))
         ImageDraw.Draw(layer).text((layer.width / 2, layer.height / 2), s, font=font, fill=fill + (255,),
                                    stroke_width=int(stroke_w * S), stroke_fill=stroke + (255,), anchor="mm")
         layer = layer.resize((int(layer.width * XS), layer.height), Image.LANCZOS)
         if scale != 1.0:
-            layer = layer.resize((int(layer.width * scale), int(layer.height * scale)), Image.LANCZOS)
+            layer = layer.resize((max(1, int(layer.width * scale)), max(1, int(layer.height * scale))), Image.LANCZOS)
         self.img.paste(layer, (int(x * S - layer.width / 2), int(y * S - layer.height / 2)), layer)
 
     def out(self):
