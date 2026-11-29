@@ -17,12 +17,18 @@ EXPR = {
         "smirk_l": dict(mouth="smirk", eye=0.85, look=(-12, 2), brow=(-4, -10), tilt=(0, -4)),
         "smirk_r": dict(mouth="smirk", eye=0.85, look=(12, 2), brow=(-4, -10), tilt=(0, -4)),
         "excited": dict(mouth="grin", eye=1.0, look=(0, -2), brow=(-14, -14), blush=0.6),
+        "yawn": dict(mouth="o", eye=0.12, look=(0, 0), brow=(-10, -10)),
+        "determined": dict(mouth="grin", eye=0.9, look=(0, 0), brow=(8, 8), tilt=(-10, 10)),
+        "peek_l": dict(mouth="flat", eye=0.9, look=(-14, 2), brow=(-8, -8), sweat=True),
+        "peek_r": dict(mouth="flat", eye=0.9, look=(14, 2), brow=(-8, -8), sweat=True),
+        "ew": dict(mouth="sad", eye=0.5, look=(0, 3), brow=(6, 6), tilt=(6, -6)),
     },
     "after": {
         "confident": dict(mouth="grin", eye=0.86, look=(8, -3), brow=(-2, -6), tilt=(0, -4), blush=0.5),
         "confident_blink": dict(mouth="grin", eye=0.0, look=(8, -3), brow=(-2, -6), blush=0.5),
         "laugh": dict(mouth="laugh", eye=0.45, look=(0, 0), brow=(-8, -8), blush=0.8),
         "wink": dict(mouth="grin", eye=1.0, look=(10, -2), brow=(-2, -12), blush=0.6, wink=True),
+        "smug": dict(mouth="smirk", eye=0.7, look=(10, -2), brow=(-4, -10), tilt=(0, -8), blush=0.4),
     },
 }
 

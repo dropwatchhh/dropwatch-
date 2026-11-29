@@ -249,7 +249,50 @@ def sfx_type():
         o = int((0.04 + 0.11 * i) * SR); out[o:o + len(c)] += c * 0.9
     return out
 
+def sfx_impact():
+    n = noise(0.6)
+    boom = sweep(110, 32, 0.6, "sine") * env_exp(len(n), 0.18)
+    crack = band(n, 300, 6000) * env_exp(len(n), 0.05)
+    return (boom * 1.4 + crack * 0.8) * 0.9
+
+def sfx_riser(dur=1.4):
+    n = noise(dur)
+    k = np.linspace(0, 1, len(n))
+    x = band(n, 500, 9000) * k ** 2.2
+    t = sweep(180, 1400, dur, "saw", 2.0) * k ** 3 * 0.25
+    return fade((x * 0.6 + lowp(t, 3000)) * 0.9, 0.05, 0.02)
+
+def sfx_step():
+    n = noise(0.12)
+    return (sweep(150, 60, 0.12, "sine") * env_exp(len(n), 0.03) * 0.9 + band(n, 800, 4000) * env_exp(len(n), 0.015) * 0.4)
+
+def sfx_scuff():
+    n = noise(0.22)
+    return band(n, 1500, 7000) * np.hanning(len(n)) * 0.35
+
+def sfx_cheer(dur=1.4):
+    n = noise(dur)
+    x = band(n, 500, 3200) * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * t_arr(dur))) * np.hanning(len(n)) ** 0.6
+    return x * 0.55
+
+def sfx_yawn():
+    t = t_arr(0.9)
+    f = 330 - 140 * (t / 0.9) ** 1.2
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.4 * np.sin(4 * np.pi * np.cumsum(f) / SR)
+    return fade(band(x, 200, 1600) * np.hanning(len(t)) * 0.5, 0.05, 0.1)
+
+def sfx_gasp():
+    n = noise(0.3)
+    return band(n, 900, 5000) * np.hanning(len(n)) ** 0.5 * 0.7
+
+def sfx_swoosh_up():
+    n = noise(0.4)
+    k = np.linspace(0, 1, len(n))
+    return band(n, 600, 7000) * k ** 1.5 * (1 - k) ** 0.3 * 0.9
+
 SFX = {
+    "impact": sfx_impact, "riser": sfx_riser, "step": sfx_step, "scuff": sfx_scuff, "cheer": sfx_cheer,
+    "yawn": sfx_yawn, "gasp": sfx_gasp, "swoosh_up": sfx_swoosh_up,
     "scratch": sfx_scratch, "fanfare": sfx_fanfare, "ding": sfx_ding, "womp": sfx_womp,
     "whirr": sfx_whirr, "boing": sfx_boing, "splat": sfx_splat, "type": sfx_type,
     "sneeze": sfx_sneeze, "whistle": sfx_whistle_fall, "bonk": sfx_bonk, "bloop": sfx_bloop,
@@ -339,6 +382,62 @@ def mix_all(dur, voice_clips, sfx_events, music_gain=1.0, out_path="mix.wav", bp
     # gentle limiter then normalize to -1 dBFS
     tot = np.tanh(tot * 1.1) / np.tanh(1.1)
     tot *= 10 ** (-1 / 20) / max(1e-6, np.abs(tot).max())
+    pcm = (np.clip(tot, -1, 1) * 32767).astype(np.int16)
+    with wave.open(out_path, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes(pcm.tobytes())
+    return out_path
+
+
+# ---------------------------------------------------------------- dynamic mix: sectioned music + drums + ducking
+def drums(dur, bpm, ranges):
+    beat = 60 / bpm
+    out = np.zeros(int(dur * SR), np.float32)
+    kick = sweep(130, 42, 0.18, "sine") * env_exp(int(0.18 * SR), 0.07)
+    snare = (band(noise(0.16), 1200, 7000) * env_exp(int(0.16 * SR), 0.05) * 0.7 + sweep(220, 160, 0.16, "sine") * env_exp(int(0.16 * SR), 0.04) * 0.4)
+    hat = band(noise(0.05), 6000, 12000) * env_exp(int(0.05 * SR), 0.012) * 0.35
+    for t0, t1 in ranges:
+        b = 0
+        while t0 + b * beat / 2 < t1:
+            tt = t0 + b * beat / 2
+            if b % 4 == 0 or b % 8 == 5: place(out, kick, tt, 0.9)
+            if b % 4 == 2: place(out, snare, tt, 0.8)
+            place(out, hat, tt, 0.6 if b % 2 == 0 else 0.35)
+            b += 1
+    return out
+
+def smooth_env(dur, sections, default_db=0.0):
+    """sections: [(t0, t1, gain_db, mood)] -> (gain curve, lowpass-mix curve)"""
+    n = int(dur * SR)
+    g = np.full(n, default_db, np.float32)
+    lo = np.zeros(n, np.float32)
+    for t0, t1, db, mood in sections:
+        i0, i1 = int(t0 * SR), min(n, int(t1 * SR))
+        g[i0:i1] = db
+        if mood == "sad":
+            lo[i0:i1] = 1.0
+    k = int(0.35 * SR)
+    g, lo = uniform_filter1d(g, k), uniform_filter1d(lo, k)
+    return 10 ** (g / 20), lo
+
+def mix_dynamic(dur, voice_clips, sfx_events, sections, drum_ranges, out_path, bpm=100):
+    n = int(dur * SR)
+    voice = np.zeros(n, np.float32)
+    for a, st, g in voice_clips:
+        place(voice, fade(a, 0.01, 0.03), st, g)
+    sfx = np.zeros(n, np.float32)
+    for t, name, g in sfx_events:
+        place(sfx, SFX[name](), t, g)
+    g_env, lo_env = smooth_env(dur, sections)
+    m = music(dur, bpm)
+    mus = (m * (1 - lo_env) + lowp(m, 900) * lo_env * 0.8) * g_env * 1.0
+    mus *= duck_envelope(voice, -9.0)
+    dr = drums(dur, bpm, drum_ranges) * g_env * 0.55
+    dr *= duck_envelope(voice, -7.0)
+    tot = voice * 1.05 + sfx * 1.1 + mus + dr
+    tot = tot * np.minimum(1, np.linspace(0, 1, n) * dur / 0.05)
+    tot = np.tanh(tot * 1.25) / np.tanh(1.25)
+    tot *= 10 ** (-0.8 / 20) / max(1e-6, np.abs(tot).max())
     pcm = (np.clip(tot, -1, 1) * 32767).astype(np.int16)
     with wave.open(out_path, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)

@@ -11,7 +11,7 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
-from engine import audio, draw, sprites  # noqa
+from engine import audio, draw, sprites, body  # noqa
 from engine.draw import ease_out, ease_back, W  # noqa
 
 FPS = 30
@@ -30,11 +30,13 @@ def make_voices(story, bdir):
     os.makedirs(os.path.join(bdir, "tts"), exist_ok=True)
     default = getattr(story, "VOICE", {})
     clips, caps, cues = [], [], {}
+    prev_end = 0.0
     for n in story.NARRATION:
         wav = os.path.join(bdir, "tts", n["id"] + ".wav")
         kind = n.get("voice", default.get("voice", "kokoro"))
         used = None
-        for sp in (SPEEDS if "max_end" in n else SPEEDS[:1]):
+        speeds = [n["speed"]] if "speed" in n else (SPEEDS if "max_end" in n else SPEEDS[:1])
+        for sp in speeds:
             if kind in ("kokoro", "am_adam"):
                 audio.tts_kokoro(n["text"], wav, n.get("voice_name", "am_adam"), sp)
             else:
@@ -42,19 +44,22 @@ def make_voices(story, bdir):
             x = audio.read_wav(wav)
             a, b = audio.speech_region(x)
             used = sp
-            if "max_end" not in n or n["start"] + b <= n["max_end"]:
+            if "max_end" not in n or n.get("start", 0) + b <= n["max_end"]:
                 break
-        clips.append((x, n["start"], n.get("gain", 1.0)))
-        n["_voiced"] = (n["start"] + a, n["start"] + b)
+        vs = n["start"] + a if "start" in n else prev_end + n.get("gap", 0.2)   # desired voiced start
+        place = vs - a
+        n["start"] = place
+        n["_voiced"] = (vs, vs + (b - a))
+        prev_end = vs + (b - a)
+        clips.append((x, place, n.get("gain", 1.0)))
         wc = len(n["text"].split())
-        print(f"  {n['id']:3s} speed {used:.2f}  {n['start']:5.2f}s -> {n['start'] + b:5.2f}s  {wc:2d} words  {wc / (b - a):.1f} w/s")
+        print(f"  {n['id']:3s} speed {used:.2f}  {vs:5.2f}s -> {prev_end:5.2f}s  {wc:2d} words  {wc / (b - a):.1f} w/s")
+        cues[f"start:{n['id']}"] = vs
+        cues[f"end:{n['id']}"] = prev_end
         chunks, wt = word_chunks(n)
         caps += chunks
         for i, tw in enumerate(wt):
             cues[f"{n['id']}:{i}"] = tw
-    for n, m in zip(story.NARRATION, story.NARRATION[1:]):
-        if n["_voiced"][1] > m["start"] + 0.05:
-            print(f"  WARNING: {n['id']} overlaps {m['id']}")
     return clips, caps, cues
 
 
@@ -94,6 +99,8 @@ def _init(path, caps, cues):
     global _story, _caps
     _story, _caps = load_story(path), caps
     _story.CUES.update(cues)
+    if hasattr(_story, 'setup'):
+        _story.setup()
 
 def frame_image(t):
     s = _story
@@ -121,6 +128,8 @@ def frame_image(t):
     for t0, st in getattr(s, "FLASHES", []):
         if t0 <= t < t0 + 0.3:
             img = draw.flash(img, st * (1 - (t - t0) / 0.3))
+    if hasattr(s, 'post'):
+        img = s.post(img, t)
     img = draw.vignette(img, 0.22)
     img = draw.film_grain(img, int(t * FPS), 5)
     if t >= getattr(s, "BLACK_FROM", 999):
@@ -155,19 +164,30 @@ def main():
 
     if not a.audio_only:
         with Pool(a.workers) as p:
-            p.map(_spr, sprites.all_jobs(os.path.join(ROOT, "build", "sprites")))
+            cd = os.path.join(ROOT, "build", "sprites")
+            p.map(_spr, sprites.all_jobs(cd))
+            p.map(body._job, body.all_jobs(cd))
 
     if a.stills:
         sd = os.path.join(bdir, "stills"); os.makedirs(sd, exist_ok=True)
         _init(a.story, caps, cues)
+        print("duration", getattr(_story, "DURATION", None))
         for ts in a.stills.split(","):
             pth = os.path.join(sd, f"t{float(ts):05.2f}.png")
             frame_image(float(ts)).save(pth)
         print("stills ->", sd)
         return
 
+    story.CUES.update(cues)
+    if hasattr(story, "setup"):
+        story.setup()
+        print(f"timeline: {story.DURATION:.2f}s, shots: " + ", ".join(f"{n}@{a:.1f}" for n, a, _ in story.SHOTS))
     print("audio mix...")
-    mix_path = audio.mix_all(story.DURATION, clips, story.SFX, out_path=os.path.join(bdir, "mix.wav"), bpm=100, rain=0.0)
+    mix_path = os.path.join(bdir, "mix.wav")
+    if hasattr(story, "SECTIONS"):
+        audio.mix_dynamic(story.DURATION, clips, story.SFX_EVENTS, story.SECTIONS, story.DRUMS, mix_path, bpm=100)
+    else:
+        audio.mix_all(story.DURATION, clips, story.SFX, out_path=mix_path, bpm=100, rain=0.0)
     if a.audio_only:
         print("wrote", mix_path); return
 
@@ -182,7 +202,7 @@ def main():
     out = os.path.join(ROOT, "output", f"{name}.mp4")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(fdir, "%04d.png"),
-                    "-i", mix_path, "-af", "loudnorm=I=-18.8:TP=-1.0:LRA=9",
+                    "-i", mix_path, "-af", "loudnorm=I=-18.8:TP=-1.0:LRA=11",
                     "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS),
                     "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-shortest", "-movflags", "+faststart", out], check=True)
     print("wrote", out)
