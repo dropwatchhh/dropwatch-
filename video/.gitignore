@@ -1,0 +1,13 @@
+.venv/
+.venv-tts/
+node_modules/
+out/
+cache/
+*.log
+remotion/public/voice.wav
+remotion/public/music.wav
+remotion/public/clips/*
+!remotion/public/clips/.gitkeep
+remotion/public/timing.json
+remotion/public/shots.json
+remotion/public/clips.json
