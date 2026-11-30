@@ -1,13 +1,18 @@
 N| Nine hatches opened. The ocean vanished.
-R| Saltgrass Key, noon. A mile of wet sand, and boats lying on their sides.
-N| Look at the lids. Each one has a number and a small teal wing. I have seen that wing on my father's old charts.
-R| Mission one. The lighthouse key. But Calder, the harbormaster, is blocking the stairs.
-N| He says the sea has to stay gone. Rico, the clock tower just rang, and the sand is full of tourists. Sunset is one hour away.
-N| Because he is not draining the sea. My father's timer is. Calder has been trying to stop it all week.
-R| So the sea is stored behind that gate, and at sunset it comes back all at once.
-N| One long, two short. My father's whistle code. That is the order for the hatches.
-R| I run the lighthouse stairs. You clear the beach.
-N| Everyone off the sand! Now!
-R| Hatch one. Two. Three. All the way to nine.
-N| The sea comes home slowly, like it never left. Calder shakes my hand.
-R| But look at the last lid. A map with four teal wings. Saltgrass is only one of them.
+R| Nova. Margarita is lying on the sand like she's tired. That's my boat.
+N| Look at the lids. Each has a number and a small teal wing.
+R| A wing. Great. An ocean problem and a graffiti problem.
+N| The harbormaster is blocking the lighthouse stairs.
+R| With a clipboard. The sea can't return without Form Twelve.
+N| The sea left without Form Twelve! And there are tourists picnicking on the seabed.
+R| Of course there are.
+N| Calder isn't draining it. My father's timer is. He's been trying to stop it.
+R| So at sunset the sea comes back all at once. On the picnic.
+N| Dad's whistle code. One long, two short. That's the hatch order. Everybody off the sand! Free ice cream!
+R| That is not a real thing!
+N| It worked! Go!
+R| One. Two. Three. My sleeve is stuck in six! Nine!
+N| The sea comes home slowly and floats Margarita upright.
+R| She's fine! Calder stamped Form Twelve.
+N| Rico. A tenth hatch. No number.
+R| Absolutely not. I'm going home.

@@ -1,12 +1,24 @@
 N| Fireflies spelled coordinates. Who sent them?
-R| Gatorlight Bayou, after dark. Nova guides boats here, and tonight the lights over the water counted down to dawn.
-N| Mission one. Find Doctor Okafor, the missing researcher, before the water rises.
-R| The cypress channel leads to a stilt chapel. A lamp wired to a battery. Someone built these fireflies.
-N| Then Warden Pike steps onto the dock. Turn back, he says. He wants the swamp closed and sold.
-R| The coordinates end at his pump house. Okafor is inside, hurt but alive.
-N| The lights were her rescue beacons. And Pike has been draining the farms next door through that pump.
-R| At dawn, Pike opens the floodgate to wash away the proof.
-N| I steer through the rising current.
-R| I turn the wheel by hand. The gate holds.
-N| Okafor's notes expose Pike. The bayou is protected, and the fireflies go back to blinking.
-R| But the chapel lamp has a teal wing carved in its base. Someone taught her those signals. The Mapmaker again.
+R| Nova wants to follow them. Into a swamp. At night.
+N| They count down to dawn, Rico.
+R| Reasonable people turn around.
+N| Great. I'll go alone.
+R| Fine. I'm bringing snacks. Find Doctor Okafor, the missing researcher.
+N| Shortcut! Across that log.
+R| That log blinked.
+N| It's a very slow log.
+R| Nova!
+N| The stilt chapel. A lamp wired to a battery. Someone built these fireflies.
+R| Warden Pike is on the dock. He says turn back.
+N| Finally, someone agrees with you.
+R| The coordinates end at his pump house. Okafor's inside, hurt but alive.
+N| The lights were her rescue beacons. Pike's been draining the farms next door through that pump.
+R| At dawn he opens the floodgate to wash away the proof.
+N| I'll steer through the current!
+R| Worst plan yet!
+N| Best plan! Turn the wheel!
+R| I'm turning it! By hand! It holds. And the slow log just sat on Pike's boat.
+N| Pike surrenders to a log. Okafor's notes expose him.
+R| She built ten beacons, Nova. Count the lights again.
+N| Eleven.
+R| I hate this swamp.

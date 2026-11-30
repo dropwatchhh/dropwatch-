@@ -1,14 +1,18 @@
 N| Radio says: bridge falls at six.
-R| Pelican Hollow. I run the little town station, and every night one old broadcast crackles through the static.
-N| Every broadcast so far came true. I pinned the signal on the map. It comes from the hill.
-R| Mission one, the tower. Mission two, the school basement. One reel is marked nineteen eighty seven.
-N| Haskell, the station owner, laughs. Bridges do not fall because of an old tape.
-R| Nova, listen to the voice reading the news.
-N| That is my grandmother. And this is not the future. It is the day the bridge almost failed, playing on a loop.
-R| And the same bolt is still loose. It is five forty.
-N| Rico, hold the broadcast and clear the bridge.
-R| Everyone off the bridge! Now!
-N| I climb the cables with her old wrench, and I tighten the bolt.
-R| The bridge holds. Haskell shakes your hand.
-N| The next headline reads: Nothing happened.
-R| But the reel has a teal wing on its label. Four towns, one mark. Who is the Mapmaker?
+R| It's static, Nova. It also predicted my sandwich would fall. It did not.
+N| It predicted a pigeon on the mayor's hat.
+R| That's luck.
+N| Look up.
+R| That was a very specific pigeon.
+N| The signal comes from the hill. School basement next. One reel is marked nineteen eighty seven.
+R| Mission two. Don't touch anything haunted.
+N| Haskell, the station owner, laughs. Bridges don't fall because of a tape.
+R| The tape says I drop my coffee at five forty one.
+N| That's my grandmother's voice. And it's not the future, Rico. It's the day the bridge almost failed. On a loop.
+R| So the bolt is still loose. It's five forty. Okay, let me broadcast. Attention Pelican Hollow, nobody panic. Why is nobody moving?
+N| Rico!
+R| Everyone off the bridge. Now.
+N| I climb the cables with her old wrench.
+R| The bridge holds. Nova. The pigeon is on the bridge sign.
+N| Rico, look at the reel label. A teal wing.
+R| Four towns. One mark. Somebody has been drawing us a map.

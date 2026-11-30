@@ -1,12 +1,19 @@
 N| Eleven signs lit up. Hers came first.
-R| Neon Vesper, midnight. Nova delivers packages all night, and her name just flickered over the arcade.
-N| Then the pharmacy. Then the bus stop. Eleven names, Rico. I pinned every sign on the map.
-R| I fix these signs for a living. No hacker did this. Mission one, get the control board to my shop.
-N| Every cable leads to the clock tower, and Voss, the new owner, is waiting. Shut the list down by midnight, he says, or the grid overloads.
-R| Nova, the old painter's notebook. Every name is someone who kept this city lit and was never thanked.
-N| It is a memorial program. Selling the shop started it, and Voss cut the wrong cable, so nobody can stop it.
-R| Ten minutes to midnight. Up the tower.
-N| I hold the cable. You reroute the power. Voss, help us.
-R| He helps. The last sign lights up slowly. Thank you for keeping the light on.
-N| The city glows till morning, and the shop stays open.
-R| But the painter signed that last sign. A teal wing, like the lids in Saltgrass. Who is the Mapmaker?
+R| Nice ad. What are they selling, shampoo?
+N| Rico, that's my name. And the pharmacy. And the bus stop.
+R| Marketing genius. Wait. That sign says Rico. Over my shop.
+N| Every cable goes to the clock tower. A man up there is holding giant scissors.
+R| Voss, the new owner. Shut it down by midnight, he says, or the grid overloads.
+N| Then why the scissors? Voss, no!
+R| He cut the wrong cable. The signs got brighter.
+N| Of course he did. Rico, the painter's notebook?
+R| These aren't ads. Every name kept this city lit and never got thanked. It's a memorial, and Voss made it unstoppable.
+N| Ten minutes to midnight. Hold this cable!
+R| It's sparking!
+N| It's fine!
+R| It is not fine! Voss, rubber gloves. Finally, a smart decision.
+N| Rerouted. The last sign: Thank you for keeping the light on.
+R| Wait. The last name is Voss. He paid the shop's power bill for ten years. Anonymously.
+N| The scissors guy?
+R| One more sign flickers. Gatorlight.
+N| Why Gatorlight?

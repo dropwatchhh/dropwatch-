@@ -1,5 +1,5 @@
 {
- "duration": 68.05,
+ "duration": 70.363,
  "voice": "duo",
  "speed": 1.0,
  "lines": [
@@ -8,111 +8,143 @@
    "who": "N",
    "text": "Radio says: bridge falls at six.",
    "start": 0.0,
-   "end": 2.432,
+   "end": 2.435,
    "role": "hook"
   },
   {
    "i": 1,
    "who": "R",
-   "text": "Pelican Hollow. I run the little town station, and every night one old broadcast crackles through the static.",
-   "start": 2.632,
-   "end": 9.622,
+   "text": "It's static, Nova. It also predicted my sandwich would fall. It did not.",
+   "start": 2.635,
+   "end": 8.086,
    "role": "normal"
   },
   {
    "i": 2,
    "who": "N",
-   "text": "Every broadcast so far came true. I pinned the signal on the map. It comes from the hill.",
-   "start": 9.822,
-   "end": 15.972,
+   "text": "It predicted a pigeon on the mayor's hat.",
+   "start": 8.286,
+   "end": 10.611,
    "role": "normal"
   },
   {
    "i": 3,
    "who": "R",
-   "text": "Mission one, the tower. Mission two, the school basement. One reel is marked nineteen eighty seven.",
-   "start": 16.172,
-   "end": 22.897,
+   "text": "That's luck.",
+   "start": 10.811,
+   "end": 11.82,
    "role": "normal"
   },
   {
    "i": 4,
    "who": "N",
-   "text": "Haskell, the station owner, laughs. Bridges do not fall because of an old tape.",
-   "start": 23.097,
-   "end": 28.349,
+   "text": "Look up.",
+   "start": 12.02,
+   "end": 13.021,
    "role": "normal"
   },
   {
    "i": 5,
    "who": "R",
-   "text": "Nova, listen to the voice reading the news.",
-   "start": 28.549,
-   "end": 31.215,
+   "text": "That was a very specific pigeon.",
+   "start": 13.221,
+   "end": 15.174,
    "role": "normal"
   },
   {
    "i": 6,
    "who": "N",
-   "text": "That is my grandmother. And this is not the future. It is the day the bridge almost failed, playing on a loop.",
-   "start": 31.415,
-   "end": 38.787,
+   "text": "The signal comes from the hill. School basement next. One reel is marked nineteen eighty seven.",
+   "start": 15.374,
+   "end": 21.327,
    "role": "normal"
   },
   {
    "i": 7,
    "who": "R",
-   "text": "And the same bolt is still loose. It is five forty.",
-   "start": 38.987,
-   "end": 42.934,
+   "text": "Mission two. Don't touch anything haunted.",
+   "start": 21.527,
+   "end": 24.658,
    "role": "normal"
   },
   {
    "i": 8,
    "who": "N",
-   "text": "Rico, hold the broadcast and clear the bridge.",
-   "start": 43.134,
-   "end": 46.289,
+   "text": "Haskell, the station owner, laughs. Bridges don't fall because of a tape.",
+   "start": 24.858,
+   "end": 29.411,
    "role": "normal"
   },
   {
    "i": 9,
    "who": "R",
-   "text": "Everyone off the bridge! Now!",
-   "start": 46.489,
-   "end": 49.392,
-   "role": "normal"
+   "text": "The tape says I drop my coffee at five forty one.",
+   "start": 29.611,
+   "end": 32.628,
+   "role": "dialogue"
   },
   {
    "i": 10,
    "who": "N",
-   "text": "I climb the cables with her old wrench, and I tighten the bolt.",
-   "start": 49.592,
-   "end": 53.322,
+   "text": "That's my grandmother's voice. And it's not the future, Rico. It's the day the bridge almost failed. On a loop.",
+   "start": 32.828,
+   "end": 40.16,
    "role": "normal"
   },
   {
    "i": 11,
    "who": "R",
-   "text": "The bridge holds. Haskell shakes your hand.",
-   "start": 53.522,
-   "end": 56.968,
+   "text": "So the bolt is still loose. It's five forty. Okay, let me broadcast. Attention Pelican Hollow, nobody panic. Why is nobody moving?",
+   "start": 40.36,
+   "end": 50.141,
    "role": "normal"
   },
   {
    "i": 12,
    "who": "N",
-   "text": "The next headline reads: Nothing happened.",
-   "start": 57.168,
-   "end": 60.393,
-   "role": "ending"
+   "text": "Rico!",
+   "start": 50.341,
+   "end": 51.293,
+   "role": "normal"
   },
   {
    "i": 13,
    "who": "R",
-   "text": "But the reel has a teal wing on its label. Four towns, one mark. Who is the Mapmaker?",
-   "start": 60.593,
-   "end": 67.85,
+   "text": "Everyone off the bridge. Now.",
+   "start": 51.493,
+   "end": 54.042,
+   "role": "normal"
+  },
+  {
+   "i": 14,
+   "who": "N",
+   "text": "I climb the cables with her old wrench.",
+   "start": 54.242,
+   "end": 56.513,
+   "role": "normal"
+  },
+  {
+   "i": 15,
+   "who": "R",
+   "text": "The bridge holds. Nova. The pigeon is on the bridge sign.",
+   "start": 56.713,
+   "end": 61.044,
+   "role": "normal"
+  },
+  {
+   "i": 16,
+   "who": "N",
+   "text": "Rico, look at the reel label. A teal wing.",
+   "start": 61.244,
+   "end": 64.96,
+   "role": "ending"
+  },
+  {
+   "i": 17,
+   "who": "R",
+   "text": "Four towns. One mark. Somebody has been drawing us a map.",
+   "start": 65.16,
+   "end": 70.163,
    "role": "ending"
   }
  ],
@@ -154,988 +186,982 @@
    "line": 0
   },
   {
-   "text": "Pelican",
-   "start": 2.882,
-   "end": 3.332,
-   "line": 1
-  },
-  {
-   "text": "Hollow",
-   "start": 3.332,
-   "end": 4.082,
-   "line": 1
-  },
-  {
-   "text": "I",
-   "start": 4.411,
-   "end": 4.561,
-   "line": 1
-  },
-  {
-   "text": "run",
-   "start": 4.561,
-   "end": 4.773,
-   "line": 1
-  },
-  {
-   "text": "the",
-   "start": 4.773,
-   "end": 4.848,
-   "line": 1
-  },
-  {
-   "text": "little",
-   "start": 4.848,
-   "end": 5.061,
-   "line": 1
-  },
-  {
-   "text": "town",
-   "start": 5.061,
-   "end": 5.386,
-   "line": 1
-  },
-  {
-   "text": "station",
-   "start": 5.386,
-   "end": 6.161,
-   "line": 1
-  },
-  {
-   "text": "and",
-   "start": 6.261,
-   "end": 6.386,
-   "line": 1
-  },
-  {
-   "text": "every",
-   "start": 6.386,
-   "end": 6.661,
-   "line": 1
-  },
-  {
-   "text": "night",
-   "start": 6.661,
-   "end": 6.911,
-   "line": 1
-  },
-  {
-   "text": "one",
-   "start": 6.911,
-   "end": 7.136,
-   "line": 1
-  },
-  {
-   "text": "old",
-   "start": 7.136,
-   "end": 7.411,
-   "line": 1
-  },
-  {
-   "text": "broadcast",
-   "start": 7.411,
-   "end": 8.098,
-   "line": 1
-  },
-  {
-   "text": "crackles",
-   "start": 8.098,
-   "end": 8.586,
-   "line": 1
-  },
-  {
-   "text": "through",
-   "start": 8.586,
-   "end": 8.773,
-   "line": 1
-  },
-  {
-   "text": "the",
-   "start": 8.773,
-   "end": 8.861,
+   "text": "It's",
+   "start": 2.86,
+   "end": 3.06,
    "line": 1
   },
   {
    "text": "static",
-   "start": 8.861,
-   "end": 9.736,
+   "start": 3.06,
+   "end": 3.51,
    "line": 1
   },
   {
-   "text": "Every",
-   "start": 10.097,
-   "end": 10.372,
-   "line": 2
-  },
-  {
-   "text": "broadcast",
-   "start": 10.372,
-   "end": 10.972,
-   "line": 2
-  },
-  {
-   "text": "so",
-   "start": 10.972,
-   "end": 11.147,
-   "line": 2
-  },
-  {
-   "text": "far",
-   "start": 11.147,
-   "end": 11.347,
-   "line": 2
-  },
-  {
-   "text": "came",
-   "start": 11.347,
-   "end": 11.609,
-   "line": 2
-  },
-  {
-   "text": "true",
-   "start": 11.609,
-   "end": 12.197,
-   "line": 2
-  },
-  {
-   "text": "I",
-   "start": 12.581,
-   "end": 12.743,
-   "line": 2
-  },
-  {
-   "text": "pinned",
-   "start": 12.743,
-   "end": 13.018,
-   "line": 2
-  },
-  {
-   "text": "the",
-   "start": 13.018,
-   "end": 13.118,
-   "line": 2
-  },
-  {
-   "text": "signal",
-   "start": 13.118,
-   "end": 13.468,
-   "line": 2
-  },
-  {
-   "text": "on",
-   "start": 13.468,
-   "end": 13.568,
-   "line": 2
-  },
-  {
-   "text": "the",
-   "start": 13.568,
-   "end": 13.656,
-   "line": 2
-  },
-  {
-   "text": "map",
-   "start": 13.656,
-   "end": 14.206,
-   "line": 2
+   "text": "Nova",
+   "start": 3.56,
+   "end": 4.285,
+   "line": 1
   },
   {
    "text": "It",
-   "start": 14.637,
-   "end": 14.787,
-   "line": 2
+   "start": 4.477,
+   "end": 4.602,
+   "line": 1
   },
   {
-   "text": "comes",
-   "start": 14.787,
-   "end": 15.087,
-   "line": 2
+   "text": "also",
+   "start": 4.602,
+   "end": 4.977,
+   "line": 1
   },
   {
-   "text": "from",
-   "start": 15.087,
-   "end": 15.225,
-   "line": 2
-  },
-  {
-   "text": "the",
-   "start": 15.225,
-   "end": 15.312,
-   "line": 2
-  },
-  {
-   "text": "hill",
-   "start": 15.312,
-   "end": 15.887,
-   "line": 2
-  },
-  {
-   "text": "Mission",
-   "start": 16.422,
-   "end": 16.772,
-   "line": 3
-  },
-  {
-   "text": "one",
-   "start": 16.772,
-   "end": 17.072,
-   "line": 3
-  },
-  {
-   "text": "the",
-   "start": 17.11,
-   "end": 17.197,
-   "line": 3
-  },
-  {
-   "text": "tower",
-   "start": 17.197,
-   "end": 17.997,
-   "line": 3
-  },
-  {
-   "text": "Mission",
-   "start": 18.267,
-   "end": 18.579,
-   "line": 3
-  },
-  {
-   "text": "two",
-   "start": 18.579,
-   "end": 18.892,
-   "line": 3
-  },
-  {
-   "text": "the",
-   "start": 18.929,
-   "end": 19.017,
-   "line": 3
-  },
-  {
-   "text": "school",
-   "start": 19.017,
-   "end": 19.342,
-   "line": 3
-  },
-  {
-   "text": "basement",
-   "start": 19.342,
-   "end": 20.267,
-   "line": 3
-  },
-  {
-   "text": "One",
-   "start": 20.526,
-   "end": 20.751,
-   "line": 3
-  },
-  {
-   "text": "reel",
-   "start": 20.751,
-   "end": 21.026,
-   "line": 3
-  },
-  {
-   "text": "is",
-   "start": 21.026,
-   "end": 21.176,
-   "line": 3
-  },
-  {
-   "text": "marked",
-   "start": 21.176,
-   "end": 21.476,
-   "line": 3
-  },
-  {
-   "text": "nineteen",
-   "start": 21.476,
-   "end": 21.951,
-   "line": 3
-  },
-  {
-   "text": "eighty",
-   "start": 21.951,
-   "end": 22.238,
-   "line": 3
-  },
-  {
-   "text": "seven",
-   "start": 22.238,
-   "end": 23.026,
-   "line": 3
-  },
-  {
-   "text": "Haskell",
-   "start": 23.397,
-   "end": 23.972,
-   "line": 4
-  },
-  {
-   "text": "the",
-   "start": 24.009,
-   "end": 24.097,
-   "line": 4
-  },
-  {
-   "text": "station",
-   "start": 24.097,
-   "end": 24.497,
-   "line": 4
-  },
-  {
-   "text": "owner",
-   "start": 24.497,
-   "end": 24.772,
-   "line": 4
-  },
-  {
-   "text": "laughs",
-   "start": 24.822,
-   "end": 25.497,
-   "line": 4
-  },
-  {
-   "text": "Bridges",
-   "start": 25.925,
-   "end": 26.325,
-   "line": 4
-  },
-  {
-   "text": "do",
-   "start": 26.325,
-   "end": 26.437,
-   "line": 4
-  },
-  {
-   "text": "not",
-   "start": 26.437,
-   "end": 26.675,
-   "line": 4
-  },
-  {
-   "text": "fall",
-   "start": 26.675,
-   "end": 26.975,
-   "line": 4
-  },
-  {
-   "text": "because",
-   "start": 26.975,
-   "end": 27.312,
-   "line": 4
-  },
-  {
-   "text": "of",
-   "start": 27.312,
-   "end": 27.387,
-   "line": 4
-  },
-  {
-   "text": "an",
-   "start": 27.387,
-   "end": 27.475,
-   "line": 4
-  },
-  {
-   "text": "old",
-   "start": 27.475,
-   "end": 27.725,
-   "line": 4
-  },
-  {
-   "text": "tape",
-   "start": 27.725,
-   "end": 28.3,
-   "line": 4
-  },
-  {
-   "text": "Nova",
-   "start": 28.824,
-   "end": 29.199,
-   "line": 5
-  },
-  {
-   "text": "listen",
-   "start": 29.274,
-   "end": 29.599,
-   "line": 5
-  },
-  {
-   "text": "to",
-   "start": 29.599,
-   "end": 29.687,
-   "line": 5
-  },
-  {
-   "text": "the",
-   "start": 29.687,
-   "end": 29.774,
-   "line": 5
-  },
-  {
-   "text": "voice",
-   "start": 29.774,
-   "end": 30.124,
-   "line": 5
-  },
-  {
-   "text": "reading",
-   "start": 30.124,
-   "end": 30.412,
-   "line": 5
-  },
-  {
-   "text": "the",
-   "start": 30.412,
-   "end": 30.499,
-   "line": 5
-  },
-  {
-   "text": "news",
-   "start": 30.499,
-   "end": 31.299,
-   "line": 5
-  },
-  {
-   "text": "That",
-   "start": 31.715,
-   "end": 31.94,
-   "line": 6
-  },
-  {
-   "text": "is",
-   "start": 31.94,
-   "end": 32.09,
-   "line": 6
+   "text": "predicted",
+   "start": 4.977,
+   "end": 5.502,
+   "line": 1
   },
   {
    "text": "my",
-   "start": 32.09,
-   "end": 32.265,
-   "line": 6
+   "start": 5.502,
+   "end": 5.727,
+   "line": 1
   },
   {
-   "text": "grandmother",
-   "start": 32.265,
-   "end": 33.09,
-   "line": 6
+   "text": "sandwich",
+   "start": 5.727,
+   "end": 6.227,
+   "line": 1
   },
   {
-   "text": "And",
-   "start": 33.483,
-   "end": 33.633,
-   "line": 6
+   "text": "would",
+   "start": 6.227,
+   "end": 6.415,
+   "line": 1
   },
   {
-   "text": "this",
-   "start": 33.633,
-   "end": 33.945,
-   "line": 6
+   "text": "fall",
+   "start": 6.415,
+   "end": 7.177,
+   "line": 1
   },
   {
-   "text": "is",
-   "start": 33.945,
-   "end": 34.108,
-   "line": 6
+   "text": "It",
+   "start": 7.226,
+   "end": 7.376,
+   "line": 1
+  },
+  {
+   "text": "did",
+   "start": 7.376,
+   "end": 7.576,
+   "line": 1
   },
   {
    "text": "not",
-   "start": 34.108,
-   "end": 34.345,
-   "line": 6
-  },
-  {
-   "text": "the",
-   "start": 34.345,
-   "end": 34.445,
-   "line": 6
-  },
-  {
-   "text": "future",
-   "start": 34.445,
-   "end": 35.158,
-   "line": 6
+   "start": 7.576,
+   "end": 8.226,
+   "line": 1
   },
   {
    "text": "It",
-   "start": 35.539,
-   "end": 35.664,
-   "line": 6
+   "start": 8.561,
+   "end": 8.686,
+   "line": 2
   },
   {
-   "text": "is",
-   "start": 35.664,
-   "end": 35.801,
-   "line": 6
-  },
-  {
-   "text": "the",
-   "start": 35.801,
-   "end": 35.914,
-   "line": 6
-  },
-  {
-   "text": "day",
-   "start": 35.914,
-   "end": 36.151,
-   "line": 6
-  },
-  {
-   "text": "the",
-   "start": 36.151,
-   "end": 36.239,
-   "line": 6
-  },
-  {
-   "text": "bridge",
-   "start": 36.239,
-   "end": 36.514,
-   "line": 6
-  },
-  {
-   "text": "almost",
-   "start": 36.514,
-   "end": 36.939,
-   "line": 6
-  },
-  {
-   "text": "failed",
-   "start": 36.939,
-   "end": 37.539,
-   "line": 6
-  },
-  {
-   "text": "playing",
-   "start": 37.676,
-   "end": 38.026,
-   "line": 6
-  },
-  {
-   "text": "on",
-   "start": 38.026,
-   "end": 38.126,
-   "line": 6
+   "text": "predicted",
+   "start": 8.686,
+   "end": 9.123,
+   "line": 2
   },
   {
    "text": "a",
-   "start": 38.126,
-   "end": 38.189,
-   "line": 6
+   "start": 9.123,
+   "end": 9.186,
+   "line": 2
   },
   {
-   "text": "loop",
-   "start": 38.189,
-   "end": 38.764,
-   "line": 6
+   "text": "pigeon",
+   "start": 9.186,
+   "end": 9.561,
+   "line": 2
   },
   {
-   "text": "And",
-   "start": 39.212,
-   "end": 39.325,
-   "line": 7
-  },
-  {
-   "text": "the",
-   "start": 39.325,
-   "end": 39.425,
-   "line": 7
-  },
-  {
-   "text": "same",
-   "start": 39.425,
-   "end": 39.737,
-   "line": 7
-  },
-  {
-   "text": "bolt",
-   "start": 39.737,
-   "end": 40.062,
-   "line": 7
-  },
-  {
-   "text": "is",
-   "start": 40.062,
-   "end": 40.187,
-   "line": 7
-  },
-  {
-   "text": "still",
-   "start": 40.187,
-   "end": 40.462,
-   "line": 7
-  },
-  {
-   "text": "loose",
-   "start": 40.462,
-   "end": 41.212,
-   "line": 7
-  },
-  {
-   "text": "It",
-   "start": 41.48,
-   "end": 41.605,
-   "line": 7
-  },
-  {
-   "text": "is",
-   "start": 41.605,
-   "end": 41.792,
-   "line": 7
-  },
-  {
-   "text": "five",
-   "start": 41.792,
-   "end": 42.167,
-   "line": 7
-  },
-  {
-   "text": "forty",
-   "start": 42.167,
-   "end": 42.98,
-   "line": 7
-  },
-  {
-   "text": "Rico",
-   "start": 43.459,
-   "end": 43.959,
-   "line": 8
-  },
-  {
-   "text": "hold",
-   "start": 44.059,
-   "end": 44.296,
-   "line": 8
+   "text": "on",
+   "start": 9.561,
+   "end": 9.673,
+   "line": 2
   },
   {
    "text": "the",
-   "start": 44.296,
-   "end": 44.384,
-   "line": 8
+   "start": 9.673,
+   "end": 9.761,
+   "line": 2
   },
   {
-   "text": "broadcast",
-   "start": 44.384,
-   "end": 45.084,
-   "line": 8
+   "text": "mayor's",
+   "start": 9.761,
+   "end": 10.161,
+   "line": 2
   },
   {
-   "text": "and",
-   "start": 45.084,
-   "end": 45.209,
-   "line": 8
+   "text": "hat",
+   "start": 10.161,
+   "end": 10.761,
+   "line": 2
   },
   {
-   "text": "clear",
-   "start": 45.209,
-   "end": 45.471,
-   "line": 8
+   "text": "That's",
+   "start": 11.061,
+   "end": 11.361,
+   "line": 3
   },
   {
-   "text": "the",
-   "start": 45.471,
-   "end": 45.559,
-   "line": 8
+   "text": "luck",
+   "start": 11.361,
+   "end": 11.961,
+   "line": 3
   },
   {
-   "text": "bridge",
-   "start": 45.559,
-   "end": 46.209,
-   "line": 8
+   "text": "Look",
+   "start": 12.42,
+   "end": 12.645,
+   "line": 4
   },
   {
-   "text": "Everyone",
-   "start": 46.764,
-   "end": 47.189,
-   "line": 9
+   "text": "up",
+   "start": 12.645,
+   "end": 13.145,
+   "line": 4
   },
   {
-   "text": "off",
-   "start": 47.189,
-   "end": 47.414,
-   "line": 9
+   "text": "That",
+   "start": 13.471,
+   "end": 13.633,
+   "line": 5
   },
   {
-   "text": "the",
-   "start": 47.414,
-   "end": 47.514,
-   "line": 9
+   "text": "was",
+   "start": 13.633,
+   "end": 13.733,
+   "line": 5
   },
   {
-   "text": "bridge",
-   "start": 47.514,
-   "end": 48.314,
-   "line": 9
+   "text": "a",
+   "start": 13.733,
+   "end": 13.821,
+   "line": 5
   },
   {
-   "text": "Now",
-   "start": 48.67,
-   "end": 49.245,
-   "line": 9
+   "text": "very",
+   "start": 13.821,
+   "end": 14.146,
+   "line": 5
   },
   {
-   "text": "I",
-   "start": 49.867,
-   "end": 50.017,
-   "line": 10
+   "text": "specific",
+   "start": 14.146,
+   "end": 14.671,
+   "line": 5
   },
   {
-   "text": "climb",
-   "start": 50.017,
-   "end": 50.254,
-   "line": 10
-  },
-  {
-   "text": "the",
-   "start": 50.254,
-   "end": 50.342,
-   "line": 10
-  },
-  {
-   "text": "cables",
-   "start": 50.342,
-   "end": 50.779,
-   "line": 10
-  },
-  {
-   "text": "with",
-   "start": 50.779,
-   "end": 50.904,
-   "line": 10
-  },
-  {
-   "text": "her",
-   "start": 50.904,
-   "end": 51.042,
-   "line": 10
-  },
-  {
-   "text": "old",
-   "start": 51.042,
-   "end": 51.342,
-   "line": 10
-  },
-  {
-   "text": "wrench",
-   "start": 51.342,
-   "end": 51.892,
-   "line": 10
-  },
-  {
-   "text": "and",
-   "start": 51.992,
-   "end": 52.104,
-   "line": 10
-  },
-  {
-   "text": "I",
-   "start": 52.104,
-   "end": 52.254,
-   "line": 10
-  },
-  {
-   "text": "tighten",
-   "start": 52.254,
-   "end": 52.554,
-   "line": 10
-  },
-  {
-   "text": "the",
-   "start": 52.554,
-   "end": 52.642,
-   "line": 10
-  },
-  {
-   "text": "bolt",
-   "start": 52.642,
-   "end": 53.267,
-   "line": 10
+   "text": "pigeon",
+   "start": 14.671,
+   "end": 15.446,
+   "line": 5
   },
   {
    "text": "The",
-   "start": 53.772,
-   "end": 53.897,
-   "line": 11
+   "start": 15.649,
+   "end": 15.762,
+   "line": 6
   },
   {
-   "text": "bridge",
-   "start": 53.897,
-   "end": 54.222,
-   "line": 11
+   "text": "signal",
+   "start": 15.762,
+   "end": 16.149,
+   "line": 6
   },
   {
-   "text": "holds",
-   "start": 54.222,
-   "end": 55.022,
-   "line": 11
+   "text": "comes",
+   "start": 16.149,
+   "end": 16.449,
+   "line": 6
   },
   {
-   "text": "Haskell",
-   "start": 55.388,
-   "end": 55.875,
-   "line": 11
+   "text": "from",
+   "start": 16.449,
+   "end": 16.587,
+   "line": 6
   },
   {
-   "text": "shakes",
-   "start": 55.875,
-   "end": 56.15,
-   "line": 11
+   "text": "the",
+   "start": 16.587,
+   "end": 16.674,
+   "line": 6
   },
   {
-   "text": "your",
-   "start": 56.15,
-   "end": 56.263,
-   "line": 11
+   "text": "hill",
+   "start": 16.674,
+   "end": 17.249,
+   "line": 6
   },
   {
-   "text": "hand",
-   "start": 56.263,
-   "end": 57.013,
-   "line": 11
+   "text": "School",
+   "start": 17.535,
+   "end": 17.835,
+   "line": 6
   },
   {
-   "text": "The",
-   "start": 57.468,
-   "end": 57.543,
-   "line": 12
+   "text": "basement",
+   "start": 17.835,
+   "end": 18.273,
+   "line": 6
   },
   {
    "text": "next",
-   "start": 57.543,
-   "end": 57.868,
-   "line": 12
+   "start": 18.273,
+   "end": 18.91,
+   "line": 6
   },
   {
-   "text": "headline",
-   "start": 57.868,
-   "end": 58.318,
-   "line": 12
-  },
-  {
-   "text": "reads",
-   "start": 58.318,
-   "end": 58.943,
-   "line": 12
-  },
-  {
-   "text": "Nothing",
-   "start": 59.093,
-   "end": 59.518,
-   "line": 12
-  },
-  {
-   "text": "happened",
-   "start": 59.518,
-   "end": 60.293,
-   "line": 12
-  },
-  {
-   "text": "But",
-   "start": 60.843,
-   "end": 60.956,
-   "line": 13
-  },
-  {
-   "text": "the",
-   "start": 60.956,
-   "end": 61.068,
-   "line": 13
+   "text": "One",
+   "start": 19.268,
+   "end": 19.493,
+   "line": 6
   },
   {
    "text": "reel",
-   "start": 61.068,
-   "end": 61.393,
-   "line": 13
-  },
-  {
-   "text": "has",
-   "start": 61.393,
-   "end": 61.556,
-   "line": 13
-  },
-  {
-   "text": "a",
-   "start": 61.556,
-   "end": 61.668,
-   "line": 13
-  },
-  {
-   "text": "teal",
-   "start": 61.668,
-   "end": 62.081,
-   "line": 13
-  },
-  {
-   "text": "wing",
-   "start": 62.081,
-   "end": 62.356,
-   "line": 13
-  },
-  {
-   "text": "on",
-   "start": 62.356,
-   "end": 62.481,
-   "line": 13
-  },
-  {
-   "text": "its",
-   "start": 62.481,
-   "end": 62.643,
-   "line": 13
-  },
-  {
-   "text": "label",
-   "start": 62.643,
-   "end": 63.518,
-   "line": 13
-  },
-  {
-   "text": "Four",
-   "start": 63.857,
-   "end": 64.119,
-   "line": 13
-  },
-  {
-   "text": "towns",
-   "start": 64.119,
-   "end": 64.607,
-   "line": 13
-  },
-  {
-   "text": "one",
-   "start": 64.657,
-   "end": 64.907,
-   "line": 13
-  },
-  {
-   "text": "mark",
-   "start": 64.907,
-   "end": 65.632,
-   "line": 13
-  },
-  {
-   "text": "Who",
-   "start": 66.019,
-   "end": 66.294,
-   "line": 13
+   "start": 19.493,
+   "end": 19.743,
+   "line": 6
   },
   {
    "text": "is",
-   "start": 66.294,
-   "end": 66.494,
+   "start": 19.743,
+   "end": 19.893,
+   "line": 6
+  },
+  {
+   "text": "marked",
+   "start": 19.893,
+   "end": 20.193,
+   "line": 6
+  },
+  {
+   "text": "nineteen",
+   "start": 20.193,
+   "end": 20.593,
+   "line": 6
+  },
+  {
+   "text": "eighty",
+   "start": 20.593,
+   "end": 20.855,
+   "line": 6
+  },
+  {
+   "text": "seven",
+   "start": 20.855,
+   "end": 21.518,
+   "line": 6
+  },
+  {
+   "text": "Mission",
+   "start": 21.777,
+   "end": 22.164,
+   "line": 7
+  },
+  {
+   "text": "two",
+   "start": 22.164,
+   "end": 22.827,
+   "line": 7
+  },
+  {
+   "text": "Don't",
+   "start": 23.047,
+   "end": 23.31,
+   "line": 7
+  },
+  {
+   "text": "touch",
+   "start": 23.31,
+   "end": 23.66,
+   "line": 7
+  },
+  {
+   "text": "anything",
+   "start": 23.66,
+   "end": 24.072,
+   "line": 7
+  },
+  {
+   "text": "haunted",
+   "start": 24.072,
+   "end": 24.922,
+   "line": 7
+  },
+  {
+   "text": "Haskell",
+   "start": 25.158,
+   "end": 25.733,
+   "line": 8
+  },
+  {
+   "text": "the",
+   "start": 25.77,
+   "end": 25.858,
+   "line": 8
+  },
+  {
+   "text": "station",
+   "start": 25.858,
+   "end": 26.258,
+   "line": 8
+  },
+  {
+   "text": "owner",
+   "start": 26.258,
+   "end": 26.533,
+   "line": 8
+  },
+  {
+   "text": "laughs",
+   "start": 26.583,
+   "end": 27.258,
+   "line": 8
+  },
+  {
+   "text": "Bridges",
+   "start": 27.546,
+   "end": 27.971,
+   "line": 8
+  },
+  {
+   "text": "don't",
+   "start": 27.971,
+   "end": 28.221,
+   "line": 8
+  },
+  {
+   "text": "fall",
+   "start": 28.221,
+   "end": 28.521,
+   "line": 8
+  },
+  {
+   "text": "because",
+   "start": 28.521,
+   "end": 28.834,
+   "line": 8
+  },
+  {
+   "text": "of",
+   "start": 28.834,
+   "end": 28.909,
+   "line": 8
+  },
+  {
+   "text": "a",
+   "start": 28.909,
+   "end": 28.971,
+   "line": 8
+  },
+  {
+   "text": "tape",
+   "start": 28.971,
+   "end": 29.571,
+   "line": 8
+  },
+  {
+   "text": "The",
+   "start": 29.861,
+   "end": 29.936,
+   "line": 9
+  },
+  {
+   "text": "tape",
+   "start": 29.936,
+   "end": 30.211,
+   "line": 9
+  },
+  {
+   "text": "says",
+   "start": 30.211,
+   "end": 30.423,
+   "line": 9
+  },
+  {
+   "text": "I",
+   "start": 30.423,
+   "end": 30.561,
+   "line": 9
+  },
+  {
+   "text": "drop",
+   "start": 30.561,
+   "end": 30.873,
+   "line": 9
+  },
+  {
+   "text": "my",
+   "start": 30.873,
+   "end": 31.036,
+   "line": 9
+  },
+  {
+   "text": "coffee",
+   "start": 31.036,
+   "end": 31.411,
+   "line": 9
+  },
+  {
+   "text": "at",
+   "start": 31.411,
+   "end": 31.536,
+   "line": 9
+  },
+  {
+   "text": "five",
+   "start": 31.536,
+   "end": 31.898,
+   "line": 9
+  },
+  {
+   "text": "forty",
+   "start": 31.898,
+   "end": 32.236,
+   "line": 9
+  },
+  {
+   "text": "one",
+   "start": 32.236,
+   "end": 32.986,
+   "line": 9
+  },
+  {
+   "text": "That's",
+   "start": 33.128,
+   "end": 33.428,
+   "line": 10
+  },
+  {
+   "text": "my",
+   "start": 33.428,
+   "end": 33.603,
+   "line": 10
+  },
+  {
+   "text": "grandmother's",
+   "start": 33.603,
+   "end": 34.178,
+   "line": 10
+  },
+  {
+   "text": "voice",
+   "start": 34.178,
+   "end": 34.803,
+   "line": 10
+  },
+  {
+   "text": "And",
+   "start": 35.091,
+   "end": 35.228,
+   "line": 10
+  },
+  {
+   "text": "it's",
+   "start": 35.228,
+   "end": 35.416,
+   "line": 10
+  },
+  {
+   "text": "not",
+   "start": 35.416,
+   "end": 35.628,
+   "line": 10
+  },
+  {
+   "text": "the",
+   "start": 35.628,
+   "end": 35.728,
+   "line": 10
+  },
+  {
+   "text": "future",
+   "start": 35.728,
+   "end": 36.116,
+   "line": 10
+  },
+  {
+   "text": "Rico",
+   "start": 36.153,
+   "end": 36.791,
+   "line": 10
+  },
+  {
+   "text": "It's",
+   "start": 37.063,
+   "end": 37.288,
+   "line": 10
+  },
+  {
+   "text": "the",
+   "start": 37.288,
+   "end": 37.388,
+   "line": 10
+  },
+  {
+   "text": "day",
+   "start": 37.388,
+   "end": 37.65,
+   "line": 10
+  },
+  {
+   "text": "the",
+   "start": 37.65,
+   "end": 37.738,
+   "line": 10
+  },
+  {
+   "text": "bridge",
+   "start": 37.738,
+   "end": 38.038,
+   "line": 10
+  },
+  {
+   "text": "almost",
+   "start": 38.038,
+   "end": 38.438,
+   "line": 10
+  },
+  {
+   "text": "failed",
+   "start": 38.438,
+   "end": 39.113,
+   "line": 10
+  },
+  {
+   "text": "On",
+   "start": 39.445,
+   "end": 39.608,
+   "line": 10
+  },
+  {
+   "text": "a",
+   "start": 39.608,
+   "end": 39.695,
+   "line": 10
+  },
+  {
+   "text": "loop",
+   "start": 39.695,
+   "end": 40.295,
+   "line": 10
+  },
+  {
+   "text": "So",
+   "start": 40.61,
+   "end": 40.723,
+   "line": 11
+  },
+  {
+   "text": "the",
+   "start": 40.723,
+   "end": 40.81,
+   "line": 11
+  },
+  {
+   "text": "bolt",
+   "start": 40.81,
+   "end": 41.135,
+   "line": 11
+  },
+  {
+   "text": "is",
+   "start": 41.135,
+   "end": 41.26,
+   "line": 11
+  },
+  {
+   "text": "still",
+   "start": 41.26,
+   "end": 41.56,
+   "line": 11
+  },
+  {
+   "text": "loose",
+   "start": 41.56,
+   "end": 42.285,
+   "line": 11
+  },
+  {
+   "text": "It's",
+   "start": 42.44,
+   "end": 42.665,
+   "line": 11
+  },
+  {
+   "text": "five",
+   "start": 42.665,
+   "end": 43.028,
+   "line": 11
+  },
+  {
+   "text": "forty",
+   "start": 43.028,
+   "end": 43.84,
+   "line": 11
+  },
+  {
+   "text": "Okay",
+   "start": 44.001,
+   "end": 44.401,
+   "line": 11
+  },
+  {
+   "text": "let",
+   "start": 44.439,
+   "end": 44.564,
+   "line": 11
+  },
+  {
+   "text": "me",
+   "start": 44.564,
+   "end": 44.676,
+   "line": 11
+  },
+  {
+   "text": "broadcast",
+   "start": 44.676,
+   "end": 45.726,
+   "line": 11
+  },
+  {
+   "text": "Attention",
+   "start": 45.923,
+   "end": 46.373,
+   "line": 11
+  },
+  {
+   "text": "Pelican",
+   "start": 46.373,
+   "end": 46.823,
+   "line": 11
+  },
+  {
+   "text": "Hollow",
+   "start": 46.823,
+   "end": 47.273,
+   "line": 11
+  },
+  {
+   "text": "nobody",
+   "start": 47.386,
+   "end": 47.848,
+   "line": 11
+  },
+  {
+   "text": "panic",
+   "start": 47.848,
+   "end": 48.623,
+   "line": 11
+  },
+  {
+   "text": "Why",
+   "start": 48.738,
+   "end": 48.938,
+   "line": 11
+  },
+  {
+   "text": "is",
+   "start": 48.938,
+   "end": 49.1,
+   "line": 11
+  },
+  {
+   "text": "nobody",
+   "start": 49.1,
+   "end": 49.613,
+   "line": 11
+  },
+  {
+   "text": "moving",
+   "start": 49.613,
+   "end": 50.388,
+   "line": 11
+  },
+  {
+   "text": "Rico",
+   "start": 50.741,
+   "end": 51.441,
+   "line": 12
+  },
+  {
+   "text": "Everyone",
+   "start": 51.743,
+   "end": 52.193,
+   "line": 13
+  },
+  {
+   "text": "off",
+   "start": 52.193,
+   "end": 52.418,
    "line": 13
   },
   {
    "text": "the",
-   "start": 66.494,
-   "end": 66.619,
+   "start": 52.418,
+   "end": 52.518,
    "line": 13
   },
   {
-   "text": "Mapmaker",
-   "start": 66.619,
-   "end": 67.719,
+   "text": "bridge",
+   "start": 52.518,
+   "end": 53.318,
    "line": 13
+  },
+  {
+   "text": "Now",
+   "start": 53.532,
+   "end": 54.107,
+   "line": 13
+  },
+  {
+   "text": "I",
+   "start": 54.517,
+   "end": 54.667,
+   "line": 14
+  },
+  {
+   "text": "climb",
+   "start": 54.667,
+   "end": 54.904,
+   "line": 14
+  },
+  {
+   "text": "the",
+   "start": 54.904,
+   "end": 54.992,
+   "line": 14
+  },
+  {
+   "text": "cables",
+   "start": 54.992,
+   "end": 55.479,
+   "line": 14
+  },
+  {
+   "text": "with",
+   "start": 55.479,
+   "end": 55.604,
+   "line": 14
+  },
+  {
+   "text": "her",
+   "start": 55.604,
+   "end": 55.717,
+   "line": 14
+  },
+  {
+   "text": "old",
+   "start": 55.717,
+   "end": 56.017,
+   "line": 14
+  },
+  {
+   "text": "wrench",
+   "start": 56.017,
+   "end": 56.642,
+   "line": 14
+  },
+  {
+   "text": "The",
+   "start": 56.963,
+   "end": 57.088,
+   "line": 15
+  },
+  {
+   "text": "bridge",
+   "start": 57.088,
+   "end": 57.413,
+   "line": 15
+  },
+  {
+   "text": "holds",
+   "start": 57.413,
+   "end": 58.213,
+   "line": 15
+  },
+  {
+   "text": "Nova",
+   "start": 58.464,
+   "end": 59.139,
+   "line": 15
+  },
+  {
+   "text": "The",
+   "start": 59.455,
+   "end": 59.555,
+   "line": 15
+  },
+  {
+   "text": "pigeon",
+   "start": 59.555,
+   "end": 59.955,
+   "line": 15
+  },
+  {
+   "text": "is",
+   "start": 59.955,
+   "end": 60.08,
+   "line": 15
+  },
+  {
+   "text": "on",
+   "start": 60.08,
+   "end": 60.217,
+   "line": 15
+  },
+  {
+   "text": "the",
+   "start": 60.217,
+   "end": 60.305,
+   "line": 15
+  },
+  {
+   "text": "bridge",
+   "start": 60.305,
+   "end": 60.592,
+   "line": 15
+  },
+  {
+   "text": "sign",
+   "start": 60.592,
+   "end": 61.305,
+   "line": 15
+  },
+  {
+   "text": "Rico",
+   "start": 61.619,
+   "end": 62.169,
+   "line": 16
+  },
+  {
+   "text": "look",
+   "start": 62.269,
+   "end": 62.431,
+   "line": 16
+  },
+  {
+   "text": "at",
+   "start": 62.431,
+   "end": 62.506,
+   "line": 16
+  },
+  {
+   "text": "the",
+   "start": 62.506,
+   "end": 62.594,
+   "line": 16
+  },
+  {
+   "text": "reel",
+   "start": 62.594,
+   "end": 62.869,
+   "line": 16
+  },
+  {
+   "text": "label",
+   "start": 62.869,
+   "end": 63.569,
+   "line": 16
+  },
+  {
+   "text": "A",
+   "start": 64.02,
+   "end": 64.107,
+   "line": 16
+  },
+  {
+   "text": "teal",
+   "start": 64.107,
+   "end": 64.42,
+   "line": 16
+  },
+  {
+   "text": "wing",
+   "start": 64.42,
+   "end": 65.07,
+   "line": 16
+  },
+  {
+   "text": "Four",
+   "start": 65.46,
+   "end": 65.71,
+   "line": 17
+  },
+  {
+   "text": "towns",
+   "start": 65.71,
+   "end": 66.635,
+   "line": 17
+  },
+  {
+   "text": "One",
+   "start": 66.982,
+   "end": 67.207,
+   "line": 17
+  },
+  {
+   "text": "mark",
+   "start": 67.207,
+   "end": 67.882,
+   "line": 17
+  },
+  {
+   "text": "Somebody",
+   "start": 68.321,
+   "end": 68.696,
+   "line": 17
+  },
+  {
+   "text": "has",
+   "start": 68.696,
+   "end": 68.896,
+   "line": 17
+  },
+  {
+   "text": "been",
+   "start": 68.896,
+   "end": 69.096,
+   "line": 17
+  },
+  {
+   "text": "drawing",
+   "start": 69.096,
+   "end": 69.408,
+   "line": 17
+  },
+  {
+   "text": "us",
+   "start": 69.408,
+   "end": 69.558,
+   "line": 17
+  },
+  {
+   "text": "a",
+   "start": 69.558,
+   "end": 69.646,
+   "line": 17
+  },
+  {
+   "text": "map",
+   "start": 69.646,
+   "end": 70.346,
+   "line": 17
   }
  ]
 }
