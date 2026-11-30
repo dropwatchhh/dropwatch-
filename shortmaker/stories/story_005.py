@@ -27,17 +27,17 @@ NARRATION = [
     N("d2", "Thirty days until Priya's wedding. He's the best man. He has never been inside a gym.", gap=0.15, speed=1.2),
     N("d3", "A stranger pulls the door open. Marlo walks in like a champion. And bounces off a mirror.", gap=0.15, speed=1.2),
     N("d4", "Machine one. The treadmill. Forty two buttons. He presses the biggest one.", gap=0.15, speed=1.22),
-    N("d4b", "Speed twelve. Marlo does not run. Marlo is launched.", gap=0.12, speed=1.2),
+    N("d4b", "Top speed. Twelve. Marlo does not run. Marlo is launched.", gap=0.12, speed=1.2),
     N("d5", "Machine two. The leg press. The diagram shows a completely different machine.", gap=0.15, speed=1.22),
     N("d5b", "A trainer walks by. Nice form, she says. It is not form. It is panic.", gap=0.15, speed=1.2),
-    N("d5c", "Weights, then. He grabs the smallest dumbbell. It is bolted to the floor. Everyone is watching.", gap=0.15, speed=1.2),
+    N("d5c", "Time for weights. He grabs the smallest dumbbell. It is bolted to the floor. Everyone is watching.", gap=0.15, speed=1.2),
     N("d6", "He crawls out through a door. Candles. Soft music. Twenty silent people. Yoga.", gap=0.15, speed=1.2),
     N("d6b", "The teacher says, reach for the sky. Marlo's knee clicks. Loudly. Twenty heads turn.", gap=0.12, speed=1.2),
     N("d6c", "Then comes the Pretzel pose. He tries. He becomes the pretzel.", gap=0.15, speed=1.2),
     N("d7", "He rolls out, still a pretzel, straight into the boxing ring.", gap=0.12, speed=1.2),
     N("d7b", "A giant bag. He punches it. It punches back. Gently. Then not gently.", gap=0.12, speed=1.2),
     N("d8", "Marlo, flat on the floor. Staring at the ceiling. His phone buzzes.", gap=0.2, speed=1.2),
-    N("tp", "Heard you went to the gym. Proud of you!", gap=0.2, speed=1.0, voice_name="af_heart"),
+    N("tp", "I heard you went to the gym. Proud of you!", gap=0.2, speed=1.0, voice_name="af_heart"),
     N("d9", "Marlo reads it. Smiles. Then tries to stand up. He cannot.", gap=0.15, speed=1.15),
     N("d10", "You decide Marlo's next workout. Comment letter A, for yoga. Or letter B, for boxing.", gap=0.3, speed=1.12),
     N("d11", "Follow to see the winner.", gap=0.38, speed=1.15),
@@ -555,8 +555,8 @@ def _phone(v, t, a, u):
     k = pop(t, a + 0.15, 0.3)
     OR(v, 200, 450, 200 + 620 * min(k, 1), 700, (150, 84, 214), 40, 5)
     if k > 0.8:
-        v.text_screen("Heard you went to", 510, 530, 50, (255, 255, 255), stroke_w=0)
-        v.text_screen("the gym. Proud of you!", 510, 610, 50, (255, 255, 255), stroke_w=0)
+        v.text_screen("I heard you went", 510, 530, 50, (255, 255, 255), stroke_w=0)
+        v.text_screen("to the gym. Proud of you!", 510, 610, 50, (255, 255, 255), stroke_w=0)
     h = pop(t, CW("tp", "Proud"), 0.3)
     if h > 0:
         s3.heart(v, 760, 780 - 40 * clamp((t - CW("tp", "Proud")) / 1.2), 40 * h)
