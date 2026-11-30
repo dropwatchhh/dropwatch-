@@ -24,6 +24,7 @@ VOICES = {'N': 'af_heart', 'R': 'am_adam'}
 def main(src, out, voice='duo', base=1.0):
     raw = [l.strip() for l in open(src, encoding='utf-8') if l.strip()]
     who = [l[0] for l in raw]; lines = [l[2:].strip() for l in raw]
+    beat = [l.endswith('~') for l in lines]; lines = [l.rstrip('~').strip() for l in lines]     # trailing ~ = half-second comic pause after the line
     pipe = KPipeline(lang_code='a', repo_id='hexgrad/Kokoro-82M')
     audio, words, lout, t = [], [], [], 0.0
     for i, line in enumerate(lines):
@@ -45,6 +46,7 @@ def main(src, out, voice='duo', base=1.0):
             gap = (0.12 if rl == 'hook' else GAP.get(s[-1], 0.2)) + (0.10 if rl == 'rules' else 0) + (0.10 if rl == 'ending' else 0)
             if j == len(ss) - 1: gap += 0.45 if rl == 'hook' else 0.05
             audio.append(np.zeros(int(gap * SR), dtype=np.float32)); t += gap
+        if beat[i]: audio.append(np.zeros(int(0.5 * SR), dtype=np.float32)); t += 0.5
         lout.append({'i': i, 'who': who[i], 'text': line, 'start': round(start, 3), 'end': round(t - 0.2, 3), 'role': rl})
     y = np.concatenate(audio).astype(np.float32); sf.write(f'{out}/voice.wav', y, SR)
     json.dump({'duration': round(t, 3), 'voice': voice, 'speed': base, 'lines': lout, 'words': words}, open(f'{out}/timing.json', 'w'), indent=1)

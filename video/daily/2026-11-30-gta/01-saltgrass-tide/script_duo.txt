@@ -1,10 +1,10 @@
 N| Nine hatches opened. The ocean vanished.
-R| Nova. Margarita is lying on the sand like she's tired. That's my boat.
+R| Nova. Margarita is lying on the sand like she's tired. That's my boat.~
 N| Look at the lids. Each has a number and a small teal wing.
-R| A wing. Great. An ocean problem and a graffiti problem.
+R| A wing. Great. Now it's graffiti too.
 N| The harbormaster is blocking the lighthouse stairs.
 R| With a clipboard. The sea can't return without Form Twelve.
-N| The sea left without Form Twelve! And there are tourists picnicking on the seabed.
+N| And there are tourists picnicking on the seabed.
 R| Of course there are.
 N| Calder isn't draining it. My father's timer is. He's been trying to stop it.
 R| So at sunset the sea comes back all at once. On the picnic.

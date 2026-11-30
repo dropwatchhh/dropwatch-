@@ -1,5 +1,5 @@
 {
- "duration": 73.099,
+ "duration": 70.435,
  "voice": "duo",
  "speed": 1.0,
  "lines": [
@@ -16,135 +16,135 @@
    "who": "R",
    "text": "Nova. Margarita is lying on the sand like she's tired. That's my boat.",
    "start": 3.203,
-   "end": 8.511,
+   "end": 9.009,
    "role": "normal"
   },
   {
    "i": 2,
    "who": "N",
    "text": "Look at the lids. Each has a number and a small teal wing.",
-   "start": 8.711,
-   "end": 12.471,
+   "start": 9.209,
+   "end": 12.969,
    "role": "normal"
   },
   {
    "i": 3,
    "who": "R",
-   "text": "A wing. Great. An ocean problem and a graffiti problem.",
-   "start": 12.671,
-   "end": 17.421,
+   "text": "A wing. Great. Now it's graffiti too.",
+   "start": 13.169,
+   "end": 16.802,
    "role": "normal"
   },
   {
    "i": 4,
    "who": "N",
    "text": "The harbormaster is blocking the lighthouse stairs.",
-   "start": 17.621,
-   "end": 20.562,
+   "start": 17.002,
+   "end": 19.948,
    "role": "normal"
   },
   {
    "i": 5,
    "who": "R",
    "text": "With a clipboard. The sea can't return without Form Twelve.",
-   "start": 20.762,
-   "end": 24.712,
+   "start": 20.148,
+   "end": 24.098,
    "role": "normal"
   },
   {
    "i": 6,
    "who": "N",
-   "text": "The sea left without Form Twelve! And there are tourists picnicking on the seabed.",
-   "start": 24.912,
-   "end": 29.373,
+   "text": "And there are tourists picnicking on the seabed.",
+   "start": 24.298,
+   "end": 26.722,
    "role": "normal"
   },
   {
    "i": 7,
    "who": "R",
    "text": "Of course there are.",
-   "start": 29.573,
-   "end": 30.857,
+   "start": 26.922,
+   "end": 28.206,
    "role": "normal"
   },
   {
    "i": 8,
    "who": "N",
    "text": "Calder isn't draining it. My father's timer is. He's been trying to stop it.",
-   "start": 31.057,
-   "end": 36.223,
+   "start": 28.406,
+   "end": 33.572,
    "role": "normal"
   },
   {
    "i": 9,
    "who": "R",
    "text": "So at sunset the sea comes back all at once. On the picnic.",
-   "start": 36.423,
-   "end": 40.355,
+   "start": 33.772,
+   "end": 37.696,
    "role": "normal"
   },
   {
    "i": 10,
    "who": "N",
    "text": "Dad's whistle code. One long, two short. That's the hatch order. Everybody off the sand! Free ice cream!",
-   "start": 40.555,
-   "end": 48.423,
+   "start": 37.896,
+   "end": 45.758,
    "role": "normal"
   },
   {
    "i": 11,
    "who": "R",
    "text": "That is not a real thing!",
-   "start": 48.623,
-   "end": 50.321,
+   "start": 45.958,
+   "end": 47.656,
    "role": "normal"
   },
   {
    "i": 12,
    "who": "N",
    "text": "It worked! Go!",
-   "start": 50.521,
-   "end": 52.523,
+   "start": 47.856,
+   "end": 49.859,
    "role": "normal"
   },
   {
    "i": 13,
    "who": "R",
    "text": "One. Two. Three. My sleeve is stuck in six! Nine!",
-   "start": 52.723,
-   "end": 58.353,
+   "start": 50.059,
+   "end": 55.691,
    "role": "normal"
   },
   {
    "i": 14,
    "who": "N",
    "text": "The sea comes home slowly and floats Margarita upright.",
-   "start": 58.553,
-   "end": 61.919,
+   "start": 55.891,
+   "end": 59.256,
    "role": "normal"
   },
   {
    "i": 15,
    "who": "R",
    "text": "She's fine! Calder stamped Form Twelve.",
-   "start": 62.119,
-   "end": 65.201,
+   "start": 59.456,
+   "end": 62.543,
    "role": "normal"
   },
   {
    "i": 16,
    "who": "N",
    "text": "Rico. A tenth hatch. No number.",
-   "start": 65.401,
-   "end": 69.489,
+   "start": 62.743,
+   "end": 66.824,
    "role": "ending"
   },
   {
    "i": 17,
    "who": "R",
    "text": "Absolutely not. I'm going home.",
-   "start": 69.689,
-   "end": 72.899,
+   "start": 67.024,
+   "end": 70.235,
    "role": "ending"
   }
  ],
@@ -265,890 +265,836 @@
   },
   {
    "text": "Look",
-   "start": 9.086,
-   "end": 9.223,
+   "start": 9.584,
+   "end": 9.721,
    "line": 2
   },
   {
    "text": "at",
-   "start": 9.223,
-   "end": 9.298,
+   "start": 9.721,
+   "end": 9.796,
    "line": 2
   },
   {
    "text": "the",
-   "start": 9.298,
-   "end": 9.411,
+   "start": 9.796,
+   "end": 9.909,
    "line": 2
   },
   {
    "text": "lids",
-   "start": 9.411,
-   "end": 10.061,
+   "start": 9.909,
+   "end": 10.559,
    "line": 2
   },
   {
    "text": "Each",
-   "start": 10.374,
-   "end": 10.599,
+   "start": 10.872,
+   "end": 11.097,
    "line": 2
   },
   {
    "text": "has",
-   "start": 10.599,
-   "end": 10.762,
+   "start": 11.097,
+   "end": 11.259,
    "line": 2
   },
   {
    "text": "a",
-   "start": 10.762,
-   "end": 10.824,
+   "start": 11.259,
+   "end": 11.322,
    "line": 2
   },
   {
    "text": "number",
-   "start": 10.824,
-   "end": 11.337,
+   "start": 11.322,
+   "end": 11.834,
    "line": 2
   },
   {
    "text": "and",
-   "start": 11.337,
-   "end": 11.462,
+   "start": 11.834,
+   "end": 11.959,
    "line": 2
   },
   {
    "text": "a",
-   "start": 11.462,
-   "end": 11.524,
+   "start": 11.959,
+   "end": 12.022,
    "line": 2
   },
   {
    "text": "small",
-   "start": 11.524,
-   "end": 11.824,
+   "start": 12.022,
+   "end": 12.322,
    "line": 2
   },
   {
    "text": "teal",
-   "start": 11.824,
-   "end": 12.099,
+   "start": 12.322,
+   "end": 12.597,
    "line": 2
   },
   {
    "text": "wing",
-   "start": 12.099,
-   "end": 12.649,
+   "start": 12.597,
+   "end": 13.147,
    "line": 2
   },
   {
    "text": "A",
-   "start": 12.946,
-   "end": 13.059,
+   "start": 13.444,
+   "end": 13.556,
    "line": 3
   },
   {
    "text": "wing",
-   "start": 13.059,
-   "end": 13.746,
+   "start": 13.556,
+   "end": 14.244,
    "line": 3
   },
   {
    "text": "Great",
-   "start": 14.039,
-   "end": 14.614,
+   "start": 14.536,
+   "end": 15.111,
    "line": 3
   },
   {
-   "text": "An",
-   "start": 14.978,
-   "end": 15.116,
+   "text": "Now",
+   "start": 15.501,
+   "end": 15.688,
    "line": 3
   },
   {
-   "text": "ocean",
-   "start": 15.116,
-   "end": 15.503,
-   "line": 3
-  },
-  {
-   "text": "problem",
-   "start": 15.503,
-   "end": 16.141,
-   "line": 3
-  },
-  {
-   "text": "and",
-   "start": 16.141,
-   "end": 16.266,
-   "line": 3
-  },
-  {
-   "text": "a",
-   "start": 16.266,
-   "end": 16.328,
+   "text": "it's",
+   "start": 15.688,
+   "end": 15.851,
    "line": 3
   },
   {
    "text": "graffiti",
-   "start": 16.328,
-   "end": 16.853,
+   "start": 15.851,
+   "end": 16.388,
    "line": 3
   },
   {
-   "text": "problem",
-   "start": 16.853,
-   "end": 17.728,
+   "text": "too",
+   "start": 16.388,
+   "end": 17.026,
    "line": 3
   },
   {
    "text": "The",
-   "start": 17.896,
-   "end": 17.971,
+   "start": 17.277,
+   "end": 17.352,
    "line": 4
   },
   {
    "text": "harbormaster",
-   "start": 17.971,
-   "end": 18.921,
+   "start": 17.352,
+   "end": 18.302,
    "line": 4
   },
   {
    "text": "is",
-   "start": 18.921,
-   "end": 19.108,
+   "start": 18.302,
+   "end": 18.49,
    "line": 4
   },
   {
    "text": "blocking",
-   "start": 19.108,
-   "end": 19.533,
+   "start": 18.49,
+   "end": 18.915,
    "line": 4
   },
   {
    "text": "the",
-   "start": 19.533,
-   "end": 19.621,
+   "start": 18.915,
+   "end": 19.002,
    "line": 4
   },
   {
    "text": "lighthouse",
-   "start": 19.621,
-   "end": 19.996,
+   "start": 19.002,
+   "end": 19.377,
    "line": 4
   },
   {
    "text": "stairs",
-   "start": 19.996,
-   "end": 20.721,
+   "start": 19.377,
+   "end": 20.102,
    "line": 4
   },
   {
    "text": "With",
-   "start": 21.012,
-   "end": 21.174,
+   "start": 20.398,
+   "end": 20.561,
    "line": 5
   },
   {
    "text": "a",
-   "start": 21.174,
-   "end": 21.262,
+   "start": 20.561,
+   "end": 20.648,
    "line": 5
   },
   {
    "text": "clipboard",
-   "start": 21.262,
-   "end": 22.187,
+   "start": 20.648,
+   "end": 21.573,
    "line": 5
   },
   {
    "text": "The",
-   "start": 22.4,
-   "end": 22.5,
+   "start": 21.786,
+   "end": 21.886,
    "line": 5
   },
   {
    "text": "sea",
-   "start": 22.5,
-   "end": 22.712,
+   "start": 21.886,
+   "end": 22.098,
    "line": 5
   },
   {
    "text": "can't",
-   "start": 22.712,
-   "end": 23.075,
+   "start": 22.098,
+   "end": 22.461,
    "line": 5
   },
   {
    "text": "return",
-   "start": 23.075,
-   "end": 23.462,
+   "start": 22.461,
+   "end": 22.848,
    "line": 5
   },
   {
    "text": "without",
-   "start": 23.462,
-   "end": 23.8,
+   "start": 22.848,
+   "end": 23.186,
    "line": 5
   },
   {
    "text": "Form",
-   "start": 23.8,
-   "end": 24.137,
+   "start": 23.186,
+   "end": 23.523,
    "line": 5
   },
   {
    "text": "Twelve",
-   "start": 24.137,
-   "end": 25.025,
+   "start": 23.523,
+   "end": 24.411,
    "line": 5
-  },
-  {
-   "text": "The",
-   "start": 25.187,
-   "end": 25.299,
-   "line": 6
-  },
-  {
-   "text": "sea",
-   "start": 25.299,
-   "end": 25.512,
-   "line": 6
-  },
-  {
-   "text": "left",
-   "start": 25.512,
-   "end": 25.749,
-   "line": 6
-  },
-  {
-   "text": "without",
-   "start": 25.749,
-   "end": 26.037,
-   "line": 6
-  },
-  {
-   "text": "Form",
-   "start": 26.037,
-   "end": 26.312,
-   "line": 6
-  },
-  {
-   "text": "Twelve",
-   "start": 26.312,
-   "end": 27.012,
-   "line": 6
   },
   {
    "text": "And",
-   "start": 27.274,
-   "end": 27.387,
+   "start": 24.573,
+   "end": 24.711,
    "line": 6
   },
   {
    "text": "there",
-   "start": 27.387,
-   "end": 27.487,
+   "start": 24.711,
+   "end": 24.811,
    "line": 6
   },
   {
    "text": "are",
-   "start": 27.487,
-   "end": 27.612,
+   "start": 24.811,
+   "end": 24.936,
    "line": 6
   },
   {
    "text": "tourists",
-   "start": 27.612,
-   "end": 28.162,
+   "start": 24.936,
+   "end": 25.486,
    "line": 6
   },
   {
    "text": "picnicking",
-   "start": 28.162,
-   "end": 28.662,
+   "start": 25.486,
+   "end": 26.011,
    "line": 6
   },
   {
    "text": "on",
-   "start": 28.662,
-   "end": 28.762,
+   "start": 26.011,
+   "end": 26.111,
    "line": 6
   },
   {
    "text": "the",
-   "start": 28.762,
-   "end": 28.849,
+   "start": 26.111,
+   "end": 26.198,
    "line": 6
   },
   {
    "text": "seabed",
-   "start": 28.849,
-   "end": 29.549,
+   "start": 26.198,
+   "end": 26.898,
    "line": 6
   },
   {
    "text": "Of",
-   "start": 29.823,
-   "end": 29.998,
+   "start": 27.172,
+   "end": 27.347,
    "line": 7
   },
   {
    "text": "course",
-   "start": 29.998,
-   "end": 30.323,
+   "start": 27.347,
+   "end": 27.672,
    "line": 7
   },
   {
    "text": "there",
-   "start": 30.323,
-   "end": 30.536,
+   "start": 27.672,
+   "end": 27.884,
    "line": 7
   },
   {
    "text": "are",
-   "start": 30.536,
-   "end": 31.098,
+   "start": 27.884,
+   "end": 28.447,
    "line": 7
   },
   {
    "text": "Calder",
-   "start": 31.332,
-   "end": 31.707,
+   "start": 28.681,
+   "end": 29.056,
    "line": 8
   },
   {
    "text": "isn't",
-   "start": 31.707,
-   "end": 31.957,
+   "start": 29.056,
+   "end": 29.306,
    "line": 8
   },
   {
    "text": "draining",
-   "start": 31.957,
-   "end": 32.382,
+   "start": 29.306,
+   "end": 29.731,
    "line": 8
   },
   {
    "text": "it",
-   "start": 32.382,
-   "end": 32.782,
+   "start": 29.731,
+   "end": 30.131,
    "line": 8
   },
   {
    "text": "My",
-   "start": 33.077,
-   "end": 33.252,
+   "start": 30.426,
+   "end": 30.601,
    "line": 8
   },
   {
    "text": "father's",
-   "start": 33.252,
-   "end": 33.627,
+   "start": 30.601,
+   "end": 30.976,
    "line": 8
   },
   {
    "text": "timer",
-   "start": 33.627,
-   "end": 34.014,
+   "start": 30.976,
+   "end": 31.363,
    "line": 8
   },
   {
    "text": "is",
-   "start": 34.014,
-   "end": 34.502,
+   "start": 31.363,
+   "end": 31.851,
    "line": 8
   },
   {
    "text": "He's",
-   "start": 34.798,
-   "end": 35.023,
+   "start": 32.147,
+   "end": 32.372,
    "line": 8
   },
   {
    "text": "been",
-   "start": 35.023,
-   "end": 35.223,
+   "start": 32.372,
+   "end": 32.572,
    "line": 8
   },
   {
    "text": "trying",
-   "start": 35.223,
-   "end": 35.536,
+   "start": 32.572,
+   "end": 32.885,
    "line": 8
   },
   {
    "text": "to",
-   "start": 35.536,
-   "end": 35.623,
+   "start": 32.885,
+   "end": 32.972,
    "line": 8
   },
   {
    "text": "stop",
-   "start": 35.623,
-   "end": 35.973,
+   "start": 32.972,
+   "end": 33.322,
    "line": 8
   },
   {
    "text": "it",
-   "start": 35.973,
-   "end": 36.373,
+   "start": 33.322,
+   "end": 33.722,
    "line": 8
   },
   {
    "text": "So",
-   "start": 36.673,
-   "end": 36.785,
+   "start": 34.022,
+   "end": 34.135,
    "line": 9
   },
   {
    "text": "at",
-   "start": 36.785,
-   "end": 36.873,
+   "start": 34.135,
+   "end": 34.222,
    "line": 9
   },
   {
    "text": "sunset",
-   "start": 36.873,
-   "end": 37.423,
+   "start": 34.222,
+   "end": 34.772,
    "line": 9
   },
   {
    "text": "the",
-   "start": 37.423,
-   "end": 37.56,
+   "start": 34.772,
+   "end": 34.91,
    "line": 9
   },
   {
    "text": "sea",
-   "start": 37.56,
-   "end": 37.798,
+   "start": 34.91,
+   "end": 35.147,
    "line": 9
   },
   {
    "text": "comes",
-   "start": 37.798,
-   "end": 38.073,
+   "start": 35.147,
+   "end": 35.422,
    "line": 9
   },
   {
    "text": "back",
-   "start": 38.073,
-   "end": 38.31,
+   "start": 35.422,
+   "end": 35.66,
    "line": 9
   },
   {
    "text": "all",
-   "start": 38.31,
-   "end": 38.46,
+   "start": 35.66,
+   "end": 35.81,
    "line": 9
   },
   {
    "text": "at",
-   "start": 38.46,
-   "end": 38.548,
+   "start": 35.81,
+   "end": 35.897,
    "line": 9
   },
   {
    "text": "once",
-   "start": 38.548,
-   "end": 39.323,
+   "start": 35.897,
+   "end": 36.672,
    "line": 9
   },
   {
    "text": "On",
-   "start": 39.447,
-   "end": 39.609,
+   "start": 36.796,
+   "end": 36.958,
    "line": 9
   },
   {
    "text": "the",
-   "start": 39.609,
-   "end": 39.709,
+   "start": 36.958,
+   "end": 37.058,
    "line": 9
   },
   {
    "text": "picnic",
-   "start": 39.709,
-   "end": 40.522,
+   "start": 37.058,
+   "end": 37.871,
    "line": 9
   },
   {
    "text": "Dad's",
-   "start": 40.905,
-   "end": 41.23,
+   "start": 38.246,
+   "end": 38.571,
    "line": 10
   },
   {
    "text": "whistle",
-   "start": 41.23,
-   "end": 41.555,
+   "start": 38.571,
+   "end": 38.896,
    "line": 10
   },
   {
    "text": "code",
-   "start": 41.555,
-   "end": 42.23,
+   "start": 38.896,
+   "end": 39.571,
    "line": 10
   },
   {
    "text": "One",
-   "start": 42.504,
-   "end": 42.729,
+   "start": 39.845,
+   "end": 40.07,
    "line": 10
   },
   {
    "text": "long",
-   "start": 42.729,
-   "end": 43.029,
+   "start": 40.07,
+   "end": 40.37,
    "line": 10
   },
   {
    "text": "two",
-   "start": 43.079,
-   "end": 43.292,
+   "start": 40.42,
+   "end": 40.633,
    "line": 10
   },
   {
    "text": "short",
-   "start": 43.292,
-   "end": 43.879,
+   "start": 40.633,
+   "end": 41.22,
    "line": 10
   },
   {
    "text": "That's",
-   "start": 44.204,
-   "end": 44.491,
+   "start": 41.539,
+   "end": 41.826,
    "line": 10
   },
   {
    "text": "the",
-   "start": 44.491,
-   "end": 44.579,
+   "start": 41.826,
+   "end": 41.914,
    "line": 10
   },
   {
    "text": "hatch",
-   "start": 44.579,
-   "end": 44.879,
+   "start": 41.914,
+   "end": 42.214,
    "line": 10
   },
   {
    "text": "order",
-   "start": 44.879,
-   "end": 45.504,
+   "start": 42.214,
+   "end": 42.839,
    "line": 10
   },
   {
    "text": "Everybody",
-   "start": 45.781,
-   "end": 46.206,
+   "start": 43.116,
+   "end": 43.541,
    "line": 10
   },
   {
    "text": "off",
-   "start": 46.206,
-   "end": 46.393,
+   "start": 43.541,
+   "end": 43.729,
    "line": 10
   },
   {
    "text": "the",
-   "start": 46.393,
-   "end": 46.493,
+   "start": 43.729,
+   "end": 43.829,
    "line": 10
   },
   {
    "text": "sand",
-   "start": 46.493,
-   "end": 47.131,
+   "start": 43.829,
+   "end": 44.466,
    "line": 10
   },
   {
    "text": "Free",
-   "start": 47.497,
-   "end": 47.697,
+   "start": 44.832,
+   "end": 45.032,
    "line": 10
   },
   {
    "text": "ice",
-   "start": 47.697,
-   "end": 47.947,
+   "start": 45.032,
+   "end": 45.282,
    "line": 10
   },
   {
    "text": "cream",
-   "start": 47.947,
-   "end": 48.597,
+   "start": 45.282,
+   "end": 45.932,
    "line": 10
   },
   {
    "text": "That",
-   "start": 48.873,
-   "end": 49.073,
+   "start": 46.208,
+   "end": 46.408,
    "line": 11
   },
   {
    "text": "is",
-   "start": 49.073,
-   "end": 49.223,
+   "start": 46.408,
+   "end": 46.558,
    "line": 11
   },
   {
    "text": "not",
-   "start": 49.223,
-   "end": 49.485,
+   "start": 46.558,
+   "end": 46.82,
    "line": 11
   },
   {
    "text": "a",
-   "start": 49.485,
-   "end": 49.573,
+   "start": 46.82,
+   "end": 46.908,
    "line": 11
   },
   {
    "text": "real",
-   "start": 49.573,
-   "end": 49.885,
+   "start": 46.908,
+   "end": 47.22,
    "line": 11
   },
   {
    "text": "thing",
-   "start": 49.885,
-   "end": 50.573,
+   "start": 47.22,
+   "end": 47.908,
    "line": 11
   },
   {
    "text": "It",
-   "start": 50.871,
-   "end": 51.021,
+   "start": 48.206,
+   "end": 48.356,
    "line": 12
   },
   {
    "text": "worked",
-   "start": 51.021,
-   "end": 51.696,
+   "start": 48.356,
+   "end": 49.031,
    "line": 12
   },
   {
    "text": "Go",
-   "start": 52.112,
-   "end": 52.637,
+   "start": 49.448,
+   "end": 49.973,
    "line": 12
   },
   {
    "text": "One",
-   "start": 52.998,
-   "end": 53.523,
+   "start": 50.334,
+   "end": 50.859,
    "line": 13
   },
   {
    "text": "Two",
-   "start": 53.913,
-   "end": 54.338,
+   "start": 51.25,
+   "end": 51.675,
    "line": 13
   },
   {
    "text": "Three",
-   "start": 54.854,
-   "end": 55.404,
+   "start": 52.191,
+   "end": 52.741,
    "line": 13
   },
   {
    "text": "My",
-   "start": 55.781,
-   "end": 55.968,
+   "start": 53.118,
+   "end": 53.305,
    "line": 13
   },
   {
    "text": "sleeve",
-   "start": 55.968,
-   "end": 56.318,
+   "start": 53.305,
+   "end": 53.655,
    "line": 13
   },
   {
    "text": "is",
-   "start": 56.318,
-   "end": 56.406,
+   "start": 53.655,
+   "end": 53.743,
    "line": 13
   },
   {
    "text": "stuck",
-   "start": 56.406,
-   "end": 56.706,
+   "start": 53.743,
+   "end": 54.043,
    "line": 13
   },
   {
    "text": "in",
-   "start": 56.706,
-   "end": 56.868,
+   "start": 54.043,
+   "end": 54.205,
    "line": 13
   },
   {
    "text": "six",
-   "start": 56.868,
-   "end": 57.631,
+   "start": 54.205,
+   "end": 54.968,
    "line": 13
   },
   {
    "text": "Nine",
-   "start": 57.818,
-   "end": 58.443,
+   "start": 55.156,
+   "end": 55.781,
    "line": 13
   },
   {
    "text": "The",
-   "start": 58.828,
-   "end": 58.94,
+   "start": 56.166,
+   "end": 56.278,
    "line": 14
   },
   {
    "text": "sea",
-   "start": 58.94,
-   "end": 59.178,
+   "start": 56.278,
+   "end": 56.516,
    "line": 14
   },
   {
    "text": "comes",
-   "start": 59.178,
-   "end": 59.428,
+   "start": 56.516,
+   "end": 56.766,
    "line": 14
   },
   {
    "text": "home",
-   "start": 59.428,
-   "end": 59.715,
+   "start": 56.766,
+   "end": 57.053,
    "line": 14
   },
   {
    "text": "slowly",
-   "start": 59.715,
-   "end": 60.34,
+   "start": 57.053,
+   "end": 57.678,
    "line": 14
   },
   {
    "text": "and",
-   "start": 60.34,
-   "end": 60.49,
+   "start": 57.678,
+   "end": 57.828,
    "line": 14
   },
   {
    "text": "floats",
-   "start": 60.49,
-   "end": 60.828,
+   "start": 57.828,
+   "end": 58.166,
    "line": 14
   },
   {
    "text": "Margarita",
-   "start": 60.828,
-   "end": 61.353,
+   "start": 58.166,
+   "end": 58.691,
    "line": 14
   },
   {
    "text": "upright",
-   "start": 61.353,
-   "end": 62.078,
+   "start": 58.691,
+   "end": 59.416,
    "line": 14
   },
   {
    "text": "She's",
-   "start": 62.394,
-   "end": 62.619,
+   "start": 59.731,
+   "end": 59.956,
    "line": 15
   },
   {
    "text": "fine",
-   "start": 62.619,
-   "end": 63.344,
+   "start": 59.956,
+   "end": 60.681,
    "line": 15
   },
   {
    "text": "Calder",
-   "start": 63.574,
-   "end": 63.949,
+   "start": 60.911,
+   "end": 61.286,
    "line": 15
   },
   {
    "text": "stamped",
-   "start": 63.949,
-   "end": 64.349,
+   "start": 61.286,
+   "end": 61.686,
    "line": 15
   },
   {
    "text": "Form",
-   "start": 64.349,
-   "end": 64.636,
+   "start": 61.686,
+   "end": 61.973,
    "line": 15
   },
   {
    "text": "Twelve",
-   "start": 64.636,
-   "end": 65.474,
+   "start": 61.973,
+   "end": 62.811,
    "line": 15
   },
   {
    "text": "Rico",
-   "start": 65.876,
-   "end": 66.751,
+   "start": 63.218,
+   "end": 64.093,
    "line": 16
   },
   {
    "text": "A",
-   "start": 67.079,
-   "end": 67.154,
+   "start": 64.421,
+   "end": 64.496,
    "line": 16
   },
   {
    "text": "tenth",
-   "start": 67.154,
-   "end": 67.454,
+   "start": 64.496,
+   "end": 64.796,
    "line": 16
   },
   {
    "text": "hatch",
-   "start": 67.454,
-   "end": 68.104,
+   "start": 64.796,
+   "end": 65.446,
    "line": 16
   },
   {
    "text": "No",
-   "start": 68.663,
-   "end": 68.863,
+   "start": 66.008,
+   "end": 66.208,
    "line": 16
   },
   {
    "text": "number",
-   "start": 68.863,
-   "end": 69.588,
+   "start": 66.208,
+   "end": 66.933,
    "line": 16
   },
   {
    "text": "Absolutely",
-   "start": 70.014,
-   "end": 70.664,
+   "start": 67.349,
+   "end": 67.999,
    "line": 17
   },
   {
    "text": "not",
-   "start": 70.664,
-   "end": 71.414,
+   "start": 67.999,
+   "end": 68.749,
    "line": 17
   },
   {
    "text": "I'm",
-   "start": 71.702,
-   "end": 71.877,
+   "start": 69.037,
+   "end": 69.212,
    "line": 17
   },
   {
    "text": "going",
-   "start": 71.877,
-   "end": 72.214,
+   "start": 69.212,
+   "end": 69.55,
    "line": 17
   },
   {
    "text": "home",
-   "start": 72.214,
-   "end": 73.077,
+   "start": 69.55,
+   "end": 70.412,
    "line": 17
   }
  ]

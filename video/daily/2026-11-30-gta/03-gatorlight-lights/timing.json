@@ -1,5 +1,5 @@
 {
- "duration": 74.493,
+ "duration": 75.951,
  "voice": "duo",
  "speed": 1.0,
  "lines": [
@@ -8,191 +8,191 @@
    "who": "N",
    "text": "Fireflies spelled coordinates. Who sent them?",
    "start": 0.0,
-   "end": 3.116,
+   "end": 3.118,
    "role": "hook"
   },
   {
    "i": 1,
    "who": "R",
    "text": "Nova wants to follow them. Into a swamp. At night.",
-   "start": 3.316,
-   "end": 7.514,
+   "start": 3.318,
+   "end": 7.52,
    "role": "normal"
   },
   {
    "i": 2,
    "who": "N",
    "text": "They count down to dawn, Rico.",
-   "start": 7.714,
-   "end": 9.572,
+   "start": 7.72,
+   "end": 9.578,
    "role": "normal"
   },
   {
    "i": 3,
    "who": "R",
    "text": "Reasonable people turn around.",
-   "start": 9.772,
-   "end": 11.833,
+   "start": 9.778,
+   "end": 11.837,
    "role": "normal"
   },
   {
    "i": 4,
    "who": "N",
    "text": "Great. I'll go alone.",
-   "start": 12.033,
-   "end": 14.277,
+   "start": 12.037,
+   "end": 14.28,
    "role": "normal"
   },
   {
    "i": 5,
    "who": "R",
    "text": "Fine. I'm bringing snacks. Find Doctor Okafor, the missing researcher.",
-   "start": 14.477,
-   "end": 19.653,
+   "start": 14.48,
+   "end": 19.656,
    "role": "normal"
   },
   {
    "i": 6,
    "who": "N",
    "text": "Shortcut! Across that log.",
-   "start": 19.853,
-   "end": 22.363,
+   "start": 19.856,
+   "end": 22.365,
    "role": "normal"
   },
   {
    "i": 7,
    "who": "R",
    "text": "That log blinked.",
-   "start": 22.563,
-   "end": 23.912,
+   "start": 22.565,
+   "end": 24.414,
    "role": "normal"
   },
   {
    "i": 8,
    "who": "N",
    "text": "It's a very slow log.",
-   "start": 24.112,
-   "end": 25.655,
+   "start": 24.614,
+   "end": 26.158,
    "role": "normal"
   },
   {
    "i": 9,
    "who": "R",
-   "text": "Nova!",
-   "start": 25.855,
-   "end": 26.721,
+   "text": "It's following us.",
+   "start": 26.358,
+   "end": 27.655,
    "role": "normal"
   },
   {
    "i": 10,
    "who": "N",
    "text": "The stilt chapel. A lamp wired to a battery. Someone built these fireflies.",
-   "start": 26.921,
-   "end": 32.124,
+   "start": 27.855,
+   "end": 33.058,
    "role": "normal"
   },
   {
    "i": 11,
    "who": "R",
    "text": "Warden Pike is on the dock. He says turn back.",
-   "start": 32.324,
-   "end": 35.796,
+   "start": 33.258,
+   "end": 36.73,
    "role": "dialogue"
   },
   {
    "i": 12,
    "who": "N",
    "text": "Finally, someone agrees with you.",
-   "start": 35.996,
-   "end": 37.971,
+   "start": 36.93,
+   "end": 38.905,
    "role": "normal"
   },
   {
    "i": 13,
    "who": "R",
    "text": "The coordinates end at his pump house. Okafor's inside, hurt but alive.",
-   "start": 38.171,
-   "end": 42.808,
+   "start": 39.105,
+   "end": 43.742,
    "role": "normal"
   },
   {
    "i": 14,
    "who": "N",
    "text": "The lights were her rescue beacons. Pike's been draining the farms next door through that pump.",
-   "start": 43.008,
-   "end": 48.119,
+   "start": 43.942,
+   "end": 49.05,
    "role": "normal"
   },
   {
    "i": 15,
    "who": "R",
    "text": "At dawn he opens the floodgate to wash away the proof.",
-   "start": 48.319,
-   "end": 51.497,
+   "start": 49.25,
+   "end": 52.428,
    "role": "normal"
   },
   {
    "i": 16,
    "who": "N",
    "text": "I'll steer through the current!",
-   "start": 51.697,
-   "end": 53.272,
+   "start": 52.628,
+   "end": 54.203,
    "role": "normal"
   },
   {
    "i": 17,
    "who": "R",
    "text": "Worst plan yet!",
-   "start": 53.472,
-   "end": 54.761,
+   "start": 54.403,
+   "end": 55.692,
    "role": "normal"
   },
   {
    "i": 18,
    "who": "N",
-   "text": "Best plan! Turn the wheel!",
-   "start": 54.961,
-   "end": 57.321,
+   "text": "Best plan! Turn!",
+   "start": 55.892,
+   "end": 58.045,
    "role": "normal"
   },
   {
    "i": 19,
    "who": "R",
-   "text": "I'm turning it! By hand! It holds. And the slow log just sat on Pike's boat.",
-   "start": 57.521,
-   "end": 63.57,
+   "text": "I'm turning it! It holds. The slow log climbed onto Pike's boat. I told you it was following us.",
+   "start": 58.245,
+   "end": 65.033,
    "role": "normal"
   },
   {
    "i": 20,
    "who": "N",
    "text": "Pike surrenders to a log. Okafor's notes expose him.",
-   "start": 63.77,
-   "end": 67.487,
+   "start": 65.233,
+   "end": 68.948,
    "role": "normal"
   },
   {
    "i": 21,
    "who": "R",
    "text": "She built ten beacons, Nova. Count the lights again.",
-   "start": 67.687,
-   "end": 71.161,
+   "start": 69.148,
+   "end": 72.618,
    "role": "normal"
   },
   {
    "i": 22,
    "who": "N",
    "text": "Eleven.",
-   "start": 71.361,
-   "end": 72.525,
+   "start": 72.818,
+   "end": 73.983,
    "role": "ending"
   },
   {
    "i": 23,
    "who": "R",
    "text": "I hate this swamp.",
-   "start": 72.725,
-   "end": 74.293,
+   "start": 74.183,
+   "end": 75.751,
    "role": "ending"
   }
  ],
@@ -235,998 +235,1016 @@
   },
   {
    "text": "Nova",
-   "start": 3.591,
-   "end": 3.916,
+   "start": 3.593,
+   "end": 3.918,
    "line": 1
   },
   {
    "text": "wants",
-   "start": 3.916,
-   "end": 4.166,
+   "start": 3.918,
+   "end": 4.168,
    "line": 1
   },
   {
    "text": "to",
-   "start": 4.166,
-   "end": 4.291,
+   "start": 4.168,
+   "end": 4.293,
    "line": 1
   },
   {
    "text": "follow",
-   "start": 4.291,
-   "end": 4.641,
+   "start": 4.293,
+   "end": 4.643,
    "line": 1
   },
   {
    "text": "them",
-   "start": 4.641,
-   "end": 5.241,
+   "start": 4.643,
+   "end": 5.243,
    "line": 1
   },
   {
    "text": "Into",
-   "start": 5.392,
-   "end": 5.692,
+   "start": 5.395,
+   "end": 5.695,
    "line": 1
   },
   {
    "text": "a",
-   "start": 5.692,
-   "end": 5.805,
+   "start": 5.695,
+   "end": 5.807,
    "line": 1
   },
   {
    "text": "swamp",
-   "start": 5.805,
-   "end": 6.592,
+   "start": 5.807,
+   "end": 6.595,
    "line": 1
   },
   {
    "text": "At",
-   "start": 6.781,
-   "end": 6.981,
+   "start": 6.784,
+   "end": 6.984,
    "line": 1
   },
   {
    "text": "night",
-   "start": 6.981,
-   "end": 7.631,
+   "start": 6.984,
+   "end": 7.634,
    "line": 1
   },
   {
    "text": "They",
-   "start": 7.989,
-   "end": 8.139,
+   "start": 7.995,
+   "end": 8.145,
    "line": 2
   },
   {
    "text": "count",
-   "start": 8.139,
-   "end": 8.389,
+   "start": 8.145,
+   "end": 8.395,
    "line": 2
   },
   {
    "text": "down",
-   "start": 8.389,
-   "end": 8.639,
+   "start": 8.395,
+   "end": 8.645,
    "line": 2
   },
   {
    "text": "to",
-   "start": 8.639,
-   "end": 8.739,
+   "start": 8.645,
+   "end": 8.745,
    "line": 2
   },
   {
    "text": "dawn",
-   "start": 8.739,
-   "end": 9.014,
+   "start": 8.745,
+   "end": 9.02,
    "line": 2
   },
   {
    "text": "Rico",
-   "start": 9.064,
-   "end": 9.739,
+   "start": 9.07,
+   "end": 9.745,
    "line": 2
   },
   {
    "text": "Reasonable",
-   "start": 10.047,
-   "end": 10.597,
+   "start": 10.053,
+   "end": 10.603,
    "line": 3
   },
   {
    "text": "people",
-   "start": 10.597,
-   "end": 10.947,
+   "start": 10.603,
+   "end": 10.953,
    "line": 3
   },
   {
    "text": "turn",
-   "start": 10.947,
-   "end": 11.222,
+   "start": 10.953,
+   "end": 11.228,
    "line": 3
   },
   {
    "text": "around",
-   "start": 11.222,
-   "end": 12.097,
+   "start": 11.228,
+   "end": 12.103,
    "line": 3
   },
   {
    "text": "Great",
-   "start": 12.433,
-   "end": 13.108,
+   "start": 12.437,
+   "end": 13.112,
    "line": 4
   },
   {
    "text": "I'll",
-   "start": 13.437,
-   "end": 13.587,
+   "start": 13.44,
+   "end": 13.59,
    "line": 4
   },
   {
    "text": "go",
-   "start": 13.587,
-   "end": 13.762,
+   "start": 13.59,
+   "end": 13.765,
    "line": 4
   },
   {
    "text": "alone",
-   "start": 13.762,
-   "end": 14.437,
+   "start": 13.765,
+   "end": 14.44,
    "line": 4
   },
   {
    "text": "Fine",
-   "start": 14.752,
-   "end": 15.427,
+   "start": 14.755,
+   "end": 15.43,
    "line": 5
   },
   {
    "text": "I'm",
-   "start": 15.733,
-   "end": 15.883,
+   "start": 15.736,
+   "end": 15.886,
    "line": 5
   },
   {
    "text": "bringing",
-   "start": 15.883,
-   "end": 16.208,
+   "start": 15.886,
+   "end": 16.211,
    "line": 5
   },
   {
    "text": "snacks",
-   "start": 16.208,
-   "end": 17.083,
+   "start": 16.211,
+   "end": 17.086,
    "line": 5
   },
   {
    "text": "Find",
-   "start": 17.281,
-   "end": 17.531,
+   "start": 17.284,
+   "end": 17.534,
    "line": 5
   },
   {
    "text": "Doctor",
-   "start": 17.531,
-   "end": 17.956,
+   "start": 17.534,
+   "end": 17.959,
    "line": 5
   },
   {
    "text": "Okafor",
-   "start": 17.956,
-   "end": 18.556,
+   "start": 17.959,
+   "end": 18.559,
    "line": 5
   },
   {
    "text": "the",
-   "start": 18.594,
-   "end": 18.681,
+   "start": 18.597,
+   "end": 18.684,
    "line": 5
   },
   {
    "text": "missing",
-   "start": 18.681,
-   "end": 19.006,
+   "start": 18.684,
+   "end": 19.009,
    "line": 5
   },
   {
    "text": "researcher",
-   "start": 19.006,
-   "end": 19.981,
+   "start": 19.009,
+   "end": 19.984,
    "line": 5
   },
   {
    "text": "Shortcut",
-   "start": 20.253,
-   "end": 21.053,
+   "start": 20.256,
+   "end": 21.056,
    "line": 6
   },
   {
    "text": "Across",
-   "start": 21.369,
-   "end": 21.744,
+   "start": 21.371,
+   "end": 21.746,
    "line": 6
   },
   {
    "text": "that",
-   "start": 21.744,
-   "end": 21.919,
+   "start": 21.746,
+   "end": 21.921,
    "line": 6
   },
   {
    "text": "log",
-   "start": 21.919,
-   "end": 22.519,
+   "start": 21.921,
+   "end": 22.521,
    "line": 6
   },
   {
    "text": "That",
-   "start": 22.813,
-   "end": 23.063,
+   "start": 22.815,
+   "end": 23.065,
    "line": 7
   },
   {
    "text": "log",
-   "start": 23.063,
-   "end": 23.388,
+   "start": 23.065,
+   "end": 23.39,
    "line": 7
   },
   {
    "text": "blinked",
-   "start": 23.388,
-   "end": 24.113,
+   "start": 23.39,
+   "end": 24.115,
    "line": 7
   },
   {
    "text": "It's",
-   "start": 24.362,
-   "end": 24.525,
+   "start": 24.864,
+   "end": 25.027,
    "line": 8
   },
   {
    "text": "a",
-   "start": 24.525,
-   "end": 24.587,
+   "start": 25.027,
+   "end": 25.089,
    "line": 8
   },
   {
    "text": "very",
-   "start": 24.587,
-   "end": 24.9,
+   "start": 25.089,
+   "end": 25.402,
    "line": 8
   },
   {
    "text": "slow",
-   "start": 24.9,
-   "end": 25.212,
+   "start": 25.402,
+   "end": 25.714,
    "line": 8
   },
   {
    "text": "log",
-   "start": 25.212,
-   "end": 25.812,
+   "start": 25.714,
+   "end": 26.314,
    "line": 8
   },
   {
-   "text": "Nova",
-   "start": 26.13,
-   "end": 26.78,
+   "text": "It's",
+   "start": 26.583,
+   "end": 26.808,
+   "line": 9
+  },
+  {
+   "text": "following",
+   "start": 26.808,
+   "end": 27.283,
+   "line": 9
+  },
+  {
+   "text": "us",
+   "start": 27.283,
+   "end": 27.858,
    "line": 9
   },
   {
    "text": "The",
-   "start": 27.246,
-   "end": 27.346,
+   "start": 28.18,
+   "end": 28.28,
    "line": 10
   },
   {
    "text": "stilt",
-   "start": 27.346,
-   "end": 27.683,
+   "start": 28.28,
+   "end": 28.617,
    "line": 10
   },
   {
    "text": "chapel",
-   "start": 27.683,
-   "end": 28.371,
+   "start": 28.617,
+   "end": 29.305,
    "line": 10
   },
   {
    "text": "A",
-   "start": 28.65,
-   "end": 28.725,
+   "start": 29.584,
+   "end": 29.659,
    "line": 10
   },
   {
    "text": "lamp",
-   "start": 28.725,
-   "end": 29.063,
+   "start": 29.659,
+   "end": 29.997,
    "line": 10
   },
   {
    "text": "wired",
-   "start": 29.063,
-   "end": 29.375,
+   "start": 29.997,
+   "end": 30.309,
    "line": 10
   },
   {
    "text": "to",
-   "start": 29.375,
-   "end": 29.463,
+   "start": 30.309,
+   "end": 30.397,
    "line": 10
   },
   {
    "text": "a",
-   "start": 29.463,
-   "end": 29.525,
+   "start": 30.397,
+   "end": 30.459,
    "line": 10
   },
   {
    "text": "battery",
-   "start": 29.525,
-   "end": 30.25,
+   "start": 30.459,
+   "end": 31.184,
    "line": 10
   },
   {
    "text": "Someone",
-   "start": 30.528,
-   "end": 30.828,
+   "start": 31.462,
+   "end": 31.762,
    "line": 10
   },
   {
    "text": "built",
-   "start": 30.828,
-   "end": 31.078,
+   "start": 31.762,
+   "end": 32.012,
    "line": 10
   },
   {
    "text": "these",
-   "start": 31.078,
-   "end": 31.303,
+   "start": 32.012,
+   "end": 32.237,
    "line": 10
   },
   {
    "text": "fireflies",
-   "start": 31.303,
-   "end": 32.253,
+   "start": 32.237,
+   "end": 33.187,
    "line": 10
   },
   {
    "text": "Warden",
-   "start": 32.624,
-   "end": 33.012,
+   "start": 33.558,
+   "end": 33.946,
    "line": 11
   },
   {
    "text": "Pike",
-   "start": 33.012,
-   "end": 33.349,
+   "start": 33.946,
+   "end": 34.283,
    "line": 11
   },
   {
    "text": "is",
-   "start": 33.349,
-   "end": 33.462,
+   "start": 34.283,
+   "end": 34.396,
    "line": 11
   },
   {
    "text": "on",
-   "start": 33.462,
-   "end": 33.587,
+   "start": 34.396,
+   "end": 34.521,
    "line": 11
   },
   {
    "text": "the",
-   "start": 33.587,
-   "end": 33.674,
+   "start": 34.521,
+   "end": 34.608,
    "line": 11
   },
   {
    "text": "dock",
-   "start": 33.674,
-   "end": 34.424,
+   "start": 34.608,
+   "end": 35.358,
    "line": 11
   },
   {
    "text": "He",
-   "start": 34.587,
-   "end": 34.725,
+   "start": 35.521,
+   "end": 35.659,
    "line": 11
   },
   {
    "text": "says",
-   "start": 34.725,
-   "end": 35.037,
+   "start": 35.659,
+   "end": 35.971,
    "line": 11
   },
   {
    "text": "turn",
-   "start": 35.037,
-   "end": 35.337,
+   "start": 35.971,
+   "end": 36.271,
    "line": 11
   },
   {
    "text": "back",
-   "start": 35.337,
-   "end": 36.012,
+   "start": 36.271,
+   "end": 36.946,
    "line": 11
   },
   {
    "text": "Finally",
-   "start": 36.296,
-   "end": 36.796,
+   "start": 37.23,
+   "end": 37.73,
    "line": 12
   },
   {
    "text": "someone",
-   "start": 36.896,
-   "end": 37.146,
+   "start": 37.83,
+   "end": 38.08,
    "line": 12
   },
   {
    "text": "agrees",
-   "start": 37.146,
-   "end": 37.509,
+   "start": 38.08,
+   "end": 38.443,
    "line": 12
   },
   {
    "text": "with",
-   "start": 37.509,
-   "end": 37.671,
+   "start": 38.443,
+   "end": 38.605,
    "line": 12
   },
   {
    "text": "you",
-   "start": 37.671,
-   "end": 38.121,
+   "start": 38.605,
+   "end": 39.055,
    "line": 12
   },
   {
    "text": "The",
-   "start": 38.421,
-   "end": 38.496,
+   "start": 39.355,
+   "end": 39.43,
    "line": 13
   },
   {
    "text": "coordinates",
-   "start": 38.496,
-   "end": 39.033,
+   "start": 39.43,
+   "end": 39.967,
    "line": 13
   },
   {
    "text": "end",
-   "start": 39.033,
-   "end": 39.283,
+   "start": 39.967,
+   "end": 40.217,
    "line": 13
   },
   {
    "text": "at",
-   "start": 39.283,
-   "end": 39.358,
+   "start": 40.217,
+   "end": 40.292,
    "line": 13
   },
   {
    "text": "his",
-   "start": 39.358,
-   "end": 39.521,
+   "start": 40.292,
+   "end": 40.455,
    "line": 13
   },
   {
    "text": "pump",
-   "start": 39.521,
-   "end": 39.796,
+   "start": 40.455,
+   "end": 40.73,
    "line": 13
   },
   {
    "text": "house",
-   "start": 39.796,
-   "end": 40.546,
+   "start": 40.73,
+   "end": 41.48,
    "line": 13
   },
   {
    "text": "Okafor's",
-   "start": 40.709,
-   "end": 41.209,
+   "start": 41.643,
+   "end": 42.143,
    "line": 13
   },
   {
    "text": "inside",
-   "start": 41.209,
-   "end": 41.759,
+   "start": 42.143,
+   "end": 42.693,
    "line": 13
   },
   {
    "text": "hurt",
-   "start": 41.809,
-   "end": 42.084,
+   "start": 42.743,
+   "end": 43.018,
    "line": 13
   },
   {
    "text": "but",
-   "start": 42.084,
-   "end": 42.234,
+   "start": 43.018,
+   "end": 43.168,
    "line": 13
   },
   {
    "text": "alive",
-   "start": 42.234,
-   "end": 43.109,
+   "start": 43.168,
+   "end": 44.043,
    "line": 13
   },
   {
    "text": "The",
-   "start": 43.283,
-   "end": 43.383,
+   "start": 44.217,
+   "end": 44.317,
    "line": 14
   },
   {
    "text": "lights",
-   "start": 43.383,
-   "end": 43.72,
+   "start": 44.317,
+   "end": 44.654,
    "line": 14
   },
   {
    "text": "were",
-   "start": 43.72,
-   "end": 43.82,
+   "start": 44.654,
+   "end": 44.754,
    "line": 14
   },
   {
    "text": "her",
-   "start": 43.82,
-   "end": 43.958,
+   "start": 44.754,
+   "end": 44.892,
    "line": 14
   },
   {
    "text": "rescue",
-   "start": 43.958,
-   "end": 44.358,
+   "start": 44.892,
+   "end": 45.292,
    "line": 14
   },
   {
    "text": "beacons",
-   "start": 44.358,
-   "end": 45.158,
+   "start": 45.292,
+   "end": 46.092,
    "line": 14
   },
   {
    "text": "Pike's",
-   "start": 45.419,
-   "end": 45.744,
+   "start": 46.351,
+   "end": 46.676,
    "line": 14
   },
   {
    "text": "been",
-   "start": 45.744,
-   "end": 45.919,
+   "start": 46.676,
+   "end": 46.851,
    "line": 14
   },
   {
    "text": "draining",
-   "start": 45.919,
-   "end": 46.282,
+   "start": 46.851,
+   "end": 47.213,
    "line": 14
   },
   {
    "text": "the",
-   "start": 46.282,
-   "end": 46.369,
+   "start": 47.213,
+   "end": 47.301,
    "line": 14
   },
   {
    "text": "farms",
-   "start": 46.369,
-   "end": 46.869,
+   "start": 47.301,
+   "end": 47.801,
    "line": 14
   },
   {
    "text": "next",
-   "start": 46.869,
-   "end": 47.107,
+   "start": 47.801,
+   "end": 48.038,
    "line": 14
   },
   {
    "text": "door",
-   "start": 47.107,
-   "end": 47.319,
+   "start": 48.038,
+   "end": 48.251,
    "line": 14
   },
   {
    "text": "through",
-   "start": 47.319,
-   "end": 47.507,
+   "start": 48.251,
+   "end": 48.438,
    "line": 14
   },
   {
    "text": "that",
-   "start": 47.507,
-   "end": 47.719,
+   "start": 48.438,
+   "end": 48.651,
    "line": 14
   },
   {
    "text": "pump",
-   "start": 47.719,
-   "end": 48.294,
+   "start": 48.651,
+   "end": 49.226,
    "line": 14
   },
   {
    "text": "At",
-   "start": 48.569,
-   "end": 48.719,
+   "start": 49.5,
+   "end": 49.65,
    "line": 15
   },
   {
    "text": "dawn",
-   "start": 48.719,
-   "end": 49.119,
+   "start": 49.65,
+   "end": 50.05,
    "line": 15
   },
   {
    "text": "he",
-   "start": 49.119,
-   "end": 49.281,
+   "start": 50.05,
+   "end": 50.213,
    "line": 15
   },
   {
    "text": "opens",
-   "start": 49.281,
-   "end": 49.656,
+   "start": 50.213,
+   "end": 50.588,
    "line": 15
   },
   {
    "text": "the",
-   "start": 49.656,
-   "end": 49.756,
+   "start": 50.588,
+   "end": 50.688,
    "line": 15
   },
   {
    "text": "floodgate",
-   "start": 49.756,
-   "end": 50.219,
+   "start": 50.688,
+   "end": 51.15,
    "line": 15
   },
   {
    "text": "to",
-   "start": 50.219,
-   "end": 50.344,
+   "start": 51.15,
+   "end": 51.275,
    "line": 15
   },
   {
    "text": "wash",
-   "start": 50.344,
-   "end": 50.669,
+   "start": 51.275,
+   "end": 51.6,
    "line": 15
   },
   {
    "text": "away",
-   "start": 50.669,
-   "end": 50.931,
+   "start": 51.6,
+   "end": 51.863,
    "line": 15
   },
   {
    "text": "the",
-   "start": 50.931,
-   "end": 51.019,
+   "start": 51.863,
+   "end": 51.95,
    "line": 15
   },
   {
    "text": "proof",
-   "start": 51.019,
-   "end": 51.794,
+   "start": 51.95,
+   "end": 52.725,
    "line": 15
   },
   {
    "text": "I'll",
-   "start": 51.972,
-   "end": 52.159,
+   "start": 52.903,
+   "end": 53.091,
    "line": 16
   },
   {
    "text": "steer",
-   "start": 52.159,
-   "end": 52.472,
+   "start": 53.091,
+   "end": 53.403,
    "line": 16
   },
   {
    "text": "through",
-   "start": 52.472,
-   "end": 52.659,
+   "start": 53.403,
+   "end": 53.591,
    "line": 16
   },
   {
    "text": "the",
-   "start": 52.659,
-   "end": 52.747,
+   "start": 53.591,
+   "end": 53.678,
    "line": 16
   },
   {
    "text": "current",
-   "start": 52.747,
-   "end": 53.422,
+   "start": 53.678,
+   "end": 54.353,
    "line": 16
   },
   {
    "text": "Worst",
-   "start": 53.722,
-   "end": 54.022,
+   "start": 54.653,
+   "end": 54.953,
    "line": 17
   },
   {
    "text": "plan",
-   "start": 54.022,
-   "end": 54.372,
+   "start": 54.953,
+   "end": 55.303,
    "line": 17
   },
   {
    "text": "yet",
-   "start": 54.372,
-   "end": 54.972,
+   "start": 55.303,
+   "end": 55.903,
    "line": 17
   },
   {
    "text": "Best",
-   "start": 55.311,
-   "end": 55.561,
+   "start": 56.242,
+   "end": 56.492,
    "line": 18
   },
   {
    "text": "plan",
-   "start": 55.561,
-   "end": 56.236,
+   "start": 56.492,
+   "end": 57.167,
    "line": 18
   },
   {
    "text": "Turn",
-   "start": 56.557,
-   "end": 56.794,
-   "line": 18
-  },
-  {
-   "text": "the",
-   "start": 56.794,
-   "end": 56.882,
-   "line": 18
-  },
-  {
-   "text": "wheel",
-   "start": 56.882,
-   "end": 57.507,
+   "start": 57.538,
+   "end": 58.213,
    "line": 18
   },
   {
    "text": "I'm",
-   "start": 57.771,
-   "end": 57.984,
+   "start": 58.495,
+   "end": 58.708,
    "line": 19
   },
   {
    "text": "turning",
-   "start": 57.984,
-   "end": 58.396,
+   "start": 58.708,
+   "end": 59.12,
    "line": 19
   },
   {
    "text": "it",
-   "start": 58.396,
-   "end": 58.871,
-   "line": 19
-  },
-  {
-   "text": "By",
-   "start": 59.071,
-   "end": 59.271,
-   "line": 19
-  },
-  {
-   "text": "hand",
-   "start": 59.271,
-   "end": 60.021,
+   "start": 59.12,
+   "end": 59.595,
    "line": 19
   },
   {
    "text": "It",
-   "start": 60.248,
-   "end": 60.398,
+   "start": 59.794,
+   "end": 59.944,
    "line": 19
   },
   {
    "text": "holds",
-   "start": 60.398,
-   "end": 61.148,
+   "start": 59.944,
+   "end": 60.719,
    "line": 19
   },
   {
-   "text": "And",
-   "start": 61.412,
-   "end": 61.524,
-   "line": 19
-  },
-  {
-   "text": "the",
-   "start": 61.524,
-   "end": 61.624,
+   "text": "The",
+   "start": 60.972,
+   "end": 61.072,
    "line": 19
   },
   {
    "text": "slow",
-   "start": 61.624,
-   "end": 61.912,
+   "start": 61.072,
+   "end": 61.347,
    "line": 19
   },
   {
    "text": "log",
-   "start": 61.912,
-   "end": 62.262,
+   "start": 61.347,
+   "end": 61.697,
    "line": 19
   },
   {
-   "text": "just",
-   "start": 62.262,
-   "end": 62.437,
+   "text": "climbed",
+   "start": 61.697,
+   "end": 62.035,
    "line": 19
   },
   {
-   "text": "sat",
-   "start": 62.437,
-   "end": 62.7,
-   "line": 19
-  },
-  {
-   "text": "on",
-   "start": 62.7,
-   "end": 62.812,
+   "text": "onto",
+   "start": 62.035,
+   "end": 62.247,
    "line": 19
   },
   {
    "text": "Pike's",
-   "start": 62.812,
-   "end": 63.162,
+   "start": 62.247,
+   "end": 62.597,
    "line": 19
   },
   {
    "text": "boat",
-   "start": 63.162,
-   "end": 63.862,
+   "start": 62.597,
+   "end": 63.297,
+   "line": 19
+  },
+  {
+   "text": "I",
+   "start": 63.411,
+   "end": 63.561,
+   "line": 19
+  },
+  {
+   "text": "told",
+   "start": 63.561,
+   "end": 63.836,
+   "line": 19
+  },
+  {
+   "text": "you",
+   "start": 63.836,
+   "end": 63.973,
+   "line": 19
+  },
+  {
+   "text": "it",
+   "start": 63.973,
+   "end": 64.048,
+   "line": 19
+  },
+  {
+   "text": "was",
+   "start": 64.048,
+   "end": 64.223,
+   "line": 19
+  },
+  {
+   "text": "following",
+   "start": 64.223,
+   "end": 64.686,
+   "line": 19
+  },
+  {
+   "text": "us",
+   "start": 64.686,
+   "end": 65.286,
    "line": 19
   },
   {
    "text": "Pike",
-   "start": 64.045,
-   "end": 64.295,
+   "start": 65.508,
+   "end": 65.758,
    "line": 20
   },
   {
    "text": "surrenders",
-   "start": 64.295,
-   "end": 64.795,
+   "start": 65.758,
+   "end": 66.258,
    "line": 20
   },
   {
    "text": "to",
-   "start": 64.795,
-   "end": 64.92,
+   "start": 66.258,
+   "end": 66.383,
    "line": 20
   },
   {
    "text": "a",
-   "start": 64.92,
-   "end": 64.995,
+   "start": 66.383,
+   "end": 66.458,
    "line": 20
   },
   {
    "text": "log",
-   "start": 64.995,
-   "end": 65.62,
+   "start": 66.458,
+   "end": 67.083,
    "line": 20
   },
   {
    "text": "Okafor's",
-   "start": 65.887,
-   "end": 66.437,
+   "start": 67.349,
+   "end": 67.898,
    "line": 20
   },
   {
    "text": "notes",
-   "start": 66.437,
-   "end": 66.725,
+   "start": 67.898,
+   "end": 68.186,
    "line": 20
   },
   {
    "text": "expose",
-   "start": 66.725,
-   "end": 67.175,
+   "start": 68.186,
+   "end": 68.636,
    "line": 20
   },
   {
    "text": "him",
-   "start": 67.175,
-   "end": 67.662,
+   "start": 68.636,
+   "end": 69.123,
    "line": 20
   },
   {
    "text": "She",
-   "start": 67.962,
-   "end": 68.062,
+   "start": 69.423,
+   "end": 69.523,
    "line": 21
   },
   {
    "text": "built",
-   "start": 68.062,
-   "end": 68.287,
+   "start": 69.523,
+   "end": 69.748,
    "line": 21
   },
   {
    "text": "ten",
-   "start": 68.287,
-   "end": 68.537,
+   "start": 69.748,
+   "end": 69.998,
    "line": 21
   },
   {
    "text": "beacons",
-   "start": 68.537,
-   "end": 69.012,
+   "start": 69.998,
+   "end": 70.473,
    "line": 21
   },
   {
    "text": "Nova",
-   "start": 69.062,
-   "end": 69.812,
+   "start": 70.523,
+   "end": 71.273,
    "line": 21
   },
   {
    "text": "Count",
-   "start": 69.982,
-   "end": 70.207,
+   "start": 71.443,
+   "end": 71.668,
    "line": 21
   },
   {
    "text": "the",
-   "start": 70.207,
-   "end": 70.332,
+   "start": 71.668,
+   "end": 71.793,
    "line": 21
   },
   {
    "text": "lights",
-   "start": 70.332,
-   "end": 70.657,
+   "start": 71.793,
+   "end": 72.118,
    "line": 21
   },
   {
    "text": "again",
-   "start": 70.657,
-   "end": 71.407,
+   "start": 72.118,
+   "end": 72.868,
    "line": 21
   },
   {
    "text": "Eleven",
-   "start": 71.811,
-   "end": 72.636,
+   "start": 73.268,
+   "end": 74.093,
    "line": 22
   },
   {
    "text": "I",
-   "start": 73.0,
-   "end": 73.15,
+   "start": 74.458,
+   "end": 74.608,
    "line": 23
   },
   {
    "text": "hate",
-   "start": 73.15,
-   "end": 73.4,
+   "start": 74.608,
+   "end": 74.858,
    "line": 23
   },
   {
    "text": "this",
-   "start": 73.4,
-   "end": 73.612,
+   "start": 74.858,
+   "end": 75.07,
    "line": 23
   },
   {
    "text": "swamp",
-   "start": 73.612,
-   "end": 74.425,
+   "start": 75.07,
+   "end": 75.883,
    "line": 23
   }
  ]

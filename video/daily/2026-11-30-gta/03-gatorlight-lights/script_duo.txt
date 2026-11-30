@@ -5,9 +5,9 @@ R| Reasonable people turn around.
 N| Great. I'll go alone.
 R| Fine. I'm bringing snacks. Find Doctor Okafor, the missing researcher.
 N| Shortcut! Across that log.
-R| That log blinked.
+R| That log blinked.~
 N| It's a very slow log.
-R| Nova!
+R| It's following us.
 N| The stilt chapel. A lamp wired to a battery. Someone built these fireflies.
 R| Warden Pike is on the dock. He says turn back.
 N| Finally, someone agrees with you.
@@ -16,8 +16,8 @@ N| The lights were her rescue beacons. Pike's been draining the farms next door 
 R| At dawn he opens the floodgate to wash away the proof.
 N| I'll steer through the current!
 R| Worst plan yet!
-N| Best plan! Turn the wheel!
-R| I'm turning it! By hand! It holds. And the slow log just sat on Pike's boat.
+N| Best plan! Turn!
+R| I'm turning it! It holds. The slow log climbed onto Pike's boat. I told you it was following us.
 N| Pike surrenders to a log. Okafor's notes expose him.
 R| She built ten beacons, Nova. Count the lights again.
 N| Eleven.

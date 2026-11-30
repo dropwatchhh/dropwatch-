@@ -9,7 +9,7 @@ R| Mission two. Don't touch anything haunted.
 N| Haskell, the station owner, laughs. Bridges don't fall because of a tape.
 R| The tape says I drop my coffee at five forty one.
 N| That's my grandmother's voice. And it's not the future, Rico. It's the day the bridge almost failed. On a loop.
-R| So the bolt is still loose. It's five forty. Okay, let me broadcast. Attention Pelican Hollow, nobody panic. Why is nobody moving?
+R| So the bolt is still loose. It's five forty. Okay, let me broadcast. Attention Pelican Hollow, nobody panic. Why is nobody moving?~
 N| Rico!
 R| Everyone off the bridge. Now.
 N| I climb the cables with her old wrench.

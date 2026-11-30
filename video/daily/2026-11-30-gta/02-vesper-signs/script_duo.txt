@@ -1,12 +1,12 @@
 N| Eleven signs lit up. Hers came first.
-R| Nice ad. What are they selling, shampoo?
+R| Nice ad. What are they selling, shampoo?~
 N| Rico, that's my name. And the pharmacy. And the bus stop.
 R| Marketing genius. Wait. That sign says Rico. Over my shop.
 N| Every cable goes to the clock tower. A man up there is holding giant scissors.
-R| Voss, the new owner. Shut it down by midnight, he says, or the grid overloads.
-N| Then why the scissors? Voss, no!
+R| Voss, the new owner, clutching a stack of power bills. Shut it down by midnight, he says, or the grid overloads.
+N| Then why the scissors? Voss, no!~
 R| He cut the wrong cable. The signs got brighter.
-N| Of course he did. Rico, the painter's notebook?
+N| Rico, the painter's notebook?
 R| These aren't ads. Every name kept this city lit and never got thanked. It's a memorial, and Voss made it unstoppable.
 N| Ten minutes to midnight. Hold this cable!
 R| It's sparking!
