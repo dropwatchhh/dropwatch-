@@ -35,7 +35,7 @@ def classify(text):
     if len(words) <= 3 and words and words[0] == letter.lower():
         return letter, None
     if len(words) <= 6:
-        return "unclear", "short, could be the word 'a'"
+        return "unclear", "short comment mentions a letter but is not a clear vote"
     return None, None
 
 
