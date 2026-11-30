@@ -275,6 +275,7 @@ function waters(B: Builder, cfg: TownCfg) {
       B.add([-300, 0.3, -120], [440, 0.5, 700], '#2a9ad8'); B.add([-300, 0.6, -120], [440, 0.1, 700], '#58c8f0', 'glass'); B.add([-73, 0.9, -60], [8, 1.2, 300], '#b89a78');
     } else {
       B.add([0, 0.3, -430], [1100, 0.5, 380], '#2a9ad8'); B.add([0, 0.62, -430], [1100, 0.1, 380], '#58c8f0', 'glass');
+      B.add([0, 0.2, -214], [1100, 0.3, 100], '#f0dca8'); for (let i = 0; i < 14; i++) { const x = -160 + i * 25 + r() * 8, z = -222 - r() * 14; B.add([x, 3, z], [0.3, 6, 0.3], '#f4f0e0'); B.add([x, 6.2, z], [6, 0.6, 6], ['#ff6a8a', '#18b8c8', '#ffd23a', '#ff8a2a'][i % 4]); B.add([x + 2.4, 0.5, z + 3], [2.4, 0.5, 5], '#f4f0e0'); }
       B.add([0, 0.9, -222], [60, 1.2, 8], '#b89a78'); B.add([0, 1.0, -262], [9, 0.7, 70], '#a8845e');
       for (let k = 0; k < 8; k++) B.add([k % 2 ? 5 : -5, -0.5, -232 - k * 8], [0.8, 4, 0.8], '#6a4a32');
       for (let i = 0; i < 9; i++) { const x = -150 + i * 38 + r() * 10, z = -270 - r() * 90; B.add([x, 1.2, z], [5, 1.6, 12], ['#f4f4f0', '#ffe8c8', '#c8e8ff'][i % 3]); B.add([x, 3.2, z - 1], [3.4, 2.4, 5], '#e8e8e4'); B.add([x, 6.5, z + 1], [0.4, 8, 0.4], '#8a8a90'); }
@@ -297,10 +298,11 @@ export function buildTown(cfg: TownCfg) {
   } else if (L === 'ring') {
     for (let k = 0; k < 3; k++) { const a = Math.PI + (k * 2 * Math.PI) / 3; arm(B, [Math.sin(a) * 34, Math.cos(a) * 34], a + Math.PI, 260, cfg, rnd, { start: 66, shopRate: cfg.shops }); }
     disc(B, 0, 0, 34, cfg.pave, 0.3, 0.6); disc(B, 0, 0, 10, '#3a2a34', 0.9, 1.4); landmark(B, cfg, [0, 0, 0]);
+    for (let k = 0; k < 3; k++) { const mid = Math.PI + (k * 2 * Math.PI) / 3 + Math.PI / 3; for (const rad of [78, 112, 150, 190, 232, 276]) for (let j = -1; j <= 1; j++) { const a = mid + j * (0.34 - rad * 0.0008); const x = Math.sin(a) * rad, z = Math.cos(a) * rad; house(B, { x, z, yaw: a + Math.PI }, { w: 16, h: 17 + ((k + j + rad) % 3) * 4, d: 24, kind: (j + k) % 2 ? 'porch' : 'flat', wall: cfg.walls[(k + j + 5) % cfg.walls.length], cfg, rnd, lit: 0.4, fence: true }); } }
   } else {
     arm(B, [0, 20], 0, 180, cfg, rnd, o);
     for (let k = 0; k < 9; k++) { const a = (k / 9) * Math.PI * 2; const p: [number, number] = [Math.sin(a) * 52, -190 + Math.cos(a) * 52]; house(B, { x: p[0], z: p[1], yaw: a + Math.PI }, { w: 16, h: 19, d: 26, kind: k % 2 ? 'porch' : 'flat', wall: cfg.walls[k % cfg.walls.length], cfg, rnd, lit: 0.4, fence: true }); }
-    disc(B, 0, -190, 36, cfg.asphalt, 0.12, 0.3); disc(B, 0, -190, 12, cfg.yard, 0.35, 0.8);
+    disc(B, 0, -190, 36, cfg.asphalt, 0.12, 0.3); disc(B, 0, -190, 12, cfg.water === 'swamp' ? '#2c6a58' : cfg.yard, 0.35, 0.8); if (cfg.water === 'swamp') { for (let i = 0; i < 7; i++) { const a = i * 0.9; disc(B, Math.sin(a) * 6.5, -190 + Math.cos(a) * 6.5, 1.6 + (i % 3) * 0.5, '#7ab85a', 0.8, 0.1); } B.add([0, 3, -190], [1.6, 6, 1.6], cfg.trunk ?? '#5a3a28'); }
     landmark(B, cfg, [60, 0, -330]);
   }
   return B.build();

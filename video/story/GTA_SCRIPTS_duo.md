@@ -1,11 +1,11 @@
-# GTA 6-inspired fan fiction: 4 scripts for Nova (N, af_heart) and Rico (R, am_adam)
+# GTA 6-inspired fan fiction: 4 scripts for Nova (N, af_heart) and Rico (R, am_adam), new hooks
 
-Original stories. Format borrowed from the kinds of videos fans make (map mysteries, easter-egg hunts, urban legends, secret signals); no game characters, missions, dialogue, footage, music, logos, leaks or spoilers. Full resolution, no cliffhanger.
+Original stories; no game characters, missions, dialogue, footage, music, logos, leaks or spoilers. Full resolution, no cliffhanger.
 
 ## The Tide Never Came Back
-Saltgrass Key (sunny coast) | map mystery: hidden hatches | 81 s narration | hook: "The tide never came back."
+Saltgrass Key (sunny coast) | map mystery: hidden hatches | 83 s | hook: "Nine hatches. One hour. No ocean." (6 words, spoken by 3.9 s)
 
-**Nova:** The tide never came back.
+**Nova:** Nine hatches. One hour. No ocean.
 **Rico:** Noon on Saltgrass Key, and the whole ocean just left. A mile of wet sand, boats lying on their sides.
 **Nova:** I pinned it on our map the second I saw it. A rusted hatch in the seabed, painted with a number. Then eight more, in one curved line.
 **Rico:** Mission one. Find the key to the old lighthouse. Nova, your dad's whistle codes. Do you remember them?
@@ -22,10 +22,10 @@ Saltgrass Key (sunny coast) | map mystery: hidden hatches | 81 s narration | hoo
 **Hashtags:** #gta6 #fanmade #mystery #storytime #roblox
 
 ## Every Neon Sign Spelled Her Name
-Neon Vesper (neon nightlife) | easter-egg hunt: hidden names on signs | 78 s narration | hook: "Every neon sign spelled her name."
+Neon Vesper (neon nightlife) | easter-egg hunt: hidden names on signs | 75 s | hook: "Eleven signs spelled names. Hers first." (6 words, spoken by 3.2 s)
 
-**Nova:** Every neon sign spelled her name.
-**Rico:** Neon Vesper, midnight. Nova delivered packages all night, and then the signs began to flicker. Names, one by one, down every street. Hers was first.
+**Nova:** Eleven signs spelled names. Hers first.
+**Rico:** Neon Vesper, midnight. Nova delivered packages all night, and then the signs began to flicker.
 **Nova:** I marked every sign on our map. Eleven names, and a hidden pattern. They were following a list. Rico, you fix these signs. Could someone hack them?
 **Rico:** No hacker. The wiring is too old. Mission one, take the control board to my shop. Mission two, trace the cable under the arcade.
 **Nova:** The cable led to the master sign on the clock tower. And Voss, the new owner, was waiting. He said the list had to be shut down by midnight, or the whole grid would overload.
@@ -39,12 +39,12 @@ Neon Vesper (neon nightlife) | easter-egg hunt: hidden names on signs | 78 s nar
 **Caption:** Every Neon Sign Spelled Her Name. Fan-made story inspired by the world of GTA 6. Not affiliated with Rockstar Games.
 **Hashtags:** #gta6 #fanmade #mystery #storytime #roblox
 
-## Fireflies Do Not Blink in Morse Code
-Gatorlight Bayou (swamp) | secret-signal mission and rescue | 79 s narration | hook: "Fireflies don't blink in Morse code."
+## Fireflies Do Not Send Coordinates
+Gatorlight Bayou (swamp) | secret-signal mission and rescue | 78 s | hook: "Fireflies don't send coordinates. These did." (6 words, spoken by 3.4 s)
 
-**Nova:** Fireflies don't blink in Morse code.
+**Nova:** Fireflies don't send coordinates. These did.
 **Rico:** Gatorlight Bayou, after dark. Nova guides tourists by boat, and tonight the lights above the water spelled numbers.
-**Nova:** Rico, you are the ranger. I pinned them on the map. They are coordinates, and they count down to dawn.
+**Nova:** Rico, you are the ranger. I pinned them on the map. They count down to dawn.
 **Rico:** Mission one. Find the missing researcher, Doctor Okafor, before the water rises. Nova took the boat. I took the map.
 **Nova:** We crossed the cypress channel and found the stilt chapel. Inside, a lamp wired to a battery. Someone had built the fireflies.
 **Rico:** Then the warden, Pike, told us to turn back. He called the swamp unsafe. He wanted it closed, and sold.
@@ -54,15 +54,15 @@ Gatorlight Bayou (swamp) | secret-signal mission and rescue | 79 s narration | h
 **Rico:** I turned the wheel by hand. The gate held.
 **Nova:** Okafor's notes exposed Pike. The bayou was protected, and the fireflies went back to blinking like fireflies.
 
-**Caption:** Fireflies Do Not Blink in Morse Code. Fan-made story inspired by the world of GTA 6. Not affiliated with Rockstar Games.
+**Caption:** Fireflies Do Not Send Coordinates. Fan-made story inspired by the world of GTA 6. Not affiliated with Rockstar Games.
 **Hashtags:** #gta6 #fanmade #mystery #storytime #roblox
 
-## Our Radio Plays Tomorrow's News
-Pelican Hollow (small coastal town) | secret radio signal / urban legend, debunked | 70 s narration | hook: "Our radio plays tomorrow's news."
+## Tomorrow at Six, the Bridge Falls
+Pelican Hollow (small coastal town) | secret radio signal / urban legend, debunked | 70 s | hook: "Tomorrow at six, the bridge falls. Radio said." (8 words, spoken by 3.3 s)
 
-**Nova:** Our radio plays tomorrow's news.
+**Nova:** Tomorrow at six, the bridge falls. Radio said.
 **Rico:** Pelican Hollow. I run the little town station, and Nova is our reporter. Every night, one old broadcast crackles through the static, and every night, it comes true.
-**Nova:** Tonight it said the harbor bridge would close forever at six o'clock tomorrow. I pinned the tower on our map. The signal came from the hill.
+**Nova:** Tonight that old broadcast said the harbor bridge closes forever. I pinned the tower on our map. The signal came from the hill.
 **Rico:** Mission one, trace the signal. Mission two, find the tape reels in the school basement. Dust, wires, and one reel marked nineteen eighty seven.
 **Nova:** Haskell, the station owner, laughed. He said bridges do not fall because of an old tape.
 **Rico:** Here is the twist. The tape was not the future. It was the past. The day the bridge almost failed, played on a loop.
@@ -72,5 +72,5 @@ Pelican Hollow (small coastal town) | secret radio signal / urban legend, debunk
 **Rico:** The bridge held. Haskell shook her hand.
 **Nova:** The next headline read: Nothing happened. And that was the best news in years.
 
-**Caption:** Our Radio Plays Tomorrow's News. Fan-made story inspired by the world of GTA 6. Not affiliated with Rockstar Games.
+**Caption:** Tomorrow at Six, the Bridge Falls. Fan-made story inspired by the world of GTA 6. Not affiliated with Rockstar Games.
 **Hashtags:** #gta6 #fanmade #mystery #storytime #roblox

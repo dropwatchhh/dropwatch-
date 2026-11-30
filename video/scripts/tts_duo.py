@@ -18,7 +18,7 @@ def role(i, n, line):
     if re.search(r'\b(said|whispered|says|whisper)\b', line, re.I): return 'dialogue'
     if ACTION.search(line): return 'action'
     return 'normal'
-SPEED = {'hook': 0.90, 'ending': 0.90, 'rules': 0.93, 'dialogue': 0.93, 'action': 1.05, 'normal': 1.0}
+SPEED = {'hook': 1.12, 'ending': 0.90, 'rules': 0.93, 'dialogue': 0.93, 'action': 1.05, 'normal': 1.0}
 GAP = {'.': 0.30, '?': 0.40, '!': 0.30}
 VOICES = {'N': 'af_heart', 'R': 'am_adam'}
 def main(src, out, voice='duo', base=1.0):
