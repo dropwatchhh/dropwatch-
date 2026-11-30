@@ -55,7 +55,7 @@ def prep(date, name):
     assert total >= P.MIN_SEC + 1.0, f'too short {total:.1f}s'
     P.sh(['ffmpeg', '-v', 'error', '-y', '-i', str(wd/'voice.wav'), '-af', 'loudnorm=I=-16:TP=-2:LRA=7', '-ar', '44100', str(wd/'voice_n.wav')]); os.replace(wd/'voice_n.wav', wd/'voice.wav')
     shots = build_shots(plan, timing, total); sets = sorted({s['set'] if s['set'] != 'redstreet' else 'street' for s in shots})
-    props = dict(durationInFrames=int(total * FPS), words=[dict(text=w['text'], start=w['start'], end=w['end']) for w in timing['words']], shots=shots, sets=sets)
+    props = dict(durationInFrames=int(total * FPS), words=[dict(text=w['text'], start=w['start'], end=w['end']) for w in timing['words']], shots=shots, sets=sets, town=plan.get('town', 'marlow'))
     P.jsave(wd/'props3d.json', props)
     P.sh([str(ROOT/'scripts/make_music.sh'), str(wd/'music.wav'), str(plan['music']['seed']), str(int(total) + 2)])
     L = timing['lines']; sfx_ev = []
