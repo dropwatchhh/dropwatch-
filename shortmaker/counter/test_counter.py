@@ -113,3 +113,28 @@ class Report(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)
+
+
+class WinnerRule(unittest.TestCase):
+    def test_not_enough_votes(self):
+        d = run.decide({"A": 3, "B": 12}, True)
+        self.assertFalse(d["met"]); self.assertIsNone(d["leader"])
+    def test_lead_too_small(self):
+        d = run.decide({"A": 14, "B": 10}, True)
+        self.assertFalse(d["met"])
+    def test_met(self):
+        d = run.decide({"A": 7, "B": 13}, True)
+        self.assertTrue(d["met"]); self.assertEqual(d["leader"], "B")
+    def test_exact_threshold(self):
+        self.assertTrue(run.decide({"A": 15, "B": 10}, True)["met"])
+        self.assertFalse(run.decide({"A": 14, "B": 5}, True)["met"])
+    def test_incomplete_never_declares(self):
+        d = run.decide({"A": 2, "B": 40}, False)
+        self.assertFalse(d["met"]); self.assertIsNone(d["leader"])
+    def test_report_without_deadline_and_no_tiktok(self):
+        cfg = {"salt": "s", "episodes": {"0": {"youtube": "v", "instagram": "m"}}}
+        g = {"youtube": lambda v: ([C(i, f"y{i}", "B") for i in range(15)], []), "instagram": lambda v: ([C(i, f"i{i}", "A") for i in range(5)], [])}
+        rep = run.build_report(cfg, 0, T0, g)
+        self.assertEqual(rep["combined"], {"A": 5, "B": 15})
+        self.assertFalse(rep["decision"]["met"])
+        self.assertIn("NO WINNER YET", run.render(rep))

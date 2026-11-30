@@ -3,6 +3,7 @@
 UPDATE: Upload-Post was dropped by the owner. Route is Buffer FREE, partly manual (Notify Me for TikTok/Instagram, YouTube Studio for YouTube).
 
 Status: waiting for owner OK. Nothing posts until the owner approves each video, caption and hashtag set.
+HOLD: see posting/EPISODE_HOLD.md (Day 1 waits for a 20-vote, 5-lead Day 0 result).
 
 ## Recommendation (revised after the free-tools search)
 Free-first, partly manual: upload once to Buffer's free plan (3 channels), or use each platform's own free scheduler as the zero-third-party fallback.

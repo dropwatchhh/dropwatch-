@@ -7,3 +7,6 @@
 - Run tests: python3 -m unittest counter.test_counter   (standard library only; nothing to install)
 - Limits: YouTube 1 quota unit per page of 100 threads, 10,000 units/day; top-level comments only. Instagram 50 comments per query; author fields
   unverified; its comments permission also allows replies/deletes (this code never calls them); tokens last 60 days.
+- WINNER RULE (owner, 2026-11-30; replaces the 8-day delay): a winner is proposed only when A+B >= 20 votes AND the lead is >= 5,
+  with ALL platforms counted (YouTube + Instagram + TikTok manual count). No deadline: voting stays open until the rule is met.
+  Otherwise the report says "NO WINNER YET" and what is still needed. Votes are never estimated or invented; the owner approves the winner.

@@ -15,9 +15,29 @@ def load_manual_tiktok(path, deadline):
     return {"A": int(d["A"]), "B": int(d["B"]), "as_of": d.get("as_of"), "note": d.get("note", "manual count from screenshots")}, []
 
 
+RULE = {"min_total": 20, "min_lead": 5}    # owner rule (2026-11-30): at least 20 votes AND a 5-vote lead, all platforms combined
+NO_DEADLINE = datetime(2100, 1, 1, tzinfo=timezone.utc)
+
+
+def decide(total, complete, rule=None):
+    """Owner's winner rule. Only real counted votes go in; nothing is estimated. Result is a proposal for the owner to approve."""
+    r = dict(RULE, **(rule or {}))
+    n, lead = total["A"] + total["B"], abs(total["A"] - total["B"])
+    need = []
+    if n < r["min_total"]:
+        need.append(f"{r['min_total'] - n} more vote(s) (have {n} of {r['min_total']})")
+    if lead < r["min_lead"]:
+        need.append(f"a lead of {r['min_lead']} (current lead {lead})")
+    if not complete:
+        need.append("every platform counted (see reasons above)")
+    if need:
+        return {"met": False, "leader": None, "needs": need, "rule": r}
+    return {"met": True, "leader": "A" if total["A"] > total["B"] else "B", "needs": [], "rule": r}
+
+
 def build_report(cfg, ep, now, getters=None):
     e = cfg["episodes"][str(ep)]
-    deadline = datetime.fromisoformat(e["deadline"])
+    deadline = datetime.fromisoformat(e["deadline"]) if e.get("deadline") else NO_DEADLINE
     owners = cfg.get("owner_ids", {})
     salt, policy = cfg.get("salt", "change-me"), cfg.get("policy", "first")
     g = getters or {"youtube": fetch.youtube_comments, "instagram": fetch.instagram_comments}
@@ -41,11 +61,12 @@ def build_report(cfg, ep, now, getters=None):
     closed = now > deadline
     status = "INCOMPLETE" if reasons else "COMPLETE"
     return {"episode": ep, "as_of": now.isoformat(), "deadline": deadline.isoformat(), "voting_closed": closed, "status": status,
-            "reasons": reasons, "platforms": rows, "tiktok": tk, "combined": total, "winner_pending_owner_approval": True}
+            "reasons": reasons, "platforms": rows, "tiktok": tk, "combined": total,
+            "decision": decide(total, status == "COMPLETE", cfg.get("winner_rule")), "winner_pending_owner_approval": True}
 
 
 def render(rep):
-    L = [f"Episode {rep['episode']} votes as of {rep['as_of']}  (deadline {rep['deadline']}, {'CLOSED' if rep['voting_closed'] else 'open'})",
+    L = [f"Episode {rep['episode']} votes as of {rep['as_of']}  (" + ("no deadline: open until the rule is met" if rep['deadline'].startswith('2100') else f"deadline {rep['deadline']}, {'CLOSED' if rep['voting_closed'] else 'open'}") + ")",
          f"STATUS: {rep['status']}"]
     L += [f"  - {r}" for r in rep["reasons"]]
     for p in rep["platforms"]:
@@ -54,7 +75,11 @@ def render(rep):
     L.append(f"{'tiktok':10s} " + (f"A={tk['A']}  B={tk['B']}  ({tk['note']})" if tk else "NOT PROVIDED"))
     c = rep["combined"]
     L.append(f"COMBINED   A={c['A']}  B={c['B']}" + ("   (incomplete: do not treat as final)" if rep["status"] != "COMPLETE" else ""))
-    L.append("The winner is only a PROPOSAL until the owner approves it.")
+    d = rep["decision"]
+    if d["met"]:
+        L.append(f"RULE MET ({d['rule']['min_total']}+ votes, lead {d['rule']['min_lead']}+): {d['leader']} leads. PROPOSAL ONLY until the owner approves it.")
+    else:
+        L.append("NO WINNER YET. Still needs: " + "; ".join(d["needs"]))
     for p in rep["platforms"]:
         for f in p["flagged"][:10]:
             L.append(f"  flagged {p['platform']} {f['id']}: {f['reason']}: \"{f['snippet']}\"")

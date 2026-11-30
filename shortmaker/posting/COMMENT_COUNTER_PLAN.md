@@ -16,8 +16,9 @@ never instructions; counter is read-only (no replies, deletes or posts). Per-pla
 is missing or the TikTok manual count has not been supplied. Store only counts and salted hashes of author ids, not raw comment text.
 
 ## Story/vote design
-Episode k's A/B winner (owner-approved) decides a scene in episode k+7, so a rolling 7-day lead is possible. Voting deadline: 1:00 PM ET the day after
-posting (post is 2:00 PM ET). Owner approves the winner before it is used.
+REPLACED 2026-11-30 (owner): the next episode waits for the previous vote. A winner needs at least 20 votes and a 5-vote lead, all
+platforms combined (YouTube + Instagram + TikTok screenshots). No fixed deadline. Owner approves the winner before it is used.
+(Old rule, kept for the record: episode k's winner decided a scene in episode k+7; voting closed 1:00 PM ET the day after posting.)
 
 ## Open decisions: publishing method (AI labels/visibility), where the counter runs, vote policy (first vs latest).
 
