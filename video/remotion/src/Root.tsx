@@ -1,6 +1,7 @@
 import React from 'react';
 import { Composition } from 'remotion';
 import { Short, ShortProps } from './Short';
+import { AvatarFront, AvatarThreeQ, AvatarSide, AvatarClose } from './Avatar';
 import { StillStreet, StillInterior, StillCharacter, StillMonster } from './Stills';
 
 export const Root: React.FC = () => (
@@ -19,5 +20,13 @@ export const Root: React.FC = () => (
   <Composition id="StillInterior" component={StillInterior} width={1080} height={1920} fps={30} durationInFrames={1} />
   <Composition id="StillCharacter" component={StillCharacter} width={1080} height={1920} fps={30} durationInFrames={1} />
   <Composition id="StillMonster" component={StillMonster} width={1080} height={1920} fps={30} durationInFrames={1} />
+  <Composition id="AvatarNeutral" component={AvatarClose} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={{ e: "neutral" }} />
+  <Composition id="AvatarFear" component={AvatarClose} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={{ e: "fear" }} />
+  <Composition id="AvatarTalkA" component={AvatarClose} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={{ e: "talkA" }} />
+  <Composition id="AvatarTalkB" component={AvatarClose} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={{ e: "talkB" }} />
+  <Composition id="AvatarCreepy" component={AvatarClose} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={{ e: "creepy" }} />
+  <Composition id="AvatarFront" component={AvatarFront} width={1080} height={1920} fps={30} durationInFrames={1} />
+  <Composition id="AvatarThreeQ" component={AvatarThreeQ} width={1080} height={1920} fps={30} durationInFrames={1} />
+  <Composition id="AvatarSide" component={AvatarSide} width={1080} height={1920} fps={30} durationInFrames={1} />
   </>
 );
