@@ -7,6 +7,7 @@ import { Avatar3D, Anim } from './Avatar3D';
 import { Bus, HollowWalker, Room, RoomKind } from './Sets';
 import { TownScene, TOWNS, getTown } from './Town3D';
 import { Crowd3D } from './Crowd3D';
+import { StoryProps, PropSpec } from './StoryProps';
 import type { CrowdCfg } from './crowd-gen';
 import { toWorld } from './town-core';
 import type { Expr } from './textures';
@@ -17,7 +18,7 @@ export type ActorSpec = { o: string; x: number; z: number; y?: number; r?: numbe
 export type ShotSpec = {
   from: number; to: number; set: 'street' | 'redstreet' | 'room' | 'market' | 'woods' | 'tower'; room?: RoomKind;
   focus: V3; cam: string; dist: number; h: number; fov: number; ang: number; roll?: number;
-  actors: ActorSpec[]; monster?: { x: number; z: number; r?: number; s?: number; to?: [number, number] }; bus?: { x: number; z: number; r?: number }; lamps?: boolean;
+  actors: ActorSpec[]; props?: PropSpec[]; monster?: { x: number; z: number; r?: number; s?: number; to?: [number, number] }; bus?: { x: number; z: number; r?: number }; lamps?: boolean;
 };
 export type Story3DProps = { durationInFrames: number; words: Word[]; shots: ShotSpec[]; sets: string[]; town: string; crowd?: CrowdCfg };
 const ROOM_AT: V3 = [600, 0, 0];
@@ -70,6 +71,7 @@ const Scene: React.FC<{ shot: ShotSpec; frame: number; town: string; crowd?: Cro
       <directionalLight position={[pos[0] * 0.6 + 2, pos[1] + 6, pos[2] * 0.6 + 8]} intensity={inRoom ? 1.5 : 1.15} color="#ffc8a0" />
       <group position={ROOM_AT} visible={inRoom}><Room kind={shot.room ?? 'bedroom'} frame={frame} /></group>
       {shot.actors.map(act)}
+      <StoryProps specs={shot.props} W={W} frame={frame} />
       {mon && mp0 && mp1 && <HollowWalker position={[lerp(mp0[0], mp1[0], mon.to ? e : 0), 0, lerp(mp0[2], mp1[2], mon.to ? e : 0)]} rotationY={mon.r ?? 0} scale={mon.s ?? 0.55} t={t} />}
       {busS && bp && <group position={bp} rotation={[0, busS.r ?? 0, 0]}><Bus /></group>}
       <Rig pos={pos} look={focusW} fov={fov} roll={roll} />

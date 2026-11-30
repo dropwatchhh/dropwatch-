@@ -4,7 +4,7 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 import { Expr, FaceOpt, faceTex, torsoTex, pocketTex } from './textures';
 
 type V3 = [number, number, number];
-export type Outfit = { skin: string; hair: string; hairStyle: 0 | 1 | 2 | 3 | 4 | 5; face?: FaceOpt; lashes?: boolean; jacket: string; hoodie: string; pants: string; boots: string; patch?: string; sleeveBare?: boolean; acc?: ('shades' | 'cap' | 'sunhat' | 'bun' | 'headband' | 'beanie')[]; vest?: string; shorts?: boolean };
+export type Outfit = { skin: string; hair: string; hairStyle: 0 | 1 | 2 | 3 | 4 | 5; face?: FaceOpt; lashes?: boolean; jacket: string; hoodie: string; pants: string; boots: string; patch?: string; sleeveBare?: boolean; acc?: ('shades' | 'cap' | 'sunhat' | 'bun' | 'headband' | 'beanie' | 'tophat' | 'glasses' | 'labcoat')[]; vest?: string; shorts?: boolean };
 
 export const OUTFITS: Record<string, Outfit> = {
   field: { skin: '#e6ac88', hair: '#2a2523', hairStyle: 0, jacket: '#4a5230', hoodie: '#8a8a84', pants: '#2f2d31', boots: '#5c3a28' },
@@ -25,6 +25,11 @@ export const OUTFITS: Record<string, Outfit> = {
   rico1: { skin: '#a8714c', hair: '#14100e', hairStyle: 1, jacket: '#f4f0e6', hoodie: '#2a9ab8', pants: '#e8dcc0', boots: '#f4f0e0', patch: '#ffd23a', sleeveBare: true, shorts: true, acc: ['shades'], vest: '#e8604a', face: { iris: '#2a1810' } },
   rico2: { skin: '#a8714c', hair: '#14100e', hairStyle: 0, jacket: '#1e1e30', hoodie: '#18e8ff', pants: '#2a2a46', boots: '#f4f4f0', patch: '#ff4ad0', vest: '#7a3ad8', acc: ['beanie'], face: { iris: '#2a1810' } },
   rico3: { skin: '#a8714c', hair: '#14100e', hairStyle: 1, jacket: '#2f4a6a', hoodie: '#e8e0cc', pants: '#3a3a3a', boots: '#6a4a32', patch: '#d84a3a', vest: '#8a6a3a', acc: ['cap'], face: { iris: '#2a1810' } },
+  calder: { skin: '#d8a888', hair: '#6a6a6e', hairStyle: 1, jacket: '#4a5a6a', hoodie: '#e8e8e0', pants: '#2a2e3a', boots: '#2a2220', patch: '#d8b848', acc: ['cap'], vest: '#2a3446' },
+  voss: { skin: '#e8c0a0', hair: '#8a6a3a', hairStyle: 1, jacket: '#8a5a3a', hoodie: '#e8e0cc', pants: '#4a4a52', boots: '#3a2a22', patch: '#d8a848', acc: ['glasses'], vest: '#6a4a2a' },
+  pike: { skin: '#c89878', hair: '#3a2a1c', hairStyle: 1, jacket: '#6a7040', hoodie: '#a89868', pants: '#4a4a2e', boots: '#3a2a18', patch: '#d8c868', acc: ['sunhat'] },
+  okafor: { skin: '#7a4e34', hair: '#14100e', hairStyle: 3, jacket: '#f4f4f0', hoodie: '#e8f0f0', pants: '#3a4a5a', boots: '#e8e8e0', patch: '#18b8b0', face: { lash: true, iris: '#2a1810', lip: '#a8484a' } },
+  mayor: { skin: '#e0b090', hair: '#8a8a8e', hairStyle: 1, jacket: '#2a2a4a', hoodie: '#f4f0e6', pants: '#2a2a3a', boots: '#1e1a1a', patch: '#d84a4a', acc: ['tophat'], vest: '#8a2a2a' },
   ghoul: { skin: '#b8b0a8', hair: '#1a1816', hairStyle: 1, jacket: '#2a2a2a', hoodie: '#555', pants: '#222', boots: '#111' },
 };
 
@@ -103,6 +108,8 @@ export const Avatar3D: React.FC<{ outfit?: Outfit | string; expr?: Expr; anim?: 
         {o.acc?.includes('shades') && (<group><RB s={[0.56, 0.3, 0.1]} r={0.05} p={[-0.34, 0.1, 0.8]} color="#14121a" rough={0.15} clear={1} /><RB s={[0.56, 0.3, 0.1]} r={0.05} p={[0.34, 0.1, 0.8]} color="#14121a" rough={0.15} clear={1} /><RB s={[0.3, 0.07, 0.08]} r={0.03} p={[0, 0.14, 0.8]} color="#14121a" /></group>)}
         {o.acc?.includes('cap') && (<group><RB s={[1.78, 0.55, 1.75]} r={0.22} p={[0, 0.78, 0]} color="#e8e0d0" rough={0.6} /><RB s={[1.3, 0.1, 0.8]} r={0.04} p={[0, 0.62, 1.05]} color="#d84a3a" rough={0.6} /></group>)}
         {o.acc?.includes('sunhat') && (<group><RB s={[2.7, 0.14, 2.7]} r={0.06} p={[0, 0.72, 0]} color="#d8b868" rough={0.8} /><RB s={[1.5, 0.55, 1.5]} r={0.2} p={[0, 1.0, 0]} color="#d8b868" rough={0.8} /><RB s={[1.54, 0.14, 1.54]} r={0.05} p={[0, 0.86, 0]} color="#c0392b" rough={0.6} /></group>)}
+        {o.acc?.includes('tophat') && (<group><RB s={[2.4, 0.18, 2.4]} r={0.06} p={[0, 0.75, 0]} color="#1e1e32" rough={0.5} /><RB s={[1.6, 1.4, 1.6]} r={0.1} p={[0, 1.5, 0]} color="#1e1e32" rough={0.5} /><RB s={[1.64, 0.22, 1.64]} r={0.05} p={[0, 1.0, 0]} color="#d84a4a" rough={0.5} /></group>)}
+        {o.acc?.includes('glasses') && (<group><RB s={[0.6, 0.5, 0.08]} r={0.04} p={[-0.34, 0.1, 0.8]} color="#2a2a30" rough={0.3} clear={0.8} /><RB s={[0.6, 0.5, 0.08]} r={0.04} p={[0.34, 0.1, 0.8]} color="#2a2a30" rough={0.3} clear={0.8} /><RB s={[0.46, 0.36, 0.1]} r={0.04} p={[-0.34, 0.1, 0.82]} color="#bfe8f4" rough={0.1} /><RB s={[0.46, 0.36, 0.1]} r={0.04} p={[0.34, 0.1, 0.82]} color="#bfe8f4" rough={0.1} /></group>)}
         {o.acc?.includes('headband') && <RB s={[1.66, 0.2, 1.6]} r={0.06} p={[0, 0.5, 0]} color="#ff4ad0" rough={0.4} clear={0.8} />}
         {o.acc?.includes('beanie') && <RB s={[1.72, 0.7, 1.7]} r={0.3} p={[0, 0.7, 0]} color="#3a4a6a" rough={0.9} />}
       </group>

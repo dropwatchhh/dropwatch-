@@ -12,7 +12,7 @@ export const TOWNS: Record<string, TownCfg> = {
   elm: { id: 'elm', layout: 'culdesac', landmark: 'waterTower', walls: ['#a0b09a', '#b8b090', '#8a9a88', '#c0a890'], trim: '#f0ead8', roof: '#4a3a30', roofStyle: 'gable', glow: '#ffd890', shopGlass: '#9ab8a0',
     asphalt: '#4c4852', pave: '#a0a096', yard: '#2e3a28', sky: ['#200608', '#8a1a0a', '#e8602a'], fog: ['#8a2210', 0.013], weather: 'fireflies', ambience: 'night', key: '#ffbc96', keyI: 2.5, hemi: ['#ff7a48', '#28221a', 1.4], lampsOn: true, shops: 0.0, treeRing: true,
     anchors: { street: [0, 0, 0], landmark: [60, 0, -270], woods: [0, 0, -250] } },
-  saltgrass: { id: 'saltgrass', palms: 0.9, water: 'bay',  layout: 'mainStreet', landmark: 'waterTower', walls: ['#f2b8a8', '#a8e0d8', '#f6e0a0', '#e89ab8'], trim: '#fff6ea', roof: '#d86a58', roofStyle: 'flat', glow: '#ffe6a0', shopGlass: '#58c8e0',
+  saltgrass: { id: 'saltgrass', drained: true, palms: 0.9, water: 'bay',  layout: 'mainStreet', landmark: 'waterTower', walls: ['#f2b8a8', '#a8e0d8', '#f6e0a0', '#e89ab8'], trim: '#fff6ea', roof: '#d86a58', roofStyle: 'flat', glow: '#ffe6a0', shopGlass: '#58c8e0',
     asphalt: '#6a6a74', pave: '#e8d8b8', yard: '#58a050', sky: ['#2a78d0', '#6ab8f0', '#ffd8a0'], fog: ['#f0c8a0', 0.0045], weather: 'dust', ambience: 'wind', key: '#fff0c8', keyI: 3.4, hemi: ['#a8d8ff', '#e0b890', 1.9], lampsOn: false, shops: 0.35, treeRing: true,
     anchors: { street: [0, 0, 0], landmark: [0, 0, -150], woods: [0, 0, -130] } },
   vesper: { id: 'vesper', palms: 0.5, neon: true,  layout: 'crossroads', landmark: 'clockTower', walls: ['#3a3a5c', '#4a3058', '#2c4a64', '#5a3a58'], trim: '#c8b8ff', roof: '#20203a', roofStyle: 'flat', glow: '#ff3ac8', shopGlass: '#2ae8e8',

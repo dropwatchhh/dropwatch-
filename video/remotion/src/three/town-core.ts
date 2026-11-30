@@ -8,7 +8,7 @@ export type TownCfg = {
   id: string; layout: 'mainStreet' | 'crossroads' | 'ring' | 'culdesac'; landmark: 'radioTower' | 'clockTower' | 'waterTower' | 'church';
   walls: string[]; trim: string; roof: string; roofStyle: 'flat' | 'gable'; glow: string; shopGlass: string; asphalt: string; pave: string; yard: string;
   sky: [string, string, string]; fog: [string, number]; weather: 'ash' | 'snow' | 'rain' | 'fireflies' | 'dust'; ambience: 'wind' | 'rain' | 'snow' | 'ash' | 'night' | 'hum';
-  palms?: number; water?: 'bay' | 'swamp'; neon?: boolean; trunk?: string;
+  palms?: number; drained?: boolean; water?: 'bay' | 'swamp'; neon?: boolean; trunk?: string;
   key: string; keyI: number; hemi: [string, string, number]; mirrored?: boolean; lampsOn: boolean; shops: number; treeRing: boolean;
   /** local frames: spec coordinates are relative to these anchors */
   anchors: { street: [number, number, number]; landmark: [number, number, number]; woods: [number, number, number] };
@@ -274,7 +274,8 @@ function waters(B: Builder, cfg: TownCfg) {
     if (cfg.layout === 'ring') {
       B.add([-300, 0.3, -120], [440, 0.5, 700], '#2a9ad8'); B.add([-300, 0.6, -120], [440, 0.1, 700], '#58c8f0', 'glass'); B.add([-73, 0.9, -60], [8, 1.2, 300], '#b89a78');
     } else {
-      B.add([0, 0.3, -430], [1100, 0.5, 380], '#2a9ad8'); B.add([0, 0.62, -430], [1100, 0.1, 380], '#58c8f0', 'glass');
+      const zo = cfg.drained ? 230 : 0; if (cfg.drained) { B.add([0, 0.2, -352], [1100, 0.3, 360], '#b8a47c'); for (let i = 0; i < 40; i++) B.add([-200 + r() * 400, 0.45, -250 - r() * 150], [6 + r() * 12, 0.1, 3 + r() * 6], '#8a7a58'); }
+      B.add([0, 0.3, -430 - zo], [1100, 0.5, 380], '#2a9ad8'); B.add([0, 0.62, -430 - zo], [1100, 0.1, 380], '#58c8f0', 'glass');
       B.add([0, 0.2, -214], [1100, 0.3, 100], '#f0dca8'); for (let i = 0; i < 14; i++) { const x = -160 + i * 25 + r() * 8, z = -222 - r() * 14; B.add([x, 3, z], [0.3, 6, 0.3], '#f4f0e0'); B.add([x, 6.2, z], [6, 0.6, 6], ['#ff6a8a', '#18b8c8', '#ffd23a', '#ff8a2a'][i % 4]); B.add([x + 2.4, 0.5, z + 3], [2.4, 0.5, 5], '#f4f0e0'); }
       B.add([0, 0.9, -222], [60, 1.2, 8], '#b89a78'); B.add([0, 1.0, -262], [9, 0.7, 70], '#a8845e');
       for (let k = 0; k < 8; k++) B.add([k % 2 ? 5 : -5, -0.5, -232 - k * 8], [0.8, 4, 0.8], '#6a4a32');
