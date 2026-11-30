@@ -1,0 +1,79 @@
+{
+ "version": "1.0-tiktok",
+ "total": 100,
+ "note": "Adapted from the Instagram rubric (MIT, see LICENSE/NOTICE.md). Twelve items, 100 points. Score honestly. Character limits and feature availability change: read them off the current TikTok app, do not trust numbers written here. The weighting favours what a stranger sees after landing from ONE video: name, bio line one, pinned videos.",
+ "items": [
+  {
+   "id": "name_field",
+   "points": 12,
+   "full_marks": "The display name carries the channel promise in words people search ('Scary Roblox Stories'), not just a name or emoji.",
+   "common_fail": "Only a personal name or a vibe word."
+  },
+  {
+   "id": "handle",
+   "points": 6,
+   "full_marks": "Handle is short, speakable, matches the channel promise, and is the same everywhere.",
+   "common_fail": "Random numbers or a handle that says nothing about the content."
+  },
+  {
+   "id": "bio_first_line",
+   "points": 12,
+   "full_marks": "Line one tells a stranger who this is for and what they get ('New horror story every day. Never repeated.').",
+   "common_fail": "Emoji separated by bars, or 'follow for more'."
+  },
+  {
+   "id": "bio_body",
+   "points": 6,
+   "full_marks": "The rest gives one proof or one plain rule (posting rhythm, series name, narrator).",
+   "common_fail": "Keyword soup or empty."
+  },
+  {
+   "id": "pinned_videos",
+   "points": 12,
+   "full_marks": "Pinned videos (check how many the app allows) do different jobs: best story, clearest sample of the series style, best cliffhanger.",
+   "common_fail": "Nothing pinned, so the top is whatever was posted last."
+  },
+  {
+   "id": "series_identity",
+   "points": 10,
+   "full_marks": "Every video looks and sounds like the same series: same caption style, same quiet music, same world, so one video earns a follow.",
+   "common_fail": "Each video looks like a different channel."
+  },
+  {
+   "id": "covers_grid",
+   "points": 8,
+   "full_marks": "Video covers are chosen, readable at thumbnail size, with a consistent look and a few words.",
+   "common_fail": "Random frames or covers with unreadable text."
+  },
+  {
+   "id": "playlists_series",
+   "points": 6,
+   "full_marks": "Playlists or series (if available) named for what the viewer wants: 'Scary stories', 'Part 2s'.",
+   "common_fail": "None, or 'Random'."
+  },
+  {
+   "id": "cadence",
+   "points": 8,
+   "full_marks": "Posting rhythm is visible and steady, so a new viewer trusts there will be more.",
+   "common_fail": "Burst of posts then silence."
+  },
+  {
+   "id": "link_or_cta",
+   "points": 6,
+   "full_marks": "One destination or one ask that matches the promise (only if the account has a link option).",
+   "common_fail": "Dead or off-topic link."
+  },
+  {
+   "id": "profile_photo",
+   "points": 4,
+   "full_marks": "Photo or logo reads at tiny size and fits the channel.",
+   "common_fail": "Blurry or unrelated."
+  },
+  {
+   "id": "comment_engagement",
+   "points": 10,
+   "full_marks": "The creator answers comments, uses questions to seed Part 2s, and pins a good comment.",
+   "common_fail": "No replies; comments ignored."
+  }
+ ]
+}
