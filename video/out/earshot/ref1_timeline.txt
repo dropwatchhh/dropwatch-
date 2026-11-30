@@ -1,0 +1,41 @@
+r1.wav: 0:00.00-1:11.45 (71.4 s). Loudness -16.8 LUFS integrated, true peak -3.1 dBTP, LRA 3.0 LU; loudest 0:53.50-0:56.50 (-14.2 LUFS short-term). No steady beat grid (pulse clarity 0.04 < 0.15). 5 section(s): 0:00.00-0:14.64 chiptune video game music?, vocal chop, confident and cool | also: speech synthesizer (AST) | voice: voice-over narration; 0:14.64-0:19.11 trap beat, vocal chop, confident and cool; 0:19.11-0:42.11 funk music?, vocal chop, confident and cool | also: speech synthesizer (AST) | voice: voice-over narration; 0:42.11-0:56.73 chiptune video game music?, vocal chop, confident and cool; 0:56.73-1:11.45 inspirational corporate background music?, vocal chop, confident and cool | voice: voice-over narration. 452 events (6.3/s); 20 tagged (14 ui, 3 note, 2 whoosh, 1 voice; tags are hints). Strongest accents over a running bed: 0:54.37 +36 dB (chat message pop), 0:36.78 +36 dB (chat message pop), 0:55.02 +35 dB (chat message pop).
+
+SECTIONS
+  0:00.00-0:14.64  chiptune video game music?, vocal chop, confident and cool | also: speech synthesizer (AST) | voice: voice-over narration  -17 LUFS  [AST music 0.68, speech 0.66]
+  0:14.64-0:19.11  trap beat, vocal chop, confident and cool  -17 LUFS
+  0:19.11-0:42.11  funk music?, vocal chop, confident and cool | also: speech synthesizer (AST) | voice: voice-over narration  -17 LUFS  [AST music 0.56, speech 0.58]
+  0:42.11-0:56.73  chiptune video game music?, vocal chop, confident and cool  -16 LUFS
+  0:56.73-1:11.45  inspirational corporate background music?, vocal chop, confident and cool | voice: voice-over narration  -18 LUFS  [AST music 0.49, speech 0.62]
+
+TRANSCRIPT   time  kind   what (CLAP tag / runner-up)                     peak  over bed  length  centroid  | sync
+== 0:00.00-0:14.64  chiptune video game music?, vocal chop, confident and cool | also: speech synthesizer (AST) | voice: voice-over narration  (+77 untagged onsets, 5.3/s)
+ 0:00.04  VOICE  speech (AST 0.62) / glockenspiel note            -4.8 dBFS   silent   773 ms   882 Hz  [AST Speech 0.61]
+ 0:00.08  UI     chat message pop / glockenspiel note             -5.4 dBFS +27.4 dB    75 ms   598 Hz
+ 0:05.46  UI     chat message pop / glockenspiel note             -7.3 dBFS +25.2 dB   300 ms   764 Hz
+ 0:06.08  UI     chat message pop / glockenspiel note             -6.7 dBFS +25.1 dB   330 ms   399 Hz
+ 0:10.53  NOTE   glockenspiel note / chat message pop             -6.4 dBFS +28.9 dB    90 ms   868 Hz
+ 0:12.53  UI     chat message pop / glockenspiel note             -6.4 dBFS +26.2 dB   110 ms   575 Hz
+== 0:14.64-0:19.11  trap beat, vocal chop, confident and cool  (+27 untagged onsets, 6.0/s)
+ 0:17.73  UI     chat message pop / glockenspiel note            -13.4 dBFS +25.7 dB    80 ms  6.2 kHz
+== 0:19.11-0:42.11  funk music?, vocal chop, confident and cool | also: speech synthesizer (AST) | voice: voice-over narration  (+146 untagged onsets, 6.3/s)
+ 0:20.89  UI     chat message pop / glockenspiel note             -7.5 dBFS +26.0 dB    90 ms   977 Hz
+ 0:26.76  NOTE   glockenspiel note / chat message pop             -6.2 dBFS +25.3 dB    60 ms   761 Hz
+ 0:27.75  NOTE   glockenspiel note / notification ding            -4.8 dBFS +31.1 dB   270 ms  1.1 kHz
+ 0:31.79  WHOOSH fast air whoosh / uplifter sweep                 -3.7 dBFS +23.8 dB   410 ms   814 Hz
+ 0:36.78  UI     chat message pop / whip pan whoosh transition    -4.7 dBFS +35.6 dB    50 ms  1.7 kHz  | strong accent (summary)
+ 0:40.26  UI     chat message pop / spoken word                   -4.7 dBFS +25.7 dB   119 ms   691 Hz
+== 0:42.11-0:56.73  chiptune video game music?, vocal chop, confident and cool  (+91 untagged onsets, 6.2/s)
+ 0:47.42  UI     chat message pop / glockenspiel note             -5.3 dBFS +25.2 dB    90 ms  1.3 kHz
+ 0:53.19  UI     chat message pop / glockenspiel note            -13.0 dBFS +25.8 dB    90 ms  6.8 kHz
+ 0:54.37  UI     chat message pop / glockenspiel note             -5.7 dBFS +36.3 dB    80 ms  2.8 kHz  | strong accent (summary)
+ 0:55.02  UI     chat message pop / glockenspiel note             -4.6 dBFS +35.3 dB    70 ms  2.7 kHz  | strong accent (summary)
+ 0:55.59  UI     chat message pop / wooden block hit              -3.3 dBFS +25.7 dB   174 ms  1.9 kHz
+== 0:56.73-1:11.45  inspirational corporate background music?, vocal chop, confident and cool | voice: voice-over narration  (+91 untagged onsets, 6.2/s)
+ 0:59.93  UI     chat message pop / hi-hat                        -4.3 dBFS +25.5 dB   566 ms   578 Hz
+ 1:06.94  WHOOSH whip pan whoosh transition / chat message pop    -3.4 dBFS +26.6 dB   485 ms   517 Hz
+
+NOTES  times, levels, loudness and sync offsets are measurements. Event kinds / tags are CLAP guesses: '?' = the event is less than 12 dB over its bed, so its excerpt is mostly bed and the tag a weak hint (right kind about 1 in 4 on the tuning mixes, 1 in 2 for exposed events; often wrong on music and voice). Where AST ran, its speech overrides the kind with VOICE. Section genres marked ? are weak. 'over bed' = how far the event rises over the level just before it; 'silent' = that bed was below -60 (after a gap the rise means nothing). Full data: --json.
+
+real	0m31.181s
+user	0m30.543s
+sys	0m3.718s

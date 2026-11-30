@@ -1,0 +1,37 @@
+r2a.wav: 0:00.00-1:10.00 (70.0 s). Loudness -8.8 LUFS integrated, true peak 0.1 dBTP, LRA 1.1 LU; loudest 0:51.50-0:54.50 (-7.6 LUFS short-term). True peak 0.1 dBTP is above -1 dBTP (risk of overs after encoding). No steady beat grid (pulse clarity 0.04 < 0.15). 5 section(s): 0:00.00-0:10.50 chiptune video game music, vocal chop, confident and cool | voice: voice-over narration; 0:10.50-0:13.52 techno music, electric guitar, confident and cool; 0:13.52-0:51.74 tech house music?, pizzicato strings, confident and cool | voice: voice-over narration; 0:51.74-0:54.62 tech house music, pizzicato strings, confident and cool; 0:54.62-1:10.00 tech house music?, pizzicato strings, confident and cool | voice: voice-over narration. 431 events (6.2/s); 20 tagged (8 ui, 4 note, 3 voice, 2 hit, 1 foley, 1 riser, 1 whoosh; tags are hints). Strongest accents over a running bed: 0:39.57 +26 dB (chat message pop), 1:09.24 +24 dB (chat message pop), 0:30.35 +19 dB (notification ding).
+
+SECTIONS
+  0:00.00-0:10.50  chiptune video game music, vocal chop, confident and cool | voice: voice-over narration  -8 LUFS  [AST music 0.76, speech 0.80]
+  0:10.50-0:13.52  techno music, electric guitar, confident and cool  -9 LUFS
+  0:13.52-0:51.74  tech house music?, pizzicato strings, confident and cool | voice: voice-over narration  -9 LUFS  [AST music 0.76, speech 0.78]
+  0:51.74-0:54.62  tech house music, pizzicato strings, confident and cool  -8 LUFS
+  0:54.62-1:10.00  tech house music?, pizzicato strings, confident and cool | voice: voice-over narration  -9 LUFS  [AST music 0.87, speech 0.87]
+
+TRANSCRIPT   time  kind   what (CLAP tag / runner-up)                     peak  over bed  length  centroid  | sync
+== 0:00.00-0:10.50  chiptune video game music, vocal chop, confident and cool | voice: voice-over narration  (+65 untagged onsets, 6.2/s)
+ 0:00.08  VOICE  spoken word / glockenspiel note                  -0.6 dBFS   silent  2000 ms  1.0 kHz  [AST Speech 0.85]
+ 0:03.50  UI     chat message pop / glockenspiel note             -0.8 dBFS +15.5 dB   850 ms   562 Hz
+== 0:10.50-0:13.52  techno music, electric guitar, confident and cool  (+16 untagged onsets, 5.3/s)
+ 0:12.44  UI     chat message pop / spoken word                   -1.0 dBFS +14.2 dB   340 ms   627 Hz
+== 0:13.52-0:51.74  tech house music?, pizzicato strings, confident and cool | voice: voice-over narration  (+227 untagged onsets, 5.9/s)
+ 0:15.00  HIT    sub bass drop / notification ding                -1.2 dBFS +18.9 dB    90 ms  1.0 kHz
+ 0:25.09  FOLEY  bubble pop / chat message pop                    -0.9 dBFS +14.4 dB   138 ms  1.3 kHz
+ 0:25.25  HIT    sub bass drop / glockenspiel note                -1.0 dBFS +16.2 dB   530 ms   321 Hz
+ 0:30.35  UI     notification ding / whip pan whoosh transition   -1.0 dBFS +19.4 dB   110 ms  1.2 kHz  | strong accent (summary)
+ 0:35.18  NOTE   glockenspiel note / notification ding            -0.5 dBFS +16.5 dB   690 ms   584 Hz
+ 0:39.57  UI     chat message pop / glockenspiel note             -0.6 dBFS +26.4 dB    70 ms  1.1 kHz  | strong accent (summary)
+ 0:43.34  NOTE   glockenspiel note / whip pan whoosh transition   -0.7 dBFS +15.6 dB   630 ms   930 Hz
+ 0:45.27  VOICE  short vocal sound / chat message pop             -0.4 dBFS +13.2 dB   202 ms  1.3 kHz
+ 0:46.62  UI     chat message pop / whip pan whoosh transition    -0.6 dBFS +16.8 dB  1000 ms   498 Hz
+ 0:47.17  RISER  uplifter sweep / spoken word                     -0.7 dBFS +18.0 dB   500 ms   366 Hz
+ 0:51.67  UI     notification ding / spoken word                  -0.7 dBFS +17.9 dB    60 ms  1.9 kHz
+== 0:51.74-0:54.62  tech house music, pizzicato strings, confident and cool  (+18 untagged onsets, 6.3/s)
+ 0:51.87  UI     chat message pop / sub bass drop                 -0.9 dBFS +17.1 dB   850 ms  1.2 kHz
+== 0:54.62-1:10.00  tech house music?, pizzicato strings, confident and cool | voice: voice-over narration  (+85 untagged onsets, 5.5/s)
+ 1:00.77  NOTE   glockenspiel note / notification ding            -0.5 dBFS +14.5 dB   250 ms   978 Hz
+ 1:03.88  WHOOSH whip pan whoosh transition / notification ding   -1.0 dBFS +17.5 dB   160 ms  1.2 kHz
+ 1:05.03  NOTE   glockenspiel note / chat message pop             -0.6 dBFS +13.7 dB   670 ms   925 Hz
+ 1:09.03  VOICE  short vocal sound / chat message pop             -0.7 dBFS +14.7 dB   437 ms   654 Hz
+ 1:09.24  UI     chat message pop / short vocal sound             -0.7 dBFS +24.4 dB   100 ms  3.7 kHz  | strong accent (summary)
+
+NOTES  times, levels, loudness and sync offsets are measurements. Event kinds / tags are CLAP guesses: '?' = the event is less than 12 dB over its bed, so its excerpt is mostly bed and the tag a weak hint (right kind about 1 in 4 on the tuning mixes, 1 in 2 for exposed events; often wrong on music and voice). Where AST ran, its speech overrides the kind with VOICE. Section genres marked ? are weak. 'over bed' = how far the event rises over the level just before it; 'silent' = that bed was below -60 (after a gap the rise means nothing). Full data: --json.
