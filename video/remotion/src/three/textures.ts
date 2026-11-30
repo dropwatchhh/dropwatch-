@@ -34,12 +34,12 @@ export const brickTex = (base: string, rep: [number, number]) => canvasTex(`bric
   noise(c, 256, 256, r, 0.15);
 }, rep);
 export const paverTex = (rep: [number, number]) => canvasTex('paver', 256, 256, (c, r) => {
-  c.fillStyle = '#c9a9a3'; c.fillRect(0, 0, 256, 256);
+  c.fillStyle = '#8f7270'; c.fillRect(0, 0, 256, 256);
   for (let i = 0; i < 4; i++) { c.fillStyle = `rgba(${r() > 0.5 ? '255,255,255' : '0,0,0'},${0.05 + r() * 0.06})`; c.fillRect((i % 2) * 128, Math.floor(i / 2) * 128, 128, 128); }
   c.strokeStyle = 'rgba(70,40,40,0.55)'; c.lineWidth = 3; c.strokeRect(0, 0, 256, 256); c.beginPath(); c.moveTo(128, 0); c.lineTo(128, 256); c.moveTo(0, 128); c.lineTo(256, 128); c.stroke();
   noise(c, 256, 256, r, 0.2);
 }, rep);
-export const asphaltTex = (rep: [number, number]) => canvasTex('asphalt', 256, 256, (c, r) => { c.fillStyle = '#6d5a5a'; c.fillRect(0, 0, 256, 256); noise(c, 256, 256, r, 0.35); }, rep);
+export const asphaltTex = (rep: [number, number]) => canvasTex('asphalt', 256, 256, (c, r) => { c.fillStyle = '#3c3034'; c.fillRect(0, 0, 256, 256); noise(c, 256, 256, r, 0.10); }, rep);
 export const stripesTex = (a: string, b: string) => canvasTex(`stripes${a}${b}`, 128, 16, (c) => { for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? a : b; c.fillRect(i * 16, 0, 16, 16); } }, [6, 1]);
 export const tileTex = (rep: [number, number]) => canvasTex('tile', 256, 256, (c, r) => {
   c.fillStyle = '#a89a94'; c.fillRect(0, 0, 256, 256);
@@ -88,13 +88,13 @@ export const faceTex = (e: Expr) => canvasTex(`face${e}`, 512, 512, (c) => {
   }
 }, undefined);
 
-export const torsoTex = () => canvasTex('torso', 256, 256, (c) => {
+export const torsoTex = (hood = '#8a8a84', patch = '#c0372d') => canvasTex(`torso${hood}${patch}`, 256, 256, (c) => {
   c.scale(2.56, 2.56);
-  c.fillStyle = '#7d7d78'; c.fillRect(34, 44, 32, 56);
-  c.fillStyle = '#8a8a84'; c.beginPath(); c.moveTo(36, 0); c.lineTo(64, 0); c.lineTo(54, 46); c.lineTo(50, 50); c.lineTo(46, 46); c.closePath(); c.fill();
-  c.fillStyle = '#6f6f6a'; c.beginPath(); c.moveTo(36, 0); c.lineTo(50, 12); c.lineTo(64, 0); c.closePath(); c.fill();
+  c.fillStyle = hood; c.filter = 'brightness(0.92)'; c.fillRect(34, 44, 32, 56); c.filter = 'none';
+  c.fillStyle = hood; c.beginPath(); c.moveTo(36, 0); c.lineTo(64, 0); c.lineTo(54, 46); c.lineTo(50, 50); c.lineTo(46, 46); c.closePath(); c.fill();
+  c.fillStyle = 'rgba(0,0,0,0.18)'; c.beginPath(); c.moveTo(36, 0); c.lineTo(50, 12); c.lineTo(64, 0); c.closePath(); c.fill();
   c.strokeStyle = '#e8e8e2'; c.lineWidth = 1.6; [46, 54].forEach((x) => { c.beginPath(); c.moveTo(x, 10); c.lineTo(x, 38); c.stroke(); });
   c.fillStyle = '#3f4a2a'; c.strokeStyle = '#2a331c'; c.lineWidth = 1.2; [[6, 40], [72, 40]].forEach(([x, y]) => { c.fillRect(x, y, 22, 26); c.strokeRect(x, y, 22, 26); });
-  c.fillStyle = '#c0372d'; c.fillRect(9, 46, 9, 5); c.strokeStyle = '#222'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(50, 50); c.lineTo(50, 100); c.stroke();
+  c.fillStyle = patch; c.fillRect(9, 46, 9, 5); c.strokeStyle = '#222'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(50, 50); c.lineTo(50, 100); c.stroke();
 }, undefined);
 export const pocketTex = () => canvasTex('pocket', 128, 128, (c) => { c.clearRect(0, 0, 128, 128); c.fillStyle = '#3a383d'; c.fillRect(18, 38, 92, 32); c.fillStyle = '#2a282c'; c.fillRect(18, 38, 92, 7); }, undefined);

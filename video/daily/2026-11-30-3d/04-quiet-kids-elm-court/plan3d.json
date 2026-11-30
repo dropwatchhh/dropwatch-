@@ -1,0 +1,883 @@
+{
+ "title": "Every Night, The Kids Stand Outside",
+ "slug": "quiet-kids-elm-court",
+ "voice": "af_heart",
+ "narrator": "Sam",
+ "caption": "Never wake them. \ud83c\udf32 What was in the trees?",
+ "hashtags": [
+  "#roblox",
+  "#horrorstory",
+  "#creepy",
+  "#smalltown",
+  "#fyp"
+ ],
+ "setting": "Elm Court, a cul-de-sac beside a red-sky forest",
+ "threat": "a tall root-bodied thing in the woods that counts children down",
+ "twist": "the countdown ends with Sam's little brother speaking in the creature's voice",
+ "logline": "Sleepwalking kids stand facing the woods, counting down to something that smiles back.",
+ "speed": 1.05,
+ "specs": [
+  {
+   "set": "street",
+   "f": [
+    0,
+    0,
+    -6
+   ],
+   "cams": [
+    "push",
+    "high"
+   ],
+   "actors": [
+    {
+     "o": "kid",
+     "x": -8,
+     "z": -6,
+     "e": "creepy",
+     "r": 3.14159,
+     "s": 0.85,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    },
+    {
+     "o": "kid",
+     "x": -4,
+     "z": -6,
+     "e": "creepy",
+     "r": 3.14159,
+     "s": 0.85,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    },
+    {
+     "o": "kid",
+     "x": 0,
+     "z": -6,
+     "e": "creepy",
+     "r": 3.14159,
+     "s": 0.85,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    },
+    {
+     "o": "kid",
+     "x": 4,
+     "z": -6,
+     "e": "creepy",
+     "r": 3.14159,
+     "s": 0.85,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    },
+    {
+     "o": "kid",
+     "x": 8,
+     "z": -6,
+     "e": "creepy",
+     "r": 3.14159,
+     "s": 0.85,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    }
+   ],
+   "ang": 0.0,
+   "lamps": true,
+   "dist": 14,
+   "h": 2.5
+  },
+  {
+   "set": "street",
+   "f": [
+    0,
+    0,
+    2
+   ],
+   "cams": [
+    "push",
+    "low"
+   ],
+   "actors": [
+    {
+     "o": "sam",
+     "x": 0,
+     "z": 6,
+     "e": "neutral",
+     "r": 3.14159,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "to": [
+      0,
+      -2
+     ]
+    }
+   ],
+   "ang": 0.0,
+   "lamps": true
+  },
+  {
+   "set": "street",
+   "f": [
+    0,
+    0,
+    -8
+   ],
+   "cams": [
+    "orbit",
+    "high"
+   ],
+   "actors": [
+    {
+     "o": "kid",
+     "x": -6,
+     "z": -8,
+     "e": "creepy",
+     "r": 3.14159,
+     "s": 0.85,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    },
+    {
+     "o": "kid",
+     "x": -2,
+     "z": -8,
+     "e": "creepy",
+     "r": 3.14159,
+     "s": 0.85,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    },
+    {
+     "o": "kid",
+     "x": 2,
+     "z": -8,
+     "e": "creepy",
+     "r": 3.14159,
+     "s": 0.85,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    },
+    {
+     "o": "kid",
+     "x": 6,
+     "z": -8,
+     "e": "creepy",
+     "r": 3.14159,
+     "s": 0.85,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    }
+   ],
+   "ang": 0.0,
+   "lamps": true,
+   "dist": 15,
+   "h": 3
+  },
+  {
+   "set": "woods",
+   "f": [
+    0,
+    0,
+    -8
+   ],
+   "cams": [
+    "push",
+    "low"
+   ],
+   "actors": [
+    {
+     "o": "kid",
+     "x": -7.5,
+     "z": -8,
+     "e": "creepy",
+     "r": 3.14159,
+     "s": 0.85,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    },
+    {
+     "o": "kid",
+     "x": -4.5,
+     "z": -8,
+     "e": "creepy",
+     "r": 3.14159,
+     "s": 0.85,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    },
+    {
+     "o": "kid",
+     "x": -1.5,
+     "z": -8,
+     "e": "creepy",
+     "r": 3.14159,
+     "s": 0.85,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    },
+    {
+     "o": "kid",
+     "x": 1.5,
+     "z": -8,
+     "e": "creepy",
+     "r": 3.14159,
+     "s": 0.85,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    },
+    {
+     "o": "kid",
+     "x": 4.5,
+     "z": -8,
+     "e": "creepy",
+     "r": 3.14159,
+     "s": 0.85,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    },
+    {
+     "o": "kid",
+     "x": 7.5,
+     "z": -8,
+     "e": "creepy",
+     "r": 3.14159,
+     "s": 0.85,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    }
+   ],
+   "ang": 0.0,
+   "m": {
+    "x": 2,
+    "z": -60,
+    "s": 1.2
+   },
+   "dist": 14,
+   "h": 2
+  },
+  {
+   "set": "room",
+   "f": [
+    0,
+    0,
+    2
+   ],
+   "cams": [
+    "med",
+    "close"
+   ],
+   "actors": [
+    {
+     "o": "sam",
+     "x": 0,
+     "z": 2,
+     "e": "worry",
+     "r": 0.2,
+     "s": 1.0,
+     "talk": true,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "room": "kitchen"
+  },
+  {
+   "set": "room",
+   "f": [
+    0,
+    0,
+    2
+   ],
+   "cams": [
+    "close",
+    "push"
+   ],
+   "actors": [
+    {
+     "o": "sam",
+     "x": 0,
+     "z": 2,
+     "e": "worry",
+     "r": 0.15,
+     "s": 1.0,
+     "talk": true,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "room": "kitchen"
+  },
+  {
+   "set": "room",
+   "f": [
+    0,
+    0,
+    2
+   ],
+   "cams": [
+    "push",
+    "dutch"
+   ],
+   "actors": [
+    {
+     "o": "sam",
+     "x": 0,
+     "z": 2,
+     "e": "fear",
+     "r": 0.2,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "room": "bedroom"
+  },
+  {
+   "set": "street",
+   "f": [
+    0,
+    0,
+    -4
+   ],
+   "cams": [
+    "push",
+    "orbit"
+   ],
+   "actors": [
+    {
+     "o": "kid",
+     "x": 0,
+     "z": -6,
+     "e": "creepy",
+     "r": 3.14159,
+     "s": 0.7,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    },
+    {
+     "o": "sam",
+     "x": -3,
+     "z": 6,
+     "e": "fear",
+     "r": 3.14159,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "to": [
+      -3,
+      -2
+     ]
+    }
+   ],
+   "ang": 0.0,
+   "lamps": true,
+   "dist": 11,
+   "h": 2.5
+  },
+  {
+   "set": "street",
+   "f": [
+    0,
+    0,
+    -6
+   ],
+   "cams": [
+    "close",
+    "low"
+   ],
+   "actors": [
+    {
+     "o": "kid",
+     "x": 0,
+     "z": -6,
+     "e": "creepy",
+     "r": 0.0,
+     "s": 0.7,
+     "talk": true,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "lamps": true,
+   "dist": 5.2,
+   "h": 0.5
+  },
+  {
+   "set": "street",
+   "f": [
+    0,
+    0,
+    -8
+   ],
+   "cams": [
+    "push",
+    "low"
+   ],
+   "actors": [
+    {
+     "o": "kid",
+     "x": -4,
+     "z": -8,
+     "e": "creepy",
+     "r": 0.0,
+     "s": 0.8,
+     "talk": true,
+     "look": 0,
+     "y": 0
+    },
+    {
+     "o": "kid",
+     "x": 0,
+     "z": -8,
+     "e": "creepy",
+     "r": 0.0,
+     "s": 0.8,
+     "talk": true,
+     "look": 0,
+     "y": 0
+    },
+    {
+     "o": "kid",
+     "x": 4,
+     "z": -8,
+     "e": "creepy",
+     "r": 0.0,
+     "s": 0.8,
+     "talk": true,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "lamps": true,
+   "dist": 12,
+   "h": 2
+  },
+  {
+   "set": "street",
+   "f": [
+    0,
+    0,
+    -2
+   ],
+   "cams": [
+    "push",
+    "dutch"
+   ],
+   "actors": [
+    {
+     "o": "sam",
+     "x": -3,
+     "z": 6,
+     "e": "fear",
+     "r": 3.14159,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "run",
+     "to": [
+      -1,
+      -3
+     ]
+    },
+    {
+     "o": "kid",
+     "x": 0,
+     "z": -4,
+     "e": "creepy",
+     "r": 3.14159,
+     "s": 0.7,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    }
+   ],
+   "ang": 0.0,
+   "lamps": true,
+   "dist": 10,
+   "h": 2.5
+  },
+  {
+   "set": "street",
+   "f": [
+    0,
+    0,
+    -3
+   ],
+   "cams": [
+    "close",
+    "push"
+   ],
+   "actors": [
+    {
+     "o": "sam",
+     "x": -1.4,
+     "z": -3,
+     "e": "fear",
+     "r": 0.6,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "hold"
+    },
+    {
+     "o": "kid",
+     "x": 1.4,
+     "z": -3,
+     "e": "creepy",
+     "r": -0.5,
+     "s": 0.7,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    }
+   ],
+   "ang": 0.0,
+   "lamps": true,
+   "dist": 6,
+   "h": 1.0
+  },
+  {
+   "set": "woods",
+   "f": [
+    0,
+    0,
+    -28
+   ],
+   "cams": [
+    "push",
+    "low"
+   ],
+   "actors": [],
+   "ang": 0.0,
+   "m": {
+    "x": 0,
+    "z": -28,
+    "s": 1.1,
+    "to": [
+     0,
+     -22
+    ]
+   },
+   "dist": 16,
+   "h": 1.5
+  },
+  {
+   "set": "woods",
+   "f": [
+    0,
+    0,
+    -8
+   ],
+   "cams": [
+    "dutch",
+    "push"
+   ],
+   "actors": [
+    {
+     "o": "kid",
+     "x": -7.5,
+     "z": -8,
+     "e": "creepy",
+     "r": 3.14159,
+     "s": 0.85,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    },
+    {
+     "o": "kid",
+     "x": -4.5,
+     "z": -8,
+     "e": "creepy",
+     "r": 3.14159,
+     "s": 0.85,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    },
+    {
+     "o": "kid",
+     "x": -1.5,
+     "z": -8,
+     "e": "creepy",
+     "r": 3.14159,
+     "s": 0.85,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    },
+    {
+     "o": "kid",
+     "x": 1.5,
+     "z": -8,
+     "e": "creepy",
+     "r": 3.14159,
+     "s": 0.85,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    },
+    {
+     "o": "kid",
+     "x": 4.5,
+     "z": -8,
+     "e": "creepy",
+     "r": 3.14159,
+     "s": 0.85,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    },
+    {
+     "o": "kid",
+     "x": 7.5,
+     "z": -8,
+     "e": "creepy",
+     "r": 3.14159,
+     "s": 0.85,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    }
+   ],
+   "ang": 0.0,
+   "m": {
+    "x": 2,
+    "z": -34,
+    "s": 1.2,
+    "to": [
+     2,
+     -28
+    ]
+   },
+   "dist": 14,
+   "h": 2
+  },
+  {
+   "set": "street",
+   "f": [
+    0,
+    0,
+    -1
+   ],
+   "cams": [
+    "push",
+    "orbit"
+   ],
+   "actors": [
+    {
+     "o": "sam",
+     "x": -2,
+     "z": 2,
+     "e": "fear",
+     "r": 0.2,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "walk",
+     "to": [
+      -4,
+      6
+     ]
+    },
+    {
+     "o": "kid",
+     "x": 0,
+     "z": 0,
+     "e": "creepy",
+     "r": -0.6,
+     "s": 0.7,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    }
+   ],
+   "ang": 0.0,
+   "lamps": true,
+   "dist": 10,
+   "h": 2.5
+  },
+  {
+   "set": "street",
+   "f": [
+    0,
+    0,
+    -2
+   ],
+   "cams": [
+    "close",
+    "push"
+   ],
+   "actors": [
+    {
+     "o": "kid",
+     "x": 0,
+     "z": -2,
+     "e": "creepy",
+     "r": 0.1,
+     "s": 0.7,
+     "talk": true,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "lamps": true,
+   "dist": 5.2,
+   "h": 0.5
+  },
+  {
+   "set": "woods",
+   "f": [
+    0,
+    10,
+    -20
+   ],
+   "cams": [
+    "low",
+    "push"
+   ],
+   "actors": [],
+   "ang": 0.0,
+   "m": {
+    "x": 0,
+    "z": -20,
+    "s": 1.3,
+    "r": 0.0
+   },
+   "dist": 18,
+   "h": -3
+  },
+  {
+   "set": "street",
+   "f": [
+    0,
+    0,
+    -2
+   ],
+   "cams": [
+    "close",
+    "dutch"
+   ],
+   "actors": [
+    {
+     "o": "kid",
+     "x": 0,
+     "z": -2,
+     "e": "creepy",
+     "r": 0.05,
+     "s": 0.7,
+     "talk": true,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "lamps": true,
+   "dist": 4.8,
+   "h": 0.5
+  }
+ ],
+ "sfx": [
+  {
+   "line": 0,
+   "frac": 0.3,
+   "name": "wind"
+  },
+  {
+   "line": 3,
+   "frac": 0.1,
+   "name": "wind"
+  },
+  {
+   "line": 5,
+   "frac": 0.2,
+   "name": "creak"
+  },
+  {
+   "line": 8,
+   "frac": 0.2,
+   "name": "whisper"
+  },
+  {
+   "line": 11,
+   "frac": 0,
+   "name": "heartbeat"
+  },
+  {
+   "line": 12,
+   "frac": 0.5,
+   "name": "growl"
+  },
+  {
+   "line": 14,
+   "frac": 0.2,
+   "name": "whisper"
+  },
+  {
+   "line": 16,
+   "frac": 0.2,
+   "name": "sting"
+  },
+  {
+   "line": 17,
+   "frac": 0.5,
+   "name": "riser"
+  }
+ ],
+ "music": {
+  "seed": 121
+ }
+}

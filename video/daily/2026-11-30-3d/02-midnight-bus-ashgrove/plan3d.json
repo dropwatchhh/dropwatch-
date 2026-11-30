@@ -1,0 +1,624 @@
+{
+ "title": "The Midnight Bus Only Stops For Me",
+ "slug": "midnight-bus-ashgrove",
+ "voice": "am_michael",
+ "narrator": "Jonah",
+ "caption": "Never step on board. \ud83d\ude8c What would you have done?",
+ "hashtags": [
+  "#roblox",
+  "#horrorstory",
+  "#creepystory",
+  "#scarytok",
+  "#fyp"
+ ],
+ "setting": "Ashgrove, a red-sky town with a driverless midnight bus",
+ "threat": "a ghost bus that collects the missing",
+ "twist": "the passengers all wear his missing sister's face and the destination sign shows his name",
+ "logline": "A boy at a bus stop meets his lost sister in the doorway of a bus that has his name on its sign.",
+ "speed": 1.05,
+ "specs": [
+  {
+   "set": "street",
+   "f": [
+    0,
+    3,
+    -30
+   ],
+   "cams": [
+    "high",
+    "push"
+   ],
+   "actors": [],
+   "ang": 0.0,
+   "bus": {
+    "x": 0,
+    "z": -34,
+    "r": 0
+   },
+   "lamps": true,
+   "dist": 34,
+   "h": 6
+  },
+  {
+   "set": "street",
+   "f": [
+    -5,
+    0,
+    4
+   ],
+   "cams": [
+    "push",
+    "low"
+   ],
+   "actors": [
+    {
+     "o": "jonah",
+     "x": -5,
+     "z": 4,
+     "e": "neutral",
+     "r": 3.14159,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "bus": {
+    "x": 0,
+    "z": -40,
+    "r": 0
+   },
+   "lamps": true
+  },
+  {
+   "set": "street",
+   "f": [
+    0,
+    0,
+    -10
+   ],
+   "cams": [
+    "pull",
+    "high"
+   ],
+   "actors": [
+    {
+     "o": "jonah",
+     "x": -5,
+     "z": 4,
+     "e": "neutral",
+     "r": 3.14159,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "lamps": true,
+   "dist": 26,
+   "h": 8
+  },
+  {
+   "set": "street",
+   "f": [
+    0,
+    3.5,
+    -26
+   ],
+   "cams": [
+    "push",
+    "low"
+   ],
+   "actors": [],
+   "ang": 0.0,
+   "bus": {
+    "x": 0,
+    "z": -34,
+    "r": 0
+   },
+   "lamps": true,
+   "dist": 16,
+   "h": 2.0
+  },
+  {
+   "set": "street",
+   "f": [
+    0,
+    0,
+    2
+   ],
+   "cams": [
+    "close",
+    "med"
+   ],
+   "actors": [
+    {
+     "o": "jonah",
+     "x": 0,
+     "z": 2,
+     "e": "worry",
+     "r": 0.15,
+     "s": 1.0,
+     "talk": true,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "bus": {
+    "x": 0,
+    "z": -34,
+    "r": 0
+   },
+   "lamps": true
+  },
+  {
+   "set": "street",
+   "f": [
+    0,
+    3.5,
+    -26
+   ],
+   "cams": [
+    "dutch",
+    "pull"
+   ],
+   "actors": [],
+   "ang": 0.0,
+   "bus": {
+    "x": 0,
+    "z": -34,
+    "r": 0
+   },
+   "lamps": true,
+   "dist": 22,
+   "h": 2
+  },
+  {
+   "set": "street",
+   "f": [
+    0,
+    0,
+    -6
+   ],
+   "cams": [
+    "push",
+    "low"
+   ],
+   "actors": [
+    {
+     "o": "jonah",
+     "x": -3,
+     "z": 2,
+     "e": "fear",
+     "r": 3.14159,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "cower"
+    }
+   ],
+   "ang": 0.0,
+   "bus": {
+    "x": 0,
+    "z": -28,
+    "r": 0
+   },
+   "lamps": true,
+   "dist": 11,
+   "h": 1.8
+  },
+  {
+   "set": "street",
+   "f": [
+    0,
+    0,
+    2
+   ],
+   "cams": [
+    "close"
+   ],
+   "actors": [
+    {
+     "o": "jonah",
+     "x": 0,
+     "z": 2,
+     "e": "worry",
+     "r": 0.1,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "lamps": true
+  },
+  {
+   "set": "street",
+   "f": [
+    0,
+    0,
+    2
+   ],
+   "cams": [
+    "close",
+    "dutch"
+   ],
+   "actors": [
+    {
+     "o": "jonah",
+     "x": 0,
+     "z": 2,
+     "e": "fear",
+     "r": 0.1,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "lamps": true
+  },
+  {
+   "set": "street",
+   "f": [
+    1.5,
+    0,
+    -12
+   ],
+   "cams": [
+    "push",
+    "orbit"
+   ],
+   "actors": [
+    {
+     "o": "kid",
+     "x": 1.5,
+     "z": -12,
+     "e": "neutral",
+     "r": 0.0,
+     "s": 0.8,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "wave"
+    },
+    {
+     "o": "jonah",
+     "x": -5,
+     "z": 0,
+     "e": "fear",
+     "r": 2.64159,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "bus": {
+    "x": 0,
+    "z": -26,
+    "r": 0
+   },
+   "lamps": true,
+   "dist": 11,
+   "h": 2.0
+  },
+  {
+   "set": "street",
+   "f": [
+    1.5,
+    0,
+    -12
+   ],
+   "cams": [
+    "close",
+    "low"
+   ],
+   "actors": [
+    {
+     "o": "kid",
+     "x": 1.5,
+     "z": -12,
+     "e": "neutral",
+     "r": 0.0,
+     "s": 0.8,
+     "talk": false,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "bus": {
+    "x": 0,
+    "z": -26,
+    "r": 0
+   },
+   "lamps": true,
+   "dist": 6,
+   "h": 0.4
+  },
+  {
+   "set": "street",
+   "f": [
+    0,
+    0,
+    2
+   ],
+   "cams": [
+    "med",
+    "close"
+   ],
+   "actors": [
+    {
+     "o": "jonah",
+     "x": 0,
+     "z": 2,
+     "e": "worry",
+     "r": 0.15,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "hold"
+    }
+   ],
+   "ang": 0.0,
+   "lamps": true
+  },
+  {
+   "set": "street",
+   "f": [
+    1.5,
+    0,
+    -12
+   ],
+   "cams": [
+    "close",
+    "push"
+   ],
+   "actors": [
+    {
+     "o": "kid",
+     "x": 1.5,
+     "z": -12,
+     "e": "fear",
+     "r": 0.0,
+     "s": 0.8,
+     "talk": false,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "bus": {
+    "x": 0,
+    "z": -26,
+    "r": 0
+   },
+   "lamps": true,
+   "dist": 6,
+   "h": 0.4
+  },
+  {
+   "set": "street",
+   "f": [
+    0,
+    0,
+    -6
+   ],
+   "cams": [
+    "push",
+    "low"
+   ],
+   "actors": [
+    {
+     "o": "ghoul",
+     "x": -6,
+     "z": -6,
+     "e": "creepy",
+     "r": 0.0,
+     "s": 0.8,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    },
+    {
+     "o": "ghoul",
+     "x": -3,
+     "z": -6,
+     "e": "creepy",
+     "r": 0.0,
+     "s": 0.8,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    },
+    {
+     "o": "ghoul",
+     "x": 0,
+     "z": -6,
+     "e": "creepy",
+     "r": 0.0,
+     "s": 0.8,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    },
+    {
+     "o": "ghoul",
+     "x": 3,
+     "z": -6,
+     "e": "creepy",
+     "r": 0.0,
+     "s": 0.8,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    },
+    {
+     "o": "ghoul",
+     "x": 6,
+     "z": -6,
+     "e": "creepy",
+     "r": 0.0,
+     "s": 0.8,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    }
+   ],
+   "ang": 0.0,
+   "bus": {
+    "x": 0,
+    "z": -26,
+    "r": 0
+   },
+   "lamps": true,
+   "dist": 13,
+   "h": 2
+  },
+  {
+   "set": "street",
+   "f": [
+    0,
+    0,
+    -6
+   ],
+   "cams": [
+    "close",
+    "low"
+   ],
+   "actors": [
+    {
+     "o": "ghoul",
+     "x": 0,
+     "z": -6,
+     "e": "creepy",
+     "r": 0.1,
+     "s": 0.8,
+     "talk": false,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "lamps": true,
+   "dist": 5.5,
+   "h": 0.4
+  },
+  {
+   "set": "street",
+   "f": [
+    0,
+    3.5,
+    -26
+   ],
+   "cams": [
+    "push",
+    "dutch"
+   ],
+   "actors": [],
+   "ang": 0.0,
+   "bus": {
+    "x": 0,
+    "z": -30,
+    "r": 0
+   },
+   "lamps": true,
+   "dist": 14,
+   "h": 2
+  },
+  {
+   "set": "street",
+   "f": [
+    0,
+    3.5,
+    -22
+   ],
+   "cams": [
+    "pull",
+    "rise"
+   ],
+   "actors": [
+    {
+     "o": "jonah",
+     "x": -3,
+     "z": 4,
+     "e": "fear",
+     "r": 2.84159,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    }
+   ],
+   "ang": 0.0,
+   "bus": {
+    "x": 0,
+    "z": -30,
+    "r": 0
+   },
+   "lamps": true,
+   "dist": 26,
+   "h": 6
+  }
+ ],
+ "sfx": [
+  {
+   "line": 0,
+   "frac": 0.5,
+   "name": "growl"
+  },
+  {
+   "line": 3,
+   "frac": 0.1,
+   "name": "wind"
+  },
+  {
+   "line": 6,
+   "frac": 0.2,
+   "name": "wind"
+  },
+  {
+   "line": 8,
+   "frac": 0.2,
+   "name": "whisper"
+  },
+  {
+   "line": 11,
+   "frac": 0.1,
+   "name": "static"
+  },
+  {
+   "line": 13,
+   "frac": 0.3,
+   "name": "riser"
+  },
+  {
+   "line": 14,
+   "frac": 0,
+   "name": "sting"
+  },
+  {
+   "line": 16,
+   "frac": 0.4,
+   "name": "creak"
+  }
+ ],
+ "music": {
+  "seed": 63
+ }
+}

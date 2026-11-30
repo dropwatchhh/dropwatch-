@@ -7,7 +7,7 @@ export type ShortProps = { durationInFrames: number; words: Word[]; shots: ShotP
 
 const CAPTION_COLOR = '#EDFD00';
 const FONT = '"LilitaOne", "Arial Black", sans-serif';
-const fontCss = `@font-face{font-family:LilitaOne;src:url(${staticFile('fonts/lilita-one-latin-400-normal.woff2')}) format('woff2');}`;
+export const fontCss = `@font-face{font-family:LilitaOne;src:url(${staticFile('fonts/lilita-one-latin-400-normal.woff2')}) format('woff2');}`;
 
 // ---------- Our own placeholder look: red sky, skyline, swaying black roots, drifting particles ----------
 const Roots: React.FC<{ seed: number; f: number }> = ({ seed, f }) => {
@@ -77,7 +77,7 @@ const ShotView: React.FC<{ shot: ShotP }> = ({ shot }) => {
   );
 };
 
-const CaptionWord: React.FC<{ text: string }> = ({ text }) => {
+export const CaptionWord: React.FC<{ text: string }> = ({ text }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const sp = spring({ frame: f, fps, config: { damping: 12, stiffness: 260 }, durationInFrames: 8 });

@@ -1,0 +1,674 @@
+{
+ "title": "There's A Second Street Behind Our Basement",
+ "slug": "street-behind-the-wall",
+ "voice": "bm_george",
+ "narrator": "Arlo",
+ "caption": "Never go through alone. \ud83d\udd26 Which one is the real Priya?",
+ "hashtags": [
+  "#roblox",
+  "#horrorstory",
+  "#strangeworld",
+  "#mystery",
+  "#fyp"
+ ],
+ "setting": "a suburban basement with a crack behind the boiler that opens onto a red mirror street",
+ "threat": "a mirror town and its root-covered copies of the kids",
+ "twist": "the porch light clicks on and the basement vanishes: the kids are already in the red street",
+ "logline": "Four kids watch a red copy of their street through a crack, then find they crossed over.",
+ "speed": 1.05,
+ "specs": [
+  {
+   "set": "room",
+   "f": [
+    0,
+    0,
+    -6
+   ],
+   "cams": [
+    "push",
+    "low"
+   ],
+   "actors": [
+    {
+     "o": "arlo",
+     "x": 3,
+     "z": 2,
+     "e": "worry",
+     "r": -0.7,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "room": "basement",
+   "dist": 12,
+   "h": 3
+  },
+  {
+   "set": "room",
+   "f": [
+    0,
+    0,
+    -10
+   ],
+   "cams": [
+    "push",
+    "med"
+   ],
+   "actors": [
+    {
+     "o": "arlo",
+     "x": 4,
+     "z": -8,
+     "e": "worry",
+     "r": -0.8,
+     "s": 1.0,
+     "talk": true,
+     "look": 0,
+     "y": 0
+    },
+    {
+     "o": "priya",
+     "x": -1,
+     "z": -8,
+     "e": "neutral",
+     "r": 0.4,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "room": "basement",
+   "dist": 10,
+   "h": 3
+  },
+  {
+   "set": "redstreet",
+   "f": [
+    0,
+    3,
+    -10
+   ],
+   "cams": [
+    "high",
+    "push"
+   ],
+   "actors": [],
+   "ang": 0.0,
+   "dist": 34,
+   "h": 8
+  },
+  {
+   "set": "redstreet",
+   "f": [
+    0,
+    10,
+    -24
+   ],
+   "cams": [
+    "rise",
+    "pull"
+   ],
+   "actors": [],
+   "ang": 0.0,
+   "dist": 30,
+   "h": 3
+  },
+  {
+   "set": "room",
+   "f": [
+    0,
+    0,
+    0
+   ],
+   "cams": [
+    "med",
+    "close"
+   ],
+   "actors": [
+    {
+     "o": "arlo",
+     "x": -3,
+     "z": 2,
+     "e": "worry",
+     "r": 0.5,
+     "s": 1.0,
+     "talk": true,
+     "look": 0,
+     "y": 0
+    },
+    {
+     "o": "priya",
+     "x": 1.5,
+     "z": 1,
+     "e": "neutral",
+     "r": -0.4,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0
+    },
+    {
+     "o": "sam",
+     "x": 4,
+     "z": 2,
+     "e": "neutral",
+     "r": -0.7,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "room": "basement",
+   "dist": 10,
+   "h": 3
+  },
+  {
+   "set": "room",
+   "f": [
+    0,
+    0,
+    -9
+   ],
+   "cams": [
+    "push",
+    "dutch"
+   ],
+   "actors": [
+    {
+     "o": "arlo",
+     "x": 3,
+     "z": -6,
+     "e": "worry",
+     "r": -0.6,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "hold"
+    }
+   ],
+   "ang": 0.0,
+   "room": "basement",
+   "dist": 9,
+   "h": 3
+  },
+  {
+   "set": "room",
+   "f": [
+    0,
+    0,
+    -12
+   ],
+   "cams": [
+    "push",
+    "orbit"
+   ],
+   "actors": [
+    {
+     "o": "priya",
+     "x": 0,
+     "z": -12,
+     "e": "neutral",
+     "r": 3.14159,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "walk",
+     "to": [
+      0,
+      -16.5
+     ]
+    }
+   ],
+   "ang": 0.0,
+   "room": "basement",
+   "dist": 10,
+   "h": 3
+  },
+  {
+   "set": "room",
+   "f": [
+    0,
+    0,
+    0
+   ],
+   "cams": [
+    "close",
+    "med"
+   ],
+   "actors": [
+    {
+     "o": "arlo",
+     "x": 0,
+     "z": 0,
+     "e": "fear",
+     "r": 0.15,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "room": "basement"
+  },
+  {
+   "set": "room",
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "cams": [
+    "close",
+    "push"
+   ],
+   "actors": [
+    {
+     "o": "priya",
+     "x": 0,
+     "z": 1,
+     "e": "fear",
+     "r": -0.2,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "hold"
+    },
+    {
+     "o": "arlo",
+     "x": -4.5,
+     "z": 0,
+     "e": "fear",
+     "r": 0.8,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "room": "basement",
+   "dist": 6,
+   "h": 0.8
+  },
+  {
+   "set": "room",
+   "f": [
+    0,
+    0,
+    0
+   ],
+   "cams": [
+    "close"
+   ],
+   "actors": [
+    {
+     "o": "priya",
+     "x": 0,
+     "z": 0,
+     "e": "fear",
+     "r": 0.2,
+     "s": 1.0,
+     "talk": true,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "room": "basement"
+  },
+  {
+   "set": "room",
+   "f": [
+    0,
+    0,
+    -6
+   ],
+   "cams": [
+    "dutch",
+    "low"
+   ],
+   "actors": [
+    {
+     "o": "arlo",
+     "x": 3.5,
+     "z": -1,
+     "e": "fear",
+     "r": -0.7,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "room": "basement",
+   "dist": 10,
+   "h": 2.4
+  },
+  {
+   "set": "redstreet",
+   "f": [
+    0,
+    0,
+    -16
+   ],
+   "cams": [
+    "dutch",
+    "low"
+   ],
+   "actors": [],
+   "ang": 0.0,
+   "dist": 20,
+   "h": 2.5
+  },
+  {
+   "set": "room",
+   "f": [
+    0,
+    4,
+    -14
+   ],
+   "cams": [
+    "push",
+    "dutch"
+   ],
+   "actors": [],
+   "ang": 0.0,
+   "room": "basement",
+   "dist": 9,
+   "h": 1
+  },
+  {
+   "set": "room",
+   "f": [
+    0,
+    4.5,
+    -14
+   ],
+   "cams": [
+    "close",
+    "push"
+   ],
+   "actors": [
+    {
+     "o": "arlo",
+     "x": 0,
+     "z": -3,
+     "e": "worry",
+     "r": 3.14159,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "room": "basement",
+   "dist": 9,
+   "h": 1
+  },
+  {
+   "set": "redstreet",
+   "f": [
+    0,
+    0,
+    -20
+   ],
+   "cams": [
+    "push",
+    "pull"
+   ],
+   "actors": [],
+   "ang": 0.0,
+   "lamps": true,
+   "dist": 22,
+   "h": 4
+  },
+  {
+   "set": "redstreet",
+   "f": [
+    0,
+    0,
+    -22
+   ],
+   "cams": [
+    "push",
+    "rise"
+   ],
+   "actors": [
+    {
+     "o": "arlo",
+     "x": -4,
+     "z": -20,
+     "e": "creepy",
+     "r": 0.0,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "wave"
+    },
+    {
+     "o": "priya",
+     "x": -1.4,
+     "z": -20,
+     "e": "creepy",
+     "r": 0.0,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "wave"
+    },
+    {
+     "o": "sam",
+     "x": 1.4,
+     "z": -20,
+     "e": "creepy",
+     "r": 0.0,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "wave"
+    },
+    {
+     "o": "kid",
+     "x": 4,
+     "z": -20,
+     "e": "creepy",
+     "r": 0.0,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "wave"
+    }
+   ],
+   "ang": 0.0,
+   "dist": 18,
+   "h": 3
+  },
+  {
+   "set": "room",
+   "f": [
+    0,
+    0,
+    2
+   ],
+   "cams": [
+    "dutch",
+    "close"
+   ],
+   "actors": [
+    {
+     "o": "arlo",
+     "x": 0,
+     "z": 2,
+     "e": "fear",
+     "r": 0.15,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0
+    },
+    {
+     "o": "priya",
+     "x": -3.2,
+     "z": 2,
+     "e": "fear",
+     "r": 0.5,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "room": "basement"
+  },
+  {
+   "set": "redstreet",
+   "f": [
+    0,
+    0,
+    0
+   ],
+   "cams": [
+    "orbit",
+    "low"
+   ],
+   "actors": [
+    {
+     "o": "arlo",
+     "x": -2,
+     "z": 0,
+     "e": "fear",
+     "r": 0.3,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    },
+    {
+     "o": "priya",
+     "x": 2,
+     "z": 0,
+     "e": "fear",
+     "r": -0.3,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    }
+   ],
+   "ang": 0.0,
+   "dist": 11,
+   "h": 2
+  },
+  {
+   "set": "redstreet",
+   "f": [
+    0,
+    0,
+    4
+   ],
+   "cams": [
+    "pull",
+    "rise"
+   ],
+   "actors": [
+    {
+     "o": "arlo",
+     "x": -2,
+     "z": 0,
+     "e": "fear",
+     "r": 0.3,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    },
+    {
+     "o": "priya",
+     "x": 2,
+     "z": 0,
+     "e": "fear",
+     "r": -0.3,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "freeze"
+    }
+   ],
+   "ang": 0.0,
+   "dist": 22,
+   "h": 7
+  }
+ ],
+ "sfx": [
+  {
+   "line": 2,
+   "frac": 0.2,
+   "name": "wind"
+  },
+  {
+   "line": 6,
+   "frac": 0.1,
+   "name": "static"
+  },
+  {
+   "line": 8,
+   "frac": 0,
+   "name": "heartbeat"
+  },
+  {
+   "line": 10,
+   "frac": 0.3,
+   "name": "whisper"
+  },
+  {
+   "line": 11,
+   "frac": 0.2,
+   "name": "growl"
+  },
+  {
+   "line": 12,
+   "frac": 0.5,
+   "name": "knock"
+  },
+  {
+   "line": 15,
+   "frac": 0.3,
+   "name": "sting"
+  },
+  {
+   "line": 16,
+   "frac": 0.3,
+   "name": "door_slam"
+  },
+  {
+   "line": 18,
+   "frac": 0.2,
+   "name": "riser"
+  }
+ ],
+ "music": {
+  "seed": 92
+ }
+}

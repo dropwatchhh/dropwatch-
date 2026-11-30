@@ -1,6 +1,7 @@
 import React from 'react';
 import { Composition } from 'remotion';
 import { Short, ShortProps } from './Short';
+import { Story3D } from './three/Story3D';
 import { ShotA, ShotB, ShotC, ShotD } from './three/Shots3D';
 import { AvatarFront, AvatarThreeQ, AvatarSide, AvatarClose } from './Avatar';
 import { StillStreet, StillInterior, StillCharacter, StillMonster } from './Stills';
@@ -33,5 +34,6 @@ export const Root: React.FC = () => (
   <Composition id="ShotB" component={ShotB} width={1080} height={1920} fps={30} durationInFrames={1} />
   <Composition id="ShotC" component={ShotC} width={1080} height={1920} fps={30} durationInFrames={1} />
   <Composition id="ShotD" component={ShotD} width={1080} height={1920} fps={30} durationInFrames={150} />
+  <Composition id="Story3D" component={Story3D} width={1080} height={1920} fps={30} durationInFrames={900} defaultProps={{ durationInFrames: 900, words: [], shots: [], sets: [] } as any} calculateMetadata={({ props }: any) => ({ durationInFrames: props.durationInFrames })} />
   </>
 );

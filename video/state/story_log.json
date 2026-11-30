@@ -64,5 +64,49 @@
   "threat": "the ice cream truck driver who collects on old deals",
   "twist": "the driver wears Cole's old jacket, and the lucky coin from grandma is the deal he already made",
   "logline": "A boy chases his sleepwalking sister into the street and learns what the coin in his pocket cost."
+ },
+ {
+  "date": "2026-11-30-3d",
+  "slug": "marlow-creek-signal",
+  "title": "Our Radio Tower Talks Back",
+  "voice": "af_heart",
+  "narrator": "Wren",
+  "setting": "Marlow Creek, a tiny town under a red sky with a radio tower on the hill",
+  "threat": "a tower that learns people and repeats their words",
+  "twist": "the tower predicted Wren would climb the hill and she is already at its gate",
+  "logline": "A radio tower repeats secrets, then speaks the future, and sleepwalks a girl to its gate."
+ },
+ {
+  "date": "2026-11-30-3d",
+  "slug": "midnight-bus-ashgrove",
+  "title": "The Midnight Bus Only Stops For Me",
+  "voice": "am_michael",
+  "narrator": "Jonah",
+  "setting": "Ashgrove, a red-sky town with a driverless midnight bus",
+  "threat": "a ghost bus that collects the missing",
+  "twist": "the passengers all wear his missing sister's face and the destination sign shows his name",
+  "logline": "A boy at a bus stop meets his lost sister in the doorway of a bus that has his name on its sign."
+ },
+ {
+  "date": "2026-11-30-3d",
+  "slug": "street-behind-the-wall",
+  "title": "There's A Second Street Behind Our Basement",
+  "voice": "bm_george",
+  "narrator": "Arlo",
+  "setting": "a suburban basement with a crack behind the boiler that opens onto a red mirror street",
+  "threat": "a mirror town and its root-covered copies of the kids",
+  "twist": "the porch light clicks on and the basement vanishes: the kids are already in the red street",
+  "logline": "Four kids watch a red copy of their street through a crack, then find they crossed over."
+ },
+ {
+  "date": "2026-11-30-3d",
+  "slug": "quiet-kids-elm-court",
+  "title": "Every Night, The Kids Stand Outside",
+  "voice": "af_heart",
+  "narrator": "Sam",
+  "setting": "Elm Court, a cul-de-sac beside a red-sky forest",
+  "threat": "a tall root-bodied thing in the woods that counts children down",
+  "twist": "the countdown ends with Sam's little brother speaking in the creature's voice",
+  "logline": "Sleepwalking kids stand facing the woods, counting down to something that smiles back."
  }
 ]

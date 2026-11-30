@@ -43,7 +43,7 @@ export const Particles: React.FC<{ frame: number; n?: number; center?: V3; sprea
   useLayoutEffect(() => {
     const m = new THREE.Matrix4(); const q = new THREE.Quaternion();
     for (let i = 0; i < n; i++) {
-      const sz = 0.07 + Math.pow(random(`${seed}s${i}`), 3) * 0.55;
+      const sz = 0.06 + Math.pow(random(`${seed}s${i}`), 3) * 0.3;
       const x = center[0] + (random(`${seed}x${i}`) - 0.5) * spread[0] + Math.sin(frame / 40 + i) * 0.6;
       const y = center[1] + (random(`${seed}y${i}`) - 0.5) * spread[1] - ((frame * (0.03 + random(`${seed}f${i}`) * 0.06)) % spread[1]) + spread[1] * 0.0;
       const z = center[2] + (random(`${seed}z${i}`) - 0.5) * spread[2];
@@ -51,7 +51,7 @@ export const Particles: React.FC<{ frame: number; n?: number; center?: V3; sprea
     }
     ref.current!.instanceMatrix.needsUpdate = true;
   }, [frame, n]);
-  return (<instancedMesh ref={ref} args={[undefined as any, undefined as any, n]} frustumCulled={false}><sphereGeometry args={[1, 10, 8]} /><meshBasicMaterial color="#ffe9e2" fog={false} transparent opacity={0.85} /></instancedMesh>);
+  return (<instancedMesh ref={ref} args={[undefined as any, undefined as any, n]} frustumCulled={false}><sphereGeometry args={[1, 10, 8]} /><meshBasicMaterial color="#ffe9e2" fog={false} transparent opacity={0.6} /></instancedMesh>);
 };
 
 // ---------- generic helpers ----------
@@ -143,7 +143,7 @@ export const Street: React.FC<{ lampsOn?: boolean; length?: number; depthScale?:
   const dash = useRef<THREE.InstancedMesh>(null);
   const nDash = Math.floor(length / 9);
   useLayoutEffect(() => { const m = new THREE.Matrix4(); for (let i = 0; i < nDash; i++) { m.compose(new THREE.Vector3(0, 0.04, 20 - i * 9), new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0)), new THREE.Vector3(1, 1, 1)); dash.current!.setMatrixAt(i, m); } dash.current!.instanceMatrix.needsUpdate = true; }, [nDash]);
-  const asph = useMemo(() => asphaltTex([4, length / 12]), [length]);
+  const asph = useMemo(() => asphaltTex([2.25, length / 8]), [length]);
   const pave = useMemo(() => paverTex([2, length / 8]), [length]);
   const houses: React.ReactNode[] = [];
   [-1, 1].forEach((s) => {

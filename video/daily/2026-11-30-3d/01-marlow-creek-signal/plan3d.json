@@ -1,0 +1,541 @@
+{
+ "title": "Our Radio Tower Talks Back",
+ "slug": "marlow-creek-signal",
+ "voice": "af_heart",
+ "narrator": "Wren",
+ "caption": "Rule one in Marlow Creek: never answer the signal. \ud83d\udce1 Would you have climbed the hill?",
+ "hashtags": [
+  "#roblox",
+  "#horrorstory",
+  "#mystery",
+  "#smalltown",
+  "#fyp"
+ ],
+ "setting": "Marlow Creek, a tiny town under a red sky with a radio tower on the hill",
+ "threat": "a tower that learns people and repeats their words",
+ "twist": "the tower predicted Wren would climb the hill and she is already at its gate",
+ "logline": "A radio tower repeats secrets, then speaks the future, and sleepwalks a girl to its gate.",
+ "speed": 1.05,
+ "specs": [
+  {
+   "set": "tower",
+   "f": [
+    0,
+    30,
+    -60
+   ],
+   "cams": [
+    "rise",
+    "pull"
+   ],
+   "actors": [],
+   "ang": 0.0,
+   "dist": 52,
+   "h": 4
+  },
+  {
+   "set": "street",
+   "f": [
+    0,
+    0,
+    2
+   ],
+   "cams": [
+    "push",
+    "high"
+   ],
+   "actors": [
+    {
+     "o": "wren",
+     "x": -2,
+     "z": 8,
+     "e": "neutral",
+     "r": 0.0,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "to": [
+      -2,
+      -4
+     ]
+    }
+   ],
+   "ang": 0.0,
+   "lamps": true
+  },
+  {
+   "set": "tower",
+   "f": [
+    0,
+    68,
+    -60
+   ],
+   "cams": [
+    "low"
+   ],
+   "actors": [],
+   "ang": 0.0,
+   "dist": 40,
+   "h": -12
+  },
+  {
+   "set": "tower",
+   "f": [
+    0,
+    66,
+    -60
+   ],
+   "cams": [
+    "push",
+    "dutch"
+   ],
+   "actors": [],
+   "ang": 0.0,
+   "dist": 34,
+   "h": 6
+  },
+  {
+   "set": "room",
+   "f": [
+    0,
+    0,
+    2
+   ],
+   "cams": [
+    "med",
+    "close"
+   ],
+   "actors": [
+    {
+     "o": "wren",
+     "x": 0,
+     "z": 2,
+     "e": "worry",
+     "r": 0.0,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "hold"
+    }
+   ],
+   "ang": 0.0,
+   "room": "bedroom"
+  },
+  {
+   "set": "tower",
+   "f": [
+    -3,
+    0,
+    -28
+   ],
+   "cams": [
+    "orbit",
+    "push"
+   ],
+   "actors": [
+    {
+     "o": "wren",
+     "x": -3,
+     "z": -28,
+     "e": "neutral",
+     "r": 3.14159,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "point"
+    }
+   ],
+   "ang": 0.0,
+   "dist": 13,
+   "h": 3
+  },
+  {
+   "set": "room",
+   "f": [
+    0,
+    0,
+    2
+   ],
+   "cams": [
+    "close"
+   ],
+   "actors": [
+    {
+     "o": "wren",
+     "x": 0,
+     "z": 2,
+     "e": "fear",
+     "r": 0.0,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "room": "bedroom"
+  },
+  {
+   "set": "tower",
+   "f": [
+    -4,
+    0,
+    -34
+   ],
+   "cams": [
+    "med",
+    "push"
+   ],
+   "actors": [
+    {
+     "o": "wren",
+     "x": -4,
+     "z": -34,
+     "e": "worry",
+     "r": 0.3,
+     "s": 1.0,
+     "talk": true,
+     "look": 0,
+     "y": 0
+    },
+    {
+     "o": "kid",
+     "x": -1,
+     "z": -32,
+     "e": "neutral",
+     "r": -0.8,
+     "s": 0.7,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "idle"
+    }
+   ],
+   "ang": 0.0,
+   "dist": 9,
+   "h": 2
+  },
+  {
+   "set": "room",
+   "f": [
+    0,
+    0,
+    2
+   ],
+   "cams": [
+    "close",
+    "dutch"
+   ],
+   "actors": [
+    {
+     "o": "wren",
+     "x": 0,
+     "z": 2,
+     "e": "fear",
+     "r": 0.0,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "cower"
+    }
+   ],
+   "ang": 0.0,
+   "room": "bedroom"
+  },
+  {
+   "set": "tower",
+   "f": [
+    0,
+    70,
+    -60
+   ],
+   "cams": [
+    "high",
+    "low"
+   ],
+   "actors": [],
+   "ang": 0.0,
+   "dist": 36,
+   "h": 2
+  },
+  {
+   "set": "tower",
+   "f": [
+    0,
+    0,
+    -34
+   ],
+   "cams": [
+    "low",
+    "push"
+   ],
+   "actors": [
+    {
+     "o": "wren",
+     "x": 0,
+     "z": -34,
+     "e": "fear",
+     "r": 3.14159,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "dist": 12,
+   "h": 1.0
+  },
+  {
+   "set": "room",
+   "f": [
+    0,
+    0,
+    0
+   ],
+   "cams": [
+    "push",
+    "med"
+   ],
+   "actors": [
+    {
+     "o": "kid",
+     "x": 3.5,
+     "z": -6,
+     "e": "fear",
+     "r": 0.0,
+     "s": 0.78,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "to": [
+      0.8,
+      -0.5
+     ]
+    },
+    {
+     "o": "wren",
+     "x": -2.2,
+     "z": 3,
+     "e": "worry",
+     "r": 0.6,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "room": "bedroom"
+  },
+  {
+   "set": "room",
+   "f": [
+    0,
+    0,
+    0
+   ],
+   "cams": [
+    "close",
+    "med"
+   ],
+   "actors": [
+    {
+     "o": "kid",
+     "x": 0,
+     "z": 0,
+     "e": "fear",
+     "r": 0.15,
+     "s": 0.78,
+     "talk": true,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "room": "bedroom"
+  },
+  {
+   "set": "room",
+   "f": [
+    0,
+    0,
+    2
+   ],
+   "cams": [
+    "dutch",
+    "close"
+   ],
+   "actors": [
+    {
+     "o": "wren",
+     "x": 0,
+     "z": 2,
+     "e": "fear",
+     "r": 0.0,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "cower"
+    }
+   ],
+   "ang": 0.0,
+   "room": "bedroom"
+  },
+  {
+   "set": "tower",
+   "f": [
+    0,
+    0,
+    -24
+   ],
+   "cams": [
+    "push",
+    "high"
+   ],
+   "actors": [
+    {
+     "o": "wren",
+     "x": -1,
+     "z": -12,
+     "e": "neutral",
+     "r": 3.14159,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "walk",
+     "to": [
+      -1,
+      -30
+     ]
+    }
+   ],
+   "ang": 0.0,
+   "dist": 11,
+   "h": 3
+  },
+  {
+   "set": "tower",
+   "f": [
+    0,
+    0,
+    -41
+   ],
+   "cams": [
+    "push",
+    "orbit"
+   ],
+   "actors": [
+    {
+     "o": "wren",
+     "x": 0,
+     "z": -41,
+     "e": "fear",
+     "r": 3.14159,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0,
+     "a": "reach"
+    }
+   ],
+   "ang": 0.0,
+   "dist": 10,
+   "h": 2.4
+  },
+  {
+   "set": "tower",
+   "f": [
+    0,
+    74,
+    -60
+   ],
+   "cams": [
+    "low"
+   ],
+   "actors": [],
+   "ang": 0.0,
+   "dist": 30,
+   "h": -14
+  },
+  {
+   "set": "tower",
+   "f": [
+    0,
+    24,
+    -60
+   ],
+   "cams": [
+    "pull",
+    "rise"
+   ],
+   "actors": [
+    {
+     "o": "wren",
+     "x": 0,
+     "z": -42,
+     "e": "creepy",
+     "r": 3.14159,
+     "s": 1.0,
+     "talk": false,
+     "look": 0,
+     "y": 0
+    }
+   ],
+   "ang": 0.0,
+   "dist": 60,
+   "h": 10
+  }
+ ],
+ "sfx": [
+  {
+   "line": 2,
+   "frac": 0.3,
+   "name": "static"
+  },
+  {
+   "line": 6,
+   "frac": 0.1,
+   "name": "static"
+  },
+  {
+   "line": 9,
+   "frac": 0.1,
+   "name": "riser"
+  },
+  {
+   "line": 10,
+   "frac": 0.3,
+   "name": "whisper"
+  },
+  {
+   "line": 13,
+   "frac": 0,
+   "name": "heartbeat"
+  },
+  {
+   "line": 15,
+   "frac": 0.5,
+   "name": "creak"
+  },
+  {
+   "line": 16,
+   "frac": 0.1,
+   "name": "sting"
+  },
+  {
+   "line": 17,
+   "frac": 0.3,
+   "name": "whisper"
+  }
+ ],
+ "music": {
+  "seed": 34
+ }
+}
