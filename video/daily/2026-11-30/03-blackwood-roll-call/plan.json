@@ -1,0 +1,139 @@
+{
+ "title": "The Register Has One Name Left",
+ "slug": "blackwood-roll-call",
+ "voice": "bm_george",
+ "narrator": "Edmund",
+ "caption": "Never say 'present' at midnight. 🔔 Would you open the last page?",
+ "hashtags": [
+  "#roblox",
+  "#horrorstory",
+  "#spooky",
+  "#britishvoice",
+  "#fyp"
+ ],
+ "setting": "Blackwood Academy, an empty boarding school",
+ "threat": "a ghostly roll call that only wants the caretaker",
+ "twist": "the register shows the caretaker has been a student marked present every night since 1987",
+ "logline": "A school caretaker discovers he has never been the caretaker at all.",
+ "speed": 1.05,
+ "line_tags": [
+  [
+   "hallway_flashlight"
+  ],
+  [
+   "hallway_flashlight",
+   "house_exterior"
+  ],
+  [
+   "night_street",
+   "sky_particles"
+  ],
+  [
+   "face_scared",
+   "room_dim"
+  ],
+  [
+   "door_close",
+   "hallway_flashlight",
+   "hands_pov"
+  ],
+  [
+   "room_dim"
+  ],
+  [
+   "hallway_flashlight",
+   "stairs_dark"
+  ],
+  [
+   "stairs_dark",
+   "hallway_flashlight",
+   "creature_silhouette"
+  ],
+  [
+   "creature_silhouette",
+   "night_street"
+  ],
+  [
+   "hands_pov",
+   "room_dim"
+  ],
+  [
+   "face_scared"
+  ],
+  [
+   "door_close",
+   "face_scared"
+  ],
+  [
+   "phone_radio"
+  ],
+  [
+   "phone_radio",
+   "face_scared"
+  ],
+  [
+   "door_close",
+   "stairs_dark"
+  ],
+  [
+   "hands_pov",
+   "room_dim"
+  ],
+  [
+   "hands_pov",
+   "phone_radio"
+  ],
+  [
+   "hands_pov",
+   "face_scared"
+  ],
+  [
+   "face_scared",
+   "over_shoulder"
+  ],
+  [
+   "door_close",
+   "creature_silhouette"
+  ]
+ ],
+ "sfx": [
+  {
+   "line": 0,
+   "frac": 0.5,
+   "name": "bell"
+  },
+  {
+   "line": 6,
+   "frac": 0,
+   "name": "bell"
+  },
+  {
+   "line": 10,
+   "frac": 0.3,
+   "name": "whisper"
+  },
+  {
+   "line": 12,
+   "frac": 0,
+   "name": "static"
+  },
+  {
+   "line": 14,
+   "frac": 0,
+   "name": "knock"
+  },
+  {
+   "line": 18,
+   "frac": 0.5,
+   "name": "sting"
+  },
+  {
+   "line": 19,
+   "frac": 0.3,
+   "name": "creak"
+  }
+ ],
+ "music": {
+  "seed": 39
+ }
+}

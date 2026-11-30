@@ -1,0 +1,137 @@
+{
+ "title": "Our Stairwell Grows Every Night",
+ "slug": "stairwell-flight-forty-one",
+ "voice": "af_heart",
+ "narrator": "Priya",
+ "caption": "Count every flight. Never go down more than you came up. 🪜 Who was behind her?",
+ "hashtags": [
+  "#roblox",
+  "#creepypasta",
+  "#horrortok",
+  "#scarystory",
+  "#fyp"
+ ],
+ "setting": "Harrow Tower, an apartment block whose elevator is broken",
+ "threat": "an endless stairwell that adds a flight each night",
+ "twist": "the voice behind her is her own double, warning her not to go up",
+ "logline": "A tenant climbs a stairwell that never ends and meets herself on the landing.",
+ "speed": 1.05,
+ "line_tags": [
+  [
+   "stairs_dark"
+  ],
+  [
+   "house_exterior",
+   "stairs_dark"
+  ],
+  [
+   "night_street",
+   "sky_particles"
+  ],
+  [
+   "stairs_dark",
+   "face_scared"
+  ],
+  [
+   "stairs_dark",
+   "hands_pov",
+   "hallway_flashlight"
+  ],
+  [
+   "hands_pov",
+   "stairs_dark"
+  ],
+  [
+   "stairs_dark",
+   "run_behind"
+  ],
+  [
+   "door_close",
+   "stairs_dark"
+  ],
+  [
+   "stairs_dark",
+   "run_behind"
+  ],
+  [
+   "stairs_dark",
+   "creature_silhouette"
+  ],
+  [
+   "run_behind",
+   "face_scared"
+  ],
+  [
+   "phone_radio",
+   "hands_pov"
+  ],
+  [
+   "phone_radio",
+   "face_scared"
+  ],
+  [
+   "face_scared",
+   "room_dim"
+  ],
+  [
+   "stairs_dark",
+   "over_shoulder"
+  ],
+  [
+   "over_shoulder",
+   "face_scared"
+  ],
+  [
+   "creature_silhouette",
+   "stairs_dark"
+  ],
+  [
+   "creature_closeup",
+   "face_scared"
+  ],
+  [
+   "face_scared",
+   "over_shoulder"
+  ],
+  [
+   "door_close",
+   "stairs_dark",
+   "hallway_flashlight"
+  ]
+ ],
+ "sfx": [
+  {
+   "line": 7,
+   "frac": 0.3,
+   "name": "creak"
+  },
+  {
+   "line": 9,
+   "frac": 0.2,
+   "name": "whisper"
+  },
+  {
+   "line": 12,
+   "frac": 0,
+   "name": "static"
+  },
+  {
+   "line": 14,
+   "frac": 0,
+   "name": "heartbeat"
+  },
+  {
+   "line": 17,
+   "frac": 0.4,
+   "name": "sting"
+  },
+  {
+   "line": 19,
+   "frac": 0.3,
+   "name": "knock"
+  }
+ ],
+ "music": {
+  "seed": 52
+ }
+}

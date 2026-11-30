@@ -1,0 +1,130 @@
+{
+ "title": "Aisle Thirteen Does Not Exist",
+ "slug": "aisle-thirteen",
+ "voice": "am_michael",
+ "narrator": "Dex",
+ "caption": "Our store has twelve aisles. Tonight, they called thirteen. 🛒 Part 2?",
+ "hashtags": [
+  "#roblox",
+  "#nightshift",
+  "#creepystory",
+  "#horrortok",
+  "#fyp"
+ ],
+ "setting": "Evergreen Market, the last 24-hour supermarket in a red-sky city",
+ "threat": "a thirteenth aisle that restocks with people",
+ "twist": "the security monitor shows Dex himself walking down aisle thirteen and smiling at the camera",
+ "logline": "A night clerk locks himself in the office and watches his double on the cameras.",
+ "speed": 1.05,
+ "line_tags": [
+  [
+   "shop_interior"
+  ],
+  [
+   "shop_interior",
+   "street_wide"
+  ],
+  [
+   "night_street",
+   "sky_particles"
+  ],
+  [
+   "face_scared",
+   "hands_pov"
+  ],
+  [
+   "shop_interior",
+   "door_close",
+   "room_dim"
+  ],
+  [
+   "shop_interior"
+  ],
+  [
+   "hallway_flashlight",
+   "shop_interior"
+  ],
+  [
+   "hallway_flashlight"
+  ],
+  [
+   "run_behind",
+   "door_close"
+  ],
+  [
+   "phone_radio",
+   "hands_pov"
+  ],
+  [
+   "phone_radio",
+   "face_scared"
+  ],
+  [
+   "room_dim",
+   "phone_radio"
+  ],
+  [
+   "hallway_flashlight",
+   "shop_interior",
+   "creature_silhouette"
+  ],
+  [
+   "over_shoulder",
+   "hallway_flashlight"
+  ],
+  [
+   "creature_silhouette",
+   "walk_behind"
+  ],
+  [
+   "walk_behind",
+   "over_shoulder"
+  ],
+  [
+   "face_scared"
+  ],
+  [
+   "phone_radio",
+   "face_scared"
+  ],
+  [
+   "door_close",
+   "hands_pov"
+  ]
+ ],
+ "sfx": [
+  {
+   "line": 6,
+   "frac": 0.1,
+   "name": "static"
+  },
+  {
+   "line": 7,
+   "frac": 0,
+   "name": "sting"
+  },
+  {
+   "line": 10,
+   "frac": 0.5,
+   "name": "whisper"
+  },
+  {
+   "line": 14,
+   "frac": 0,
+   "name": "heartbeat"
+  },
+  {
+   "line": 16,
+   "frac": 0,
+   "name": "sting"
+  },
+  {
+   "line": 18,
+   "frac": 0.4,
+   "name": "creak"
+  }
+ ],
+ "music": {
+  "seed": 26
+ }
+}

@@ -1,25 +1,44 @@
-# What to record (Roblox clips)
+# How to record your Roblox clips (beginner guide)
 
-From the reference analysis: Roblox-style blocky characters, dark moody lighting with one dominant color sky,
-floating particles, cinematic camera (slow push-ins, low angles, close-ups on the character's face), and a new shot
-roughly every 3 seconds. The reference was not a single continuous gameplay take; it is many short, planned shots.
+**What you are making:** a library of short, silent video clips. The daily robot mixes them differently into every video,
+about one new clip every 3 seconds. Until a clip type exists, the video shows an animated red-sky placeholder
+and the file name says `_DRAFT`. See `library/STATUS.md` for what is missing today (it updates every morning).
 
-## Specs for every clip
-- **Orientation:** vertical 9:16 (best: record on a phone in portrait; or on PC with OBS, window capture sized 608x1080 / 1080x1920 canvas).
-  If you can only record landscape 16:9, keep the subject in the centre third; I will crop to 9:16.
-- **Resolution/fps:** 1080p minimum, 30 or 60 fps.
-- **Length:** each clip 4-6 seconds (a shot is used for ~2-4s; extra length lets me trim). Record 2 takes of each.
-- **No audio needed**, no UI/HUD/chat/username visible (hide the Roblox UI before recording).
-- **Name each file with its shot ID**, e.g. `S07.mp4`, and drop them in `video/remotion/public/clips/`.
+## The 5 clips to record first (★ they cover most of every story)
+Record **3 different takes of each** (different place, angle, or character pose), 5–8 seconds each:
 
-## Free ways to record
-- **Roblox built-in recorder** (in-game menu, Record tab, saves to your Videos folder; free, no watermark). Verify in your client.
-- **OBS Studio** (free, open source GPL-2.0, no watermark): obsproject.com.
-- **Phone screen recording** (iOS/Android built-in) if you play Roblox mobile in portrait.
-- Build the world free in **Roblox Studio** (free) using free models from the Creator Store; use the Studio camera / Cinematic tools
-  for slow push-ins. Record only your own place or places that allow it; check Roblox's Community Standards and TikTok's rules.
+| # | File name | What to film |
+|---|---|---|
+| 1 | `street_wide__01.mp4` | Wide shot down a street under a red sky with floating particles. Move the camera very slowly forward. |
+| 2 | `face_scared__01.mp4` | Close-up of your character's face looking scared. Camera very close, tiny wobble. |
+| 3 | `run_behind__01.mp4` | Camera behind your character as they run down a street or hallway. |
+| 4 | `creature_silhouette__01.mp4` | A tall monster or figure with glowing eyes standing far away, or in a doorway. |
+| 5 | `door_close__01.mp4` | A closed door: hand on the handle, a lock, a slam, or a knock. Static camera is fine. |
 
-## Shot list
-See `story/shots.json` - 26 shots (S01-S26), each with the camera description. Camera key: `in` = slow push-in,
-`out` = slow pull-back, `pan` = slow sideways move. Look: foggy night valley town, cold blue-grey, a few warm windows.
-Characters: **Mara** (narrator), **Theo** (little brother, only heard/texted), **Mom** (on the porch, then on the stairs - voice only).
+Number the takes `__01`, `__02`, `__03`. After these 15 clips, record the rest of the list in `library/STATUS.md`
+(the other tags are described there with a one-line instruction each).
+
+## Free tools (no payment, no watermark)
+1. **Roblox Studio** (free from roblox.com/create): build or edit your own world. To get the look: in the *Lighting* service
+   tint the sky red (Atmosphere / ColorCorrection), add a *ParticleEmitter* for floating dust, and use free models from the Creator Store
+   (dark houses, roots, doors). Press **Play** to walk around in it.
+2. **OBS Studio** (free, open source, obsproject.com) to record the screen. Steps:
+   1. Settings → Video: Base and Output resolution **1080x1920**, FPS **30**.
+   2. Settings → Output: Recording format **mp4**, quality "High".
+   3. Sources → + → **Window Capture** → pick Roblox. Drag the picture so your character is in the middle.
+   4. Press **Start Recording**, do the camera move, press **Stop Recording**.
+3. **Other options:** the Roblox app's own recorder, or your phone's built-in screen recorder with the phone held upright. Check the result is vertical.
+
+## Rules for every clip
+- Vertical (9:16). If you can only record wide (16:9), keep the subject in the **middle third**; the video crops the sides.
+- 1080p or better, 30 fps or 60 fps, mp4 (H.264).
+- Hide the Roblox menus, chat, names and health bars before recording. No text on screen.
+- Start still for 1 second, move the camera slowly for 5 seconds, hold 1 more second. Slow beats fast: the editor adds the shake and zoom.
+- No voice or music needed. Keep each file **under 25 MB** (shorter clips or lower bitrate if bigger).
+- Only use your own builds or free models you are allowed to use, and check Roblox's and TikTok's rules before posting.
+
+## How to give the clips to the daily robot
+The daily job runs in the cloud and only sees what is in the git repository.
+1. Open the repo on github.com → switch branch to `claude/cool-cannon-vekgu9`.
+2. Go to `video/remotion/public/library/clips/` → **Add file → Upload files** → drag your mp4s → **Commit changes** to that branch.
+3. Next morning's batch uses them automatically; clip names must start with a tag from the list, then `__`, e.g. `door_close__02.mp4`.

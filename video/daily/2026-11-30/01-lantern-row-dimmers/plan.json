@@ -1,0 +1,130 @@
+{
+ "title": "If Your Lamp Goes Out...",
+ "slug": "lantern-row-dimmers",
+ "voice": "af_heart",
+ "narrator": "Juno",
+ "caption": "Rule one on Lantern Row: never let the flame die. What would you have done? 🕯️",
+ "hashtags": [
+  "#roblox",
+  "#horrorstory",
+  "#scarystories",
+  "#storytime",
+  "#fyp"
+ ],
+ "setting": "Lantern Row, a street where every window keeps a lamp burning",
+ "threat": "the Dimmers, tall silent figures that hate light",
+ "twist": "the dead neighbor asks for light; the candle burns black and the door was already open",
+ "logline": "Juno guards her lamp while a dead neighbor politely begs to be let in.",
+ "speed": 1.05,
+ "line_tags": [
+  [
+   "street_wide"
+  ],
+  [
+   "street_wide",
+   "house_exterior"
+  ],
+  [
+   "sky_particles",
+   "night_street"
+  ],
+  [
+   "creature_silhouette"
+  ],
+  [
+   "creature_silhouette",
+   "creature_closeup"
+  ],
+  [
+   "face_scared",
+   "house_exterior"
+  ],
+  [
+   "window_pov",
+   "hands_pov",
+   "door_close"
+  ],
+  [
+   "window_pov",
+   "night_street"
+  ],
+  [
+   "aerial_town",
+   "street_wide",
+   "roots_closeup"
+  ],
+  [
+   "hands_pov",
+   "room_dim",
+   "window_pov"
+  ],
+  [
+   "door_close"
+  ],
+  [
+   "creature_silhouette",
+   "door_close"
+  ],
+  [
+   "face_scared",
+   "creature_closeup"
+  ],
+  [
+   "phone_radio",
+   "hands_pov"
+  ],
+  [
+   "phone_radio",
+   "face_scared"
+  ],
+  [
+   "door_close",
+   "over_shoulder"
+  ],
+  [
+   "creature_closeup",
+   "hands_pov"
+  ],
+  [
+   "creature_closeup"
+  ],
+  [
+   "creature_closeup",
+   "face_scared"
+  ],
+  [
+   "door_close",
+   "face_scared"
+  ]
+ ],
+ "sfx": [
+  {
+   "line": 7,
+   "frac": 0.2,
+   "name": "wind"
+  },
+  {
+   "line": 10,
+   "frac": 0,
+   "name": "knock"
+  },
+  {
+   "line": 13,
+   "frac": 0.1,
+   "name": "static"
+  },
+  {
+   "line": 16,
+   "frac": 0.3,
+   "name": "sting"
+  },
+  {
+   "line": 19,
+   "frac": 0.2,
+   "name": "creak"
+  }
+ ],
+ "music": {
+  "seed": 13
+ }
+}

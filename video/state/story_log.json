@@ -1,0 +1,68 @@
+[
+ {
+  "date": "2026-11-30-test",
+  "slug": "fog-knows-your-name",
+  "title": "The fog knows your name",
+  "voice": "af_heart",
+  "narrator": "Mara",
+  "setting": "valley town swallowed by white fog at night",
+  "threat": "whispering fog",
+  "twist": "the voice on the stairs is not mom; real mother stands on the porch",
+  "logline": "Mara hears two mothers: one on the stairs and one at the window."
+ },
+ {
+  "date": "2026-11-30",
+  "slug": "lantern-row-dimmers",
+  "title": "If Your Lamp Goes Out...",
+  "voice": "af_heart",
+  "narrator": "Juno",
+  "setting": "Lantern Row, a street where every window keeps a lamp burning",
+  "threat": "the Dimmers, tall silent figures that hate light",
+  "twist": "the dead neighbor asks for light; the candle burns black and the door was already open",
+  "logline": "Juno guards her lamp while a dead neighbor politely begs to be let in."
+ },
+ {
+  "date": "2026-11-30",
+  "slug": "aisle-thirteen",
+  "title": "Aisle Thirteen Does Not Exist",
+  "voice": "am_michael",
+  "narrator": "Dex",
+  "setting": "Evergreen Market, the last 24-hour supermarket in a red-sky city",
+  "threat": "a thirteenth aisle that restocks with people",
+  "twist": "the security monitor shows Dex himself walking down aisle thirteen and smiling at the camera",
+  "logline": "A night clerk locks himself in the office and watches his double on the cameras."
+ },
+ {
+  "date": "2026-11-30",
+  "slug": "blackwood-roll-call",
+  "title": "The Register Has One Name Left",
+  "voice": "bm_george",
+  "narrator": "Edmund",
+  "setting": "Blackwood Academy, an empty boarding school",
+  "threat": "a ghostly roll call that only wants the caretaker",
+  "twist": "the register shows the caretaker has been a student marked present every night since 1987",
+  "logline": "A school caretaker discovers he has never been the caretaker at all."
+ },
+ {
+  "date": "2026-11-30",
+  "slug": "stairwell-flight-forty-one",
+  "title": "Our Stairwell Grows Every Night",
+  "voice": "af_heart",
+  "narrator": "Priya",
+  "setting": "Harrow Tower, an apartment block whose elevator is broken",
+  "threat": "an endless stairwell that adds a flight each night",
+  "twist": "the voice behind her is her own double, warning her not to go up",
+  "logline": "A tenant climbs a stairwell that never ends and meets herself on the landing."
+ },
+ {
+  "date": "2026-11-30",
+  "slug": "ice-cream-truck-owes",
+  "title": "The Truck Only Comes At Midnight",
+  "voice": "am_michael",
+  "narrator": "Cole",
+  "setting": "a quiet suburb under a red sky, where an ice cream truck plays music at midnight",
+  "threat": "the ice cream truck driver who collects on old deals",
+  "twist": "the driver wears Cole's old jacket, and the lucky coin from grandma is the deal he already made",
+  "logline": "A boy chases his sleepwalking sister into the street and learns what the coin in his pocket cost."
+ }
+]

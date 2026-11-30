@@ -1,0 +1,139 @@
+{
+ "title": "The Truck Only Comes At Midnight",
+ "slug": "ice-cream-truck-owes",
+ "voice": "am_michael",
+ "narrator": "Cole",
+ "caption": "Never wave at the truck. 🍦 What did grandma's coin really do?",
+ "hashtags": [
+  "#roblox",
+  "#horrorstorytime",
+  "#scarytok",
+  "#creepy",
+  "#fyp"
+ ],
+ "setting": "a quiet suburb under a red sky, where an ice cream truck plays music at midnight",
+ "threat": "the ice cream truck driver who collects on old deals",
+ "twist": "the driver wears Cole's old jacket, and the lucky coin from grandma is the deal he already made",
+ "logline": "A boy chases his sleepwalking sister into the street and learns what the coin in his pocket cost.",
+ "speed": 1.05,
+ "line_tags": [
+  [
+   "night_street",
+   "street_wide"
+  ],
+  [
+   "street_wide",
+   "house_exterior"
+  ],
+  [
+   "night_street",
+   "sky_particles"
+  ],
+  [
+   "house_exterior",
+   "roots_closeup"
+  ],
+  [
+   "room_dim",
+   "face_scared"
+  ],
+  [
+   "window_pov",
+   "hands_pov",
+   "door_close"
+  ],
+  [
+   "room_dim",
+   "window_pov"
+  ],
+  [
+   "window_pov",
+   "night_street",
+   "face_scared"
+  ],
+  [
+   "walk_behind",
+   "room_dim",
+   "door_close"
+  ],
+  [
+   "door_close",
+   "room_dim"
+  ],
+  [
+   "run_behind",
+   "street_wide"
+  ],
+  [
+   "street_wide",
+   "creature_silhouette"
+  ],
+  [
+   "creature_silhouette",
+   "creature_closeup"
+  ],
+  [
+   "creature_closeup",
+   "over_shoulder"
+  ],
+  [
+   "over_shoulder",
+   "face_scared"
+  ],
+  [
+   "face_scared",
+   "over_shoulder"
+  ],
+  [
+   "hands_pov",
+   "face_scared"
+  ],
+  [
+   "hands_pov",
+   "face_scared"
+  ],
+  [
+   "creature_closeup",
+   "creature_silhouette"
+  ],
+  [
+   "door_close",
+   "over_shoulder"
+  ]
+ ],
+ "sfx": [
+  {
+   "line": 0,
+   "frac": 0.4,
+   "name": "bell"
+  },
+  {
+   "line": 7,
+   "frac": 0,
+   "name": "whisper"
+  },
+  {
+   "line": 9,
+   "frac": 0.5,
+   "name": "creak"
+  },
+  {
+   "line": 13,
+   "frac": 0,
+   "name": "growl"
+  },
+  {
+   "line": 18,
+   "frac": 0,
+   "name": "growl"
+  },
+  {
+   "line": 19,
+   "frac": 0.4,
+   "name": "door_slam"
+  }
+ ],
+ "music": {
+  "seed": 65
+ }
+}

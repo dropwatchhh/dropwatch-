@@ -1,0 +1,25 @@
+{
+ "_note": "Clip files are named <tag>__<anything>.mp4 and live in remotion/public/library/clips/. priority 1 = record these first.",
+ "tags": {
+  "street_wide":        {"priority":1,"want":3,"seconds":8,"desc":"Wide shot down a street or town square under the red sky, particles drifting. Slow push-in (character optional).","fallback":["night_street","aerial_town"]},
+  "face_scared":        {"priority":1,"want":3,"seconds":5,"desc":"Close-up of your character's face, scared or shocked, slight handheld shake.","fallback":["over_shoulder","hands_pov"]},
+  "run_behind":         {"priority":1,"want":3,"seconds":6,"desc":"Camera behind your character running down a street or corridor.","fallback":["walk_behind","street_wide"]},
+  "creature_silhouette":{"priority":1,"want":3,"seconds":5,"desc":"A monster or tall figure with glowing eyes at a distance, in a doorway or at the end of the street.","fallback":["creature_closeup","night_street"]},
+  "door_close":         {"priority":1,"want":3,"seconds":4,"desc":"A closed door: hand on the handle, lock turning, door slamming, or something knocking.","fallback":["room_dim","house_exterior"]},
+  "aerial_town":        {"priority":2,"want":2,"seconds":8,"desc":"High angle over rooftops, slow descend or slow drift.","fallback":["street_wide"]},
+  "sky_particles":      {"priority":2,"want":2,"seconds":6,"desc":"Red sky and floating particles, camera tilting up from the ground.","fallback":["aerial_town","street_wide"]},
+  "roots_closeup":      {"priority":2,"want":2,"seconds":5,"desc":"Black roots or tendrils covering a building or wall, slow push-in.","fallback":["street_wide","house_exterior"]},
+  "house_exterior":     {"priority":2,"want":2,"seconds":6,"desc":"Front of a house at night, windows lit, slow push toward the door.","fallback":["street_wide","door_close"]},
+  "window_pov":         {"priority":2,"want":2,"seconds":5,"desc":"Looking out of a window at the street, something moving outside.","fallback":["house_exterior","night_street"]},
+  "stairs_dark":        {"priority":2,"want":2,"seconds":5,"desc":"A dark staircase, low angle, shadow at the top.","fallback":["room_dim","hallway_flashlight"]},
+  "hallway_flashlight": {"priority":2,"want":2,"seconds":6,"desc":"Corridor or aisle lit only by a flashlight beam, camera moving forward.","fallback":["room_dim","run_behind"]},
+  "room_dim":           {"priority":3,"want":2,"seconds":5,"desc":"Small dim interior (bedroom, shelter, kitchen), slow push-in.","fallback":["hallway_flashlight","door_close"]},
+  "shop_interior":      {"priority":3,"want":2,"seconds":6,"desc":"Inside a shop or supermarket with shelves, slow track forward.","fallback":["hallway_flashlight","room_dim"]},
+  "hands_pov":          {"priority":3,"want":2,"seconds":4,"desc":"First-person view of your character's hands: holding a phone, flashlight, key or radio.","fallback":["face_scared","room_dim"]},
+  "phone_radio":        {"priority":3,"want":2,"seconds":4,"desc":"Close-up of a phone, radio or monitor screen lighting up.","fallback":["hands_pov","room_dim"]},
+  "walk_behind":        {"priority":3,"want":2,"seconds":6,"desc":"Camera behind your character walking slowly down a street.","fallback":["run_behind","street_wide"]},
+  "over_shoulder":      {"priority":3,"want":2,"seconds":5,"desc":"Over-the-shoulder shot: your character looks at something scary ahead.","fallback":["face_scared","walk_behind"]},
+  "creature_closeup":   {"priority":3,"want":2,"seconds":4,"desc":"Close-up of the monster: glowing eyes or mouth, slight shake.","fallback":["creature_silhouette","face_scared"]},
+  "night_street":       {"priority":3,"want":2,"seconds":6,"desc":"Dark street lit by a few lamps, empty, slow push-in.","fallback":["street_wide","aerial_town"]}
+ }
+}
