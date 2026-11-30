@@ -5,7 +5,9 @@ import { ThreeCanvas } from '@remotion/three';
 import { useThree } from '@react-three/fiber';
 import { Avatar3D, Anim } from './Avatar3D';
 import { Bus, HollowWalker, Room, RoomKind } from './Sets';
-import { TownScene, TOWNS } from './Town3D';
+import { TownScene, TOWNS, getTown } from './Town3D';
+import { Crowd3D } from './Crowd3D';
+import type { CrowdCfg } from './crowd-gen';
 import { toWorld } from './town-core';
 import type { Expr } from './textures';
 import { CaptionWord, fontCss, Word } from '../Short';
@@ -17,7 +19,7 @@ export type ShotSpec = {
   focus: V3; cam: string; dist: number; h: number; fov: number; ang: number; roll?: number;
   actors: ActorSpec[]; monster?: { x: number; z: number; r?: number; s?: number; to?: [number, number] }; bus?: { x: number; z: number; r?: number }; lamps?: boolean;
 };
-export type Story3DProps = { durationInFrames: number; words: Word[]; shots: ShotSpec[]; sets: string[]; town: string };
+export type Story3DProps = { durationInFrames: number; words: Word[]; shots: ShotSpec[]; sets: string[]; town: string; crowd?: CrowdCfg };
 const ROOM_AT: V3 = [600, 0, 0];
 
 const Rig: React.FC<{ pos: V3; look: V3; fov: number; roll: number }> = ({ pos, look, fov, roll }) => {
@@ -31,8 +33,10 @@ const Rig: React.FC<{ pos: V3; look: V3; fov: number; roll: number }> = ({ pos, 
 const ease = (u: number) => u * u * (3 - 2 * u);
 const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
 
-const Scene: React.FC<{ shot: ShotSpec; frame: number; town: string }> = ({ shot, frame, town }) => {
+const Scene: React.FC<{ shot: ShotSpec; frame: number; town: string; crowd?: CrowdCfg }> = ({ shot, frame, town, crowd }) => {
   const cfg = TOWNS[town] ?? TOWNS.marlow;
+  const doors = getTown(cfg).doors; const az = cfg.anchors.street[2];
+  const crowdW = crowd ? { ...crowd, area: { xs: crowd.area.xs, zs: [crowd.area.zs[0] + az, crowd.area.zs[1] + az] as [number, number] } } : null;
   const u = Math.min(1, Math.max(0, (frame - shot.from) / Math.max(1, shot.to - shot.from - 1))); const e = ease(u), t = frame / 30;
   const inRoom = shot.set === 'room';
   const W = (v: V3): V3 => (inRoom ? [ROOM_AT[0] + v[0], v[1], ROOM_AT[2] + v[2]] : toWorld(cfg, shot.set, v));
@@ -60,8 +64,9 @@ const Scene: React.FC<{ shot: ShotSpec; frame: number; town: string }> = ({ shot
     <>
       <fogExp2 attach="fog" args={[fc, fd]} />
       <group visible={!inRoom}><TownScene cfg={cfg} frame={frame} weatherCenter={[focusW[0], focusW[1], focusW[2] - 6]} /></group>
+      {!inRoom && crowdW && <Crowd3D cfg={crowdW} doors={doors} frame={frame} camPos={pos} avoid={shot.actors.map((a) => { const w = W([a.x, 0, a.z]); return [w[0], w[2]] as [number, number]; })} />}
       {inRoom && <hemisphereLight args={['#d8b8a0', '#3a2a24', 0.85]} />}
-      <directionalLight position={[pos[0] * 0.6 + 2, pos[1] + 6, pos[2] * 0.6 + 8]} intensity={inRoom ? 1.5 : 0.55} color="#ffc0aa" />
+      <directionalLight position={[pos[0] * 0.6 + 2, pos[1] + 6, pos[2] * 0.6 + 8]} intensity={inRoom ? 1.5 : 1.15} color="#ffc8a0" />
       <group position={ROOM_AT} visible={inRoom}><Room kind={shot.room ?? 'bedroom'} frame={frame} /></group>
       {shot.actors.map(act)}
       {mon && mp0 && mp1 && <HollowWalker position={[lerp(mp0[0], mp1[0], mon.to ? e : 0), 0, lerp(mp0[2], mp1[2], mon.to ? e : 0)]} rotationY={mon.r ?? 0} scale={mon.s ?? 0.55} t={t} />}
@@ -71,7 +76,7 @@ const Scene: React.FC<{ shot: ShotSpec; frame: number; town: string }> = ({ shot
   );
 };
 
-export const Story3D: React.FC<Story3DProps> = ({ words, shots, town }) => {
+export const Story3D: React.FC<Story3DProps> = ({ words, shots, town, crowd }) => {
   const frame = useCurrentFrame(); const { width, height, fps } = useVideoConfig();
   const shotIdx = Math.max(0, shots.findIndex((s) => frame >= s.from && frame < s.to)); const shot = shots[shotIdx] ?? shots[shots.length - 1];
   if (!shot) return <AbsoluteFill style={{ background: '#000' }} />;
@@ -79,7 +84,7 @@ export const Story3D: React.FC<Story3DProps> = ({ words, shots, town }) => {
     <AbsoluteFill style={{ background: '#000' }}>
       <style>{fontCss}</style>
       <ThreeCanvas key={shotIdx} width={width} height={height} dpr={[0.25, 2]} shadows camera={{ fov: 100, near: 0.3, far: 2000, position: [0, 3, 10] }} gl={{ antialias: true, preserveDrawingBuffer: true }}>
-        <Scene shot={shot} frame={frame} town={town} />
+        <Scene shot={shot} frame={frame} town={town} crowd={crowd} />
       </ThreeCanvas>
       <AbsoluteFill style={{ background: 'radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.6) 100%)' }} />
       {words.map((w, i) => {

@@ -6,6 +6,7 @@ import { TOWNS } from './town-cfgs';
 import { sidingTex } from './textures';
 
 const CACHE = new Map<string, ReturnType<typeof buildTown>>();
+export const getTown = (cfg: TownCfg) => { if (!CACHE.has(cfg.id)) CACHE.set(cfg.id, buildTown(cfg)); return CACHE.get(cfg.id)!; };
 export { TOWNS };
 
 const Sky: React.FC<{ c: [string, string, string] }> = ({ c }) => {
@@ -29,7 +30,7 @@ const Weather: React.FC<{ kind: TownCfg['weather']; frame: number; center: [numb
   useLayoutEffect(() => {
     const m = new THREE.Matrix4(); const q = new THREE.Quaternion(); const sp = kind === 'rain' ? [40, 30, 50] : [46, 26, 56];
     for (let i = 0; i < n; i++) {
-      const sz = kind === 'rain' ? 1 : kind === 'snow' ? 0.12 + random(`ws${i}`) * 0.2 : kind === 'fireflies' ? 0.08 + random(`ws${i}`) * 0.08 : 0.06 + Math.pow(random(`ws${i}`), 3) * 0.3;
+      const sz = kind === 'rain' ? 1 : kind === 'snow' ? 0.12 + random(`ws${i}`) * 0.2 : kind === 'fireflies' ? 0.08 + random(`ws${i}`) * 0.08 : 0.1 + Math.pow(random(`ws${i}`), 2.2) * 0.55;
       const fall = kind === 'rain' ? 1.4 : kind === 'snow' ? 0.05 : kind === 'ash' ? 0.04 : 0;
       const x = center[0] + (random(`wx${i}`) - 0.5) * sp[0] + Math.sin(frame / 40 + i) * (kind === 'rain' ? 0 : 0.7) + (kind === 'dust' ? (frame * 0.05) % sp[0] - sp[0] / 2 : 0);
       let y = center[1] + 12 + (random(`wy${i}`) - 0.5) * sp[1] - fall * frame * (0.6 + random(`wf${i}`) * 0.6); y = ((y - center[1] + 40 * sp[1]) % sp[1]) + center[1] - 2;
@@ -45,15 +46,15 @@ const Weather: React.FC<{ kind: TownCfg['weather']; frame: number; center: [numb
 };
 
 export const TownScene: React.FC<{ cfg: TownCfg; frame: number; weatherCenter: [number, number, number]; showTrees?: boolean }> = ({ cfg, frame, weatherCenter }) => {
-  const built = useMemo(() => { if (!CACHE.has(cfg.id)) CACHE.set(cfg.id, buildTown(cfg)); return CACHE.get(cfg.id)!; }, [cfg.id]);
+  const built = useMemo(() => getTown(cfg), [cfg.id]);
   const siding = useMemo(() => sidingTex('#e8dcd2', [1, 1]), []);
   const L = cfg.anchors.landmark, Wd = cfg.anchors.woods;
   const treeAt = (i: number, cx: number, cz: number, r0: number, r1: number) => { const a = random(`ta${cfg.id}${i}`) * Math.PI * 2, r = r0 + Math.pow(random(`tr${cfg.id}${i}`), 0.7) * (r1 - r0); return [cx + Math.cos(a) * r, cz + Math.sin(a) * r] as [number, number]; };
   return (
     <group>
       <Sky c={cfg.sky} />
-      <hemisphereLight args={[cfg.hemi[0], cfg.hemi[1], cfg.hemi[2]]} />
-      <directionalLight position={[-40, 38, 28]} intensity={cfg.keyI} color={cfg.key} castShadow shadow-mapSize={[1024, 1024]} shadow-camera-left={-45} shadow-camera-right={45} shadow-camera-top={45} shadow-camera-bottom={-45} shadow-camera-near={1} shadow-camera-far={200} shadow-bias={-0.0004} />
+      <hemisphereLight args={[cfg.hemi[0], cfg.hemi[1], cfg.hemi[2] * 1.35]} />
+      <directionalLight position={[-40, 38, 28]} intensity={cfg.keyI * 1.2} color={cfg.key} castShadow shadow-mapSize={[1024, 1024]} shadow-camera-left={-45} shadow-camera-right={45} shadow-camera-top={45} shadow-camera-bottom={-45} shadow-camera-near={1} shadow-camera-far={200} shadow-bias={-0.0004} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, -100]} receiveShadow><planeGeometry args={[1400, 1400]} /><meshStandardMaterial color={cfg.yard} roughness={1} /></mesh>
       {built.wall && <mesh geometry={built.wall} castShadow receiveShadow><meshStandardMaterial map={siding} vertexColors roughness={0.95} /></mesh>}
       {built.solid && <mesh geometry={built.solid} castShadow receiveShadow><meshStandardMaterial vertexColors roughness={0.85} /></mesh>}

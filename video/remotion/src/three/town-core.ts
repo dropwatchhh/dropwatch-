@@ -17,7 +17,7 @@ export const rngOf = (s: string) => { let h = 2166136261; for (const ch of s) h 
 type Kind = 'wall' | 'solid' | 'glass';
 type Prim = { p: V3; s: V3; c: string; ry?: number; rx?: number; k: Kind; tile?: number };
 export class Builder {
-  prims: Prim[] = []; extra: { geo: THREE.BufferGeometry; c: string; k: Kind }[] = [];
+  prims: Prim[] = []; extra: { geo: THREE.BufferGeometry; c: string; k: Kind }[] = []; doors: [number, number][] = []; houses: { x: number; z: number; yaw: number; kind: string; w: number }[] = [];
   add(p: V3, s: V3, c: string, k: Kind = 'solid', ry = 0, rx = 0, tile = 8) { this.prims.push({ p, s, c, k, ry, rx, tile }); }
   /** emit a prim after applying a frame (pos + yaw) so houses can be rotated into place */
   addF(fr: { x: number; z: number; yaw: number; y?: number }, p: V3, s: V3, c: string, k: Kind = 'solid', ry = 0, rx = 0, tile = 8) {
@@ -38,55 +38,158 @@ export class Builder {
     }
     for (const e of this.extra) { col.set(e.c); const g = e.geo.clone(); const n = g.attributes.position.count; const arr = new Float32Array(n * 3); for (let i = 0; i < n; i++) { arr[i * 3] = col.r; arr[i * 3 + 1] = col.g; arr[i * 3 + 2] = col.b; } g.setAttribute('color', new THREE.BufferAttribute(arr, 3)); if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2), 2)); out[e.k].push(g); }
     const m = (a: THREE.BufferGeometry[]) => (a.length ? mergeGeometries(a.map((g) => (g.index ? g.toNonIndexed() : g)), false)! : null);
-    return { wall: m(out.wall), solid: m(out.solid), glass: m(out.glass) };
+    return { wall: m(out.wall), solid: m(out.solid), glass: m(out.glass), doors: this.doors, houses: this.houses };
   }
 }
 
 type Fr = { x: number; z: number; yaw: number; y?: number };
+
+const PASTEL = ['#d9a89a', '#c9b08a', '#a8b08a', '#b0a0c0', '#9ab0b8', '#c8a0a8'];
+function plant(B: Builder, fr: Fr, p: V3, s: number, c = '#2f4a2a') { B.addF(fr, p, [s, s * 0.8, s], c); B.addF(fr, [p[0], p[1] + s * 0.5, p[2]], [s * 0.7, s * 0.6, s * 0.7], '#3a5a30'); }
+function sash(B: Builder, fr: Fr, x: number, y: number, o: { lit: boolean; cfg: TownCfg; shutters: boolean; box: boolean; w?: number; h?: number }) {
+  const T = o.cfg.trim, w = o.w ?? 3.4, h = o.h ?? 4.6;
+  B.addF(fr, [x, y + h / 2 + 0.3, -0.1], [w + 1.0, 0.5, 0.7], T); B.addF(fr, [x, y - h / 2 - 0.25, 0.15], [w + 1.5, 0.4, 1.1], T);
+  B.addF(fr, [x - w / 2 - 0.2, y, -0.1], [0.45, h + 0.4, 0.7], T); B.addF(fr, [x + w / 2 + 0.2, y, -0.1], [0.45, h + 0.4, 0.7], T);
+  B.addF(fr, [x, y, -0.36], [w, h, 0.1], o.lit ? o.cfg.glow : '#2a1618', 'glass');
+  if (o.lit) B.addF(fr, [x, y - h * 0.18, -0.3], [w * 0.8, h * 0.45, 0.05], '#ffd9a0', 'glass');       // curtain glow
+  B.addF(fr, [x, y, -0.2], [0.2, h, 0.32], T); B.addF(fr, [x, y + h * 0.18, -0.2], [w, 0.2, 0.32], T); B.addF(fr, [x, y - h * 0.18, -0.2], [w, 0.2, 0.32], T);
+  B.addF(fr, [x - w * 0.25, y, -0.2], [0.12, h, 0.3], T); B.addF(fr, [x + w * 0.25, y, -0.2], [0.12, h, 0.3], T);
+  if (o.shutters) for (const sg of [-1, 1]) B.addF(fr, [x + sg * (w / 2 + 1.35), y, -0.1], [1.2, h + 0.4, 0.3], '#3a4a5a');
+  if (o.box) { B.addF(fr, [x, y - h / 2 - 0.9, 0.5], [w + 0.4, 0.8, 0.9], '#5a3a2a'); plant(B, fr, [x - 0.8, y - h / 2 - 0.3, 0.5], 0.9); plant(B, fr, [x + 0.9, y - h / 2 - 0.3, 0.5], 0.8, '#4a2a3a'); }
+}
 function house(B: Builder, fr: Fr, o: { w: number; h: number; d: number; kind: 'porch' | 'flat' | 'shop'; wall: string; cfg: TownCfg; rnd: () => number; lit: number; fence: boolean }) {
   const { w, h, d, kind, wall, cfg, rnd } = o; const T = cfg.trim;
   B.addF(fr, [0, h / 2, -0.4 - d / 2], [w, h, d], wall, 'wall', 0, 0, 8);
-  B.addF(fr, [0, 0.9, -0.1], [w + 0.3, 1.8, 1], '#4a2e2c');
+  B.addF(fr, [0, 0.9, -0.1], [w + 0.3, 1.8, 1], '#5a3a34');                                                            // plinth
+  // brick base course on the ground floor of some houses
+  if (rnd() < 0.5) B.addF(fr, [0, 4.2, -0.05], [w + 0.1, 8.4, 0.6], '#8a5446');
   B.addF(fr, [0, h + 0.2, -0.2], [w + 1.2, 0.9, 1.6], T); B.addF(fr, [0, h - 1.2, 0.1], [w + 1.2, 0.5, 0.5], T);
-  if (cfg.roofStyle === 'gable') { const ang = 0.5, run = d / 2 + 1.2; for (const sgn of [-1, 1]) B.addF(fr, [0, h + 1.6 + run * Math.sin(ang) * 0.5, -d / 2 - 0.4 + sgn * run * Math.cos(ang) * 0.5], [w + 1.6, 0.5, run + 0.5], cfg.roof, 'solid', 0, sgn * ang); }
-  else { B.addF(fr, [0, h + 1.4, -d + 0.1], [w, 2.2, 0.5], wall); B.addF(fr, [0, h + 0.7, -d / 2 - 0.3], [w + 0.4, 0.4, d - 0.2], cfg.roof); }
-  B.addF(fr, [w / 3, h + 3, -d / 2], [1.8, 4.4, 1.8], '#7a4a40'); B.addF(fr, [w / 3, h + 5.4, -d / 2], [2.2, 0.5, 2.2], '#2e2220');
-  const floors = Math.floor((h - 2) / 9.5);
+  B.addF(fr, [0, h - 0.5, 0.55], [w + 0.6, 0.3, 0.4], '#2a2220');                                                       // gutter
+  for (const sg of [-1, 1]) B.addF(fr, [sg * (w / 2 - 0.3), h / 2, 0.35], [0.35, h, 0.35], '#2a2220');                   // downspouts
+  const roofType = cfg.roofStyle === 'gable' || rnd() < 0.25 ? 'gable' : 'flat';
+  if (roofType === 'gable') {
+    const ang = 0.5, run = d / 2 + 1.2;
+    for (const sgn of [-1, 1]) B.addF(fr, [0, h + 1.6 + run * Math.sin(ang) * 0.5, -d / 2 - 0.4 + sgn * run * Math.cos(ang) * 0.5], [w + 1.6, 0.5, run + 0.5], cfg.roof, 'solid', 0, sgn * ang);
+    if (rnd() < 0.6) { const dx = (rnd() < 0.5 ? -1 : 1) * w / 4; B.addF(fr, [dx, h + 3.4, -3], [4.2, 4, 3.4], wall, 'wall'); B.addF(fr, [dx, h + 5.7, -3], [4.8, 0.5, 4.0], cfg.roof, 'solid', 0, 0); B.addF(fr, [dx, h + 3.4, -1.2], [2.6, 2.8, 0.15], T); B.addF(fr, [dx, h + 3.4, -1.1], [2.0, 2.2, 0.1], rnd() < o.lit ? cfg.glow : '#2a1618', 'glass'); }
+  } else { B.addF(fr, [0, h + 1.4, -d + 0.1], [w, 2.2, 0.5], wall); B.addF(fr, [0, h + 0.7, -d / 2 - 0.3], [w + 0.4, 0.4, d - 0.2], cfg.roof); if (rnd() < 0.5) B.addF(fr, [w * 0.2, h + 2.6, -d / 2], [3, 2.2, 3], '#4a4a52'); }
+  B.addF(fr, [w / 3, h + 3, -d / 2], [1.8, 4.4, 1.8], '#7a4a40'); B.addF(fr, [w / 3, h + 5.4, -d / 2], [2.4, 0.6, 2.4], '#2e2220');
+  if (rnd() < 0.4) { B.addF(fr, [-w / 3, h + 2.6, -d / 2 - 2], [1.6, 3.4, 1.6], '#7a4a40'); B.addF(fr, [-w / 3, h + 4.5, -d / 2 - 2], [2.2, 0.5, 2.2], '#2e2220'); }
+  const floors = Math.floor((h - 2) / 9.5); const shut = rnd() < 0.4, wbox = rnd() < 0.35;
   for (let f = 0; f < floors; f++) for (let c = 0; c < 2; c++) {
     if (kind === 'shop' && f === 0) continue; if (kind === 'porch' && f === 0 && c === 0) continue;
-    const x = (c ? 1 : -1) * (w / 4), y = 5.2 + f * 9.5, lit = rnd() < o.lit;
-    B.addF(fr, [x, y + 2.55, -0.1], [4.2, 0.45, 0.6], T); B.addF(fr, [x, y - 2.5, 0.1], [4.6, 0.35, 1.0], T);
-    B.addF(fr, [x - 1.9, y, -0.1], [0.4, 4.6, 0.6], T); B.addF(fr, [x + 1.9, y, -0.1], [0.4, 4.6, 0.6], T);
-    B.addF(fr, [x, y, -0.34], [3.4, 4.6, 0.1], lit ? cfg.glow : '#2a1618', 'glass');
-    B.addF(fr, [x, y, -0.2], [0.22, 4.6, 0.3], T); B.addF(fr, [x, y + 0.3, -0.2], [3.4, 0.22, 0.3], T);
+    sash(B, fr, (c ? 1 : -1) * (w / 4), 5.2 + f * 9.5, { lit: rnd() < o.lit, cfg, shutters: shut, box: wbox && f === 0 });
   }
+  if (rnd() < 0.4 && kind !== 'shop') { B.addF(fr, [-w / 2 + 2, 4, 0.2], [2.6, 1.8, 1.6], '#9a9aa0'); B.addF(fr, [-w / 2 + 2, 4, 0.9], [2.0, 1.2, 0.1], '#5a5a60'); }   // AC unit
   if (kind === 'porch') {
-    B.addF(fr, [w / 4, 3.9, -0.1], [3.6, 7.6, 0.5], T); B.addF(fr, [w / 4, 3.6, -0.34], [3, 7, 0.3], '#2a1512'); B.addF(fr, [w / 4 + 0.7, 4.6, -0.12], [1.1, 1.3, 0.1], '#f0b7c0', 'glass');
-    B.addF(fr, [w / 8, 0.35, 3.2], [w * 0.62, 0.7, 6.4], '#9a7a70'); B.addF(fr, [w / 8, 0.17, 7.2], [w * 0.5, 0.35, 1.4], '#9a7a70'); B.addF(fr, [w / 8, 9.4, 3.3], [w * 0.62, 0.6, 7], '#4a3030');
-    B.addF(fr, [w / 8 - w * 0.29, 4.8, 6.4], [0.55, 9, 0.55], T); B.addF(fr, [w / 8 + w * 0.29, 4.8, 6.4], [0.55, 9, 0.55], T);
+    const px = w / 8, pw = w * 0.62;
+    B.addF(fr, [w / 4, 3.9, -0.1], [3.8, 7.8, 0.6], T); B.addF(fr, [w / 4, 3.6, -0.34], [3.1, 7.1, 0.3], '#2a1512');
+    for (const dy of [2.0, 5.2]) B.addF(fr, [w / 4, dy, -0.12], [2.2, 2.2, 0.12], '#3a201a');                          // door panels
+    B.addF(fr, [w / 4 + 1.0, 3.4, -0.1], [0.3, 0.3, 0.3], '#c9a24a'); B.addF(fr, [w / 4, 6.2, -0.1], [1.6, 0.8, 0.1], '#e8e0d0');   // knob, number plate
+    B.addF(fr, [w / 4 - 2.7, 6.0, 0.3], [0.7, 0.9, 0.7], '#ffe0a0', 'glass');                                           // porch lamp
+    B.addF(fr, [px, 0.35, 3.2], [pw, 0.7, 6.4], '#9a7a70');
+    for (let i = 0; i < 3; i++) B.addF(fr, [px, 0.17 + i * 0.2, 7.6 - i * 0.7], [pw * 0.5 - i * 1.2, 0.35, 1.2], '#8a6a60');   // steps
+    B.addF(fr, [px, 9.4, 3.3], [pw, 0.6, 7], '#4a3030'); B.addF(fr, [px, 10.0, 3.3], [pw * 0.8, 0.5, 6], cfg.roof, 'solid', 0, 0);
+    for (const sg of [-1, 0, 1]) B.addF(fr, [px + sg * pw * 0.46, 4.8, 6.4], [0.6, 9, 0.6], T);                          // columns
+    B.addF(fr, [px, 8.7, 6.4], [pw, 0.35, 0.4], T);
+    if (rnd() < 0.55) { const cx = px + pw * 0.46, cy2 = Math.cos(fr.yaw), sy2 = Math.sin(fr.yaw); const Wp = (lx: number, ly: number, lz: number): V3 => [fr.x + lx * cy2 + lz * sy2, ly, fr.z - lx * sy2 + lz * cy2];
+      root(B, [Wp(cx + 1.6, 0, 8.4), Wp(cx + 0.9, 3, 6.9), Wp(cx - 0.5, 6, 6.0), Wp(cx + 0.8, 9, 6.6), Wp(cx + 3.0, 11.5, 5.0), Wp(cx + 6, 12.5, 3)], 1.5 + rnd() * 0.7, 0.35, 36); }
+    for (let i = 0; i < 9; i++) B.addF(fr, [px - pw * 0.46 + i * (pw * 0.92 / 8), 1.8, 6.4], [0.25, 2.2, 0.25], T);       // balusters
+    B.addF(fr, [px, 2.9, 6.4], [pw * 0.95, 0.3, 0.4], T);
+    if (rnd() < 0.5) { B.addF(fr, [px + pw * 0.3, 1.4, 4.4], [2.6, 1.6, 1.4], '#6a4a38'); B.addF(fr, [px + pw * 0.3, 2.6, 4.4], [2.2, 0.8, 1.2], '#d8c8b0'); }   // porch bench
   }
   if (kind === 'shop') {
     B.addF(fr, [0, 3.8, -0.1], [w - 2, 6, 0.4], '#2a1a30'); B.addF(fr, [0, 3.6, 0.12], [w - 3.2, 5, 0.1], cfg.shopGlass, 'glass');
     for (let i = 0; i < 8; i++) B.addF(fr, [-w / 2 + (i + 0.5) * (w / 8), 7.9, 1.9], [w / 8, 0.25, 4], i % 2 ? '#f0e2d6' : '#d4553a', 'solid', 0, 0.45);
-    B.addF(fr, [0, 9.4, 0.15], [w * 0.5, 1.8, 0.2], '#2a1a1a');
+    B.addF(fr, [0, 9.4, 0.15], [w * 0.5, 1.8, 0.2], '#2a1a1a'); B.addF(fr, [w / 2 - 3, 3, 0.5], [3, 5.6, 0.5], '#2a1512');
+    for (const sx of [-w / 4, w / 4]) { B.addF(fr, [sx, 1.2, 1.4], [3, 2.4, 2.4], '#6a4a30'); plant(B, fr, [sx, 2.8, 1.4], 1.5); }
   }
+  B.houses.push({ x: fr.x, z: fr.z, yaw: fr.yaw, kind, w });
+  const dp = fr.yaw; const cdx = Math.cos(dp), sdx = Math.sin(dp); const dx0 = w / 4, dz0 = 9.4; B.doors.push([fr.x + dx0 * cdx + dz0 * sdx, fr.z - dx0 * sdx + dz0 * cdx]);
   if (o.fence && kind !== 'shop') {
-    const n = Math.floor(w); for (let i = 0; i < n; i++) B.addF(fr, [-w / 2 + 0.5 + i * (w / n), 1.3, 9.2], [0.42, 2.6, 0.22], '#e8cfc6');
-    B.addF(fr, [0, 0.9, 9.0], [w, 0.3, 0.2], '#e8cfc6'); B.addF(fr, [0, 2.0, 9.0], [w, 0.3, 0.2], '#e8cfc6');
+    const fk = rnd(); if (fk < 0.7) {
+      const n = Math.floor(w); for (let i = 0; i < n; i++) { if (i === Math.floor(n * 0.62)) continue; B.addF(fr, [-w / 2 + 0.5 + i * (w / n), 1.3, 9.2], [0.42, 2.6, 0.22], '#e8cfc6'); }
+      B.addF(fr, [0, 0.9, 9.0], [w, 0.3, 0.2], '#e8cfc6'); B.addF(fr, [0, 2.0, 9.0], [w, 0.3, 0.2], '#e8cfc6');
+      for (const px2 of [-w / 2, w / 2, w * 0.1, w * 0.17]) B.addF(fr, [px2, 1.6, 9.1], [0.6, 3.2, 0.6], '#d8bcb2');
+    } else { for (let i = 0; i < Math.floor(w / 2.2); i++) plant(B, fr, [-w / 2 + 1.2 + i * 2.2, 1.4, 9.2], 2.2 + rnd(), '#2c4428'); }
+    plant(B, fr, [-w / 2 + 1.5, 0.9, 6.5], 1.8); if (rnd() < 0.5) plant(B, fr, [w / 2 - 1.8, 0.9, 7.2], 2.2);
+    B.addF(fr, [w / 2 + 0.6, 2.0, 10.2], [0.5, 4, 0.5], '#3a2a2a'); B.addF(fr, [w / 2 + 0.6, 4.3, 10.2], [1.4, 1.1, 2.2], '#3a5a8a');   // mailbox
   }
 }
 function lamp(B: Builder, fr: Fr, side: number, cfg: TownCfg) {
   B.addF(fr, [0, 7.5, 0], [0.5, 15, 0.5], '#1d1718'); B.addF(fr, [-side * 2, 15, 0], [4, 0.3, 0.3], '#1d1718');
   B.addF(fr, [-side * 3.8, 14.8, 0], [3.4, 0.35, 1.5], cfg.lampsOn ? '#ffe0b0' : '#9a8a86', 'glass');
 }
-function props(B: Builder, fr: Fr, i: number, rnd: () => number) {
-  if (i % 3 === 0) { B.addF(fr, [-8.2, 1.4, -7], [1.2, 2.8, 1.2], '#b22a22'); B.addF(fr, [-8.2, 3, -7], [1.1, 0.6, 1.1], '#b22a22'); }
-  if (i % 3 === 1) { B.addF(fr, [12.5, 2, -4], [0.5, 4, 0.5], '#3a2a2a'); B.addF(fr, [12.5, 4.3, -4], [1.4, 1.1, 2.2], '#3a5a8a'); }
-  if (i % 4 === 2) B.addF(fr, [-12.8, 1.6, -6], [2.2, 3.2, 2.2], '#4a5a52');
-  if (i % 5 === 0) { B.addF(fr, [9.6, 1.0, -10], [4, 0.4, 1.4], '#6a4a32'); B.addF(fr, [9.6, 1.9, -10.5], [4, 1.4, 0.3], '#6a4a32'); }
+
+function cylG(B: Builder, x: number, y: number, z: number, r: number, h: number, c: string, rotZ = 0, rotX = 0, k: Kind = 'solid', seg = 12) { const g = new THREE.CylinderGeometry(r, r, h, seg); g.rotateZ(rotZ); g.rotateX(rotX); g.translate(x, y, z); B.extra.push({ geo: g, c, k }); }
+const CARC = ['#8a2a2a', '#2a4a7a', '#c8b060', '#4a4a50', '#d8d0c8', '#2a6a52', '#7a4a8a'];
+function car(B: Builder, fr: Fr, p: V3, yawOff: number, c: string, wreck = false) {
+  const cy = Math.cos(fr.yaw + yawOff), sy = Math.sin(fr.yaw + yawOff); const T = (lx: number, lz: number): [number, number] => [p[0] + lx * cy + lz * sy, p[2] - lx * sy + lz * cy];
+  const add = (lx: number, ly: number, lz: number, sx: number, sy2: number, sz: number, col: string, k: Kind = 'solid') => { const q = T(lx, lz); B.add([q[0], ly, q[1]], [sx, sy2, sz], col, k, fr.yaw + yawOff); };
+  add(0, 1.6, 0, 4.2, 1.7, 9.4, c); add(0, 3.1, -0.4, 3.6, 1.5, 5, c); add(0, 3.15, -0.4, 3.7, 1.0, 4.6, '#1a2028', 'glass');
+  add(0, 2.2, 4.75, 3.8, 0.7, 0.4, '#2a2a2e'); add(-1.4, 2.0, 4.8, 0.8, 0.5, 0.2, '#fff0c0', 'glass'); add(1.4, 2.0, 4.8, 0.8, 0.5, 0.2, '#fff0c0', 'glass');
+  add(-1.4, 2.0, -4.8, 0.8, 0.5, 0.2, '#c02020', 'glass'); add(1.4, 2.0, -4.8, 0.8, 0.5, 0.2, '#c02020', 'glass');
+  for (const [wx, wz] of [[-2.1, 3], [2.1, 3], [-2.1, -3], [2.1, -3]]) { const q = T(wx, wz); cylG(B, q[0], 0.95, q[1], 0.95, 0.7, '#101012', Math.PI / 2, 0, 'solid', 12); }
+  if (wreck) add(1.0, 2.7, 2.2, 1.6, 0.2, 2.4, '#1a1a1a');
+}
+function siren(B: Builder, fr: Fr, p: V3) { B.addF(fr, [p[0], 9, p[2]], [0.5, 18, 0.5], '#2a2220'); B.addF(fr, [p[0], 18.4, p[2]], [3.6, 0.7, 1.6], '#b82a20', 'solid', 0, 0, 8); B.addF(fr, [p[0] + 1.4, 18.6, p[2]], [1.6, 1.4, 1.2], '#d8402a'); B.addF(fr, [p[0], 19.2, p[2]], [0.7, 0.7, 0.7], '#ff3a2a', 'glass'); }
+function pole(B: Builder, fr: Fr, p: V3) { B.addF(fr, [p[0], 11, p[2]], [0.9, 22, 0.9], '#4a3426'); B.addF(fr, [p[0], 20, p[2]], [7, 0.5, 0.5], '#4a3426'); B.addF(fr, [p[0], 17.5, p[2]], [5, 0.4, 0.4], '#4a3426'); for (const sx of [-3, 0, 3]) B.addF(fr, [p[0] + sx, 20.5, p[2]], [0.5, 0.5, 0.5], '#8a8a90'); }
+function signpost(B: Builder, fr: Fr, p: V3, kind: number, rnd: () => number) {
+  B.addF(fr, [p[0], 4.5, p[2]], [0.3, 9, 0.3], '#3a3032');
+  if (kind === 0) { B.addF(fr, [p[0], 9.6, p[2] + 0.2], [3.2, 3.2, 0.25], '#b82a22', 'solid', 0.785); B.addF(fr, [p[0], 9.6, p[2] + 0.35], [2.2, 0.5, 0.1], '#f2f2ea'); }   // stop sign
+  else { B.addF(fr, [p[0], 9.4, p[2] + 0.2], [4.8, 1.1, 0.25], '#245a3a'); B.addF(fr, [p[0], 9.4, p[2] + 0.35], [4.0, 0.5, 0.1], '#e8ede0'); B.addF(fr, [p[0], 7.9, p[2] + 0.2], [3.4, 0.9, 0.25], '#245a3a'); }
+}
+function bench(B: Builder, fr: Fr, p: V3) { B.addF(fr, [p[0], 1.6, p[2]], [5, 0.4, 1.8], '#6a4a32'); B.addF(fr, [p[0] + 0.0, 2.9, p[2] - 0.8], [5, 1.6, 0.35], '#6a4a32'); for (const sx of [-2.2, 2.2]) B.addF(fr, [p[0] + sx, 0.8, p[2]], [0.4, 1.6, 1.6], '#2a2a2e'); }
+function trash(B: Builder, fr: Fr, p: V3, rnd: () => number) { B.addF(fr, [p[0], 1.6, p[2]], [2.1, 3.2, 2.1], rnd() < 0.5 ? '#4a5a52' : '#3a4a5a'); B.addF(fr, [p[0], 3.3, p[2]], [2.4, 0.4, 2.4], '#2a3a34'); if (rnd() < 0.5) B.addF(fr, [p[0] + 1.6, 0.4, p[2] + 0.8], [1.2, 0.2, 1.0], '#d8d0b8', 'solid', rnd() * 3); }
+function bush(B: Builder, fr: Fr, p: V3, s: number) { const g = new THREE.SphereGeometry(s, 9, 7); g.scale(1, 0.8, 1); const cy = Math.cos(fr.yaw), sy = Math.sin(fr.yaw); g.translate(fr.x + p[0] * cy + p[2] * sy, s * 0.8, fr.z - p[0] * sy + p[2] * cy); B.extra.push({ geo: g, c: '#2c4a2a', k: 'solid' }); }
+function debris(B: Builder, fr: Fr, rnd: () => number, z: number) {
+  const x = (rnd() - 0.5) * 16; const k = Math.floor(rnd() * 5);
+  if (k === 0) B.addF(fr, [x, 0.3, z], [1.6, 0.6, 1.6], '#7a5a3a', 'solid', rnd() * 3);           // crate
+  else if (k === 1) B.addF(fr, [x, 0.12, z], [2.2, 0.06, 1.6], '#e0d8c0', 'solid', rnd() * 3);    // paper
+  else if (k === 2) { B.addF(fr, [x, 0.8, z], [0.9, 1.6, 0.9], '#e07a20'); B.addF(fr, [x, 0.2, z], [1.6, 0.3, 1.6], '#e07a20'); }   // cone
+  else if (k === 3) cylG(B, fr.x + x, 0.7, fr.z + z, 0.8, 1.5, '#4a4a58', 0, 0, 'solid', 10);   // barrel
+  else B.addF(fr, [x, 0.4, z], [2.6, 0.5, 1.4], '#3a3a3e', 'solid', rnd() * 3);                   // tyre/box
+}
+function tubeGeo(pts: V3[], r0: number, r1: number, seg = 40, radial = 8) {
+  const curve = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))); const g = new THREE.TubeGeometry(curve, seg, 1, radial, false);
+  const pos = g.attributes.position, cnt = radial + 1;
+  for (let i = 0; i <= seg; i++) { const u = i / seg, c = curve.getPointAt(Math.min(1, u)), r = r0 + (r1 - r0) * u + Math.sin(u * 19) * (r0 * 0.12);
+    for (let j = 0; j < cnt; j++) { const id = i * cnt + j; pos.setXYZ(id, c.x + (pos.getX(id) - c.x) * r, c.y + (pos.getY(id) - c.y) * r, c.z + (pos.getZ(id) - c.z) * r); } }
+  g.computeVertexNormals(); return g;
+}
+function root(B: Builder, pts: V3[], r0: number, r1: number, seg = 44) { B.extra.push({ geo: tubeGeo(pts, r0, r1, seg), c: '#0a0507', k: 'solid' }); }
+/** street dressing + roots along one arm (local frame: z runs along the arm, houses at |x| ~ 25) */
+function dress(B: Builder, W: (lx: number, lz: number) => [number, number], yaw: number, len: number, start: number, cfg: TownCfg, rnd: () => number, kinds: { cars: number; roots: number; siren: boolean; poles: boolean }) {
+  const F = (lx: number, lz: number): Fr => { const p = W(lx, lz); return { x: p[0], z: p[1], yaw }; };
+  let i = 0;
+  for (let z = start - 6; z > -len + 12; z -= 11, i++) {
+    for (const s of [-1, 1]) {
+      const r = rnd();
+      if (r < kinds.cars) { const q = W(s * 6.4, z); car(B, { x: q[0], z: q[1], yaw }, [q[0], 0, q[1]], rnd() < 0.5 ? 0 : Math.PI, CARC[Math.floor(rnd() * CARC.length)], rnd() < 0.15); }
+      else if (r < kinds.cars + 0.16) bench(B, F(s * 14.2, z), [0, 0, 0]);
+      else if (r < kinds.cars + 0.3) trash(B, F(s * 10.6, z), [0, 0, 0], rnd);
+      else if (r < kinds.cars + 0.4) signpost(B, F(s * 9.8, z), [0, 0, 0], Math.floor(rnd() * 2), rnd);
+      else if (r < kinds.cars + 0.52) bush(B, F(s * 16.4, z), [0, 0, 0], 1.6 + rnd() * 1.2);
+      if (rnd() < 0.5) debris(B, F(0, z - 4), rnd, 0);
+    }
+  }
+  if (kinds.siren) for (let z = start - 30; z > -len + 20; z -= 80) { siren(B, F(-10.4, z), [0, 0, 0]); }
+  if (kinds.poles) for (let z = start - 14; z > -len + 20; z -= 56) pole(B, F(17.6, z), [0, 0, 0]);
+  // roots: thick ones climbing the facades, thin cables arching over the road, low ones creeping on the pavement
+  const nR = kinds.roots;
+  for (let k = 0; k < nR; k++) {
+    const z0 = start - 14 - k * (len - 30) / Math.max(1, nR), s = k % 2 ? 1 : -1; const r0 = 2.4 + rnd() * 1.4;
+    const P: V3[] = []; for (let j = 0; j <= 5; j++) { const q = W(s * (23.2 - j * 0.1 + Math.sin(j * 1.7) * 1.2), z0 + Math.sin(j * 1.3 + k) * 3 - j * 1.0); P.push([q[0], j * 4.6 + Math.sin(j) * 0.6, q[1]]); }
+    root(B, P, r0, 0.5);
+    if (rnd() < 0.9) { const q1 = W(s * 22.8, z0 - 4), q2 = W(s * 22.4, z0 - 7), q3 = W(s * 22.6, z0 - 10); root(B, [[q1[0], 0, q1[1]], [q2[0], 7, q2[1]], [q3[0], 14, q3[1]], [q3[0], 17, q3[1] - 2]] as V3[], r0 * 0.6, 0.25, 24); }
+  }
+  for (let z = start - 26; z > -len + 24; z -= 38) {
+    const a = W(-23.6, z), b = W(23.6, z + (rnd() - 0.5) * 6), m = W(0, z + 2); const y0 = 10 + rnd() * 6;
+    root(B, [[a[0], y0, a[1]], [(a[0] + m[0]) / 2, y0 + 4 + rnd() * 3, (a[1] + m[1]) / 2], [m[0], y0 + 9 + rnd() * 5, m[1]], [(b[0] + m[0]) / 2, y0 + 3 + rnd() * 3, (b[1] + m[1]) / 2], [b[0], y0 - 1, b[1]]] as V3[], 0.4 + rnd() * 0.5, 0.35, 36);
+  }
+  for (let z = start - 10; z > -len + 18; z -= 52) { const s = rnd() < 0.5 ? -1 : 1; const P: V3[] = []; for (let j = 0; j <= 6; j++) { const q = W(s * (10.8 + Math.sin(j) * 0.8), z - j * 5); P.push([q[0], 0.5 + Math.sin(j * 1.2) * 0.4, q[1]]); } root(B, P, 0.9, 0.5, 30); }
 }
 /** One street arm: local z runs along the arm (front at +z). */
-function arm(B: Builder, pos: [number, number], yaw: number, len: number, cfg: TownCfg, rnd: () => number, o: { start?: number; spread?: number; shopRate?: number }) {
+function arm(B: Builder, pos: [number, number], yaw: number, len: number, cfg: TownCfg, rnd: () => number, o: { start?: number; spread?: number; shopRate?: number; roots?: number }) {
   const cy = Math.cos(yaw), sy = Math.sin(yaw); const W = (lx: number, lz: number): [number, number] => [pos[0] + lx * cy + lz * sy, pos[1] - lx * sy + lz * cy];
   const mid = W(0, -len / 2), fr: Fr = { x: mid[0], z: mid[1], yaw };
   B.addF(fr, [0, 0.05, 0], [18, 0.2, len], cfg.asphalt);
@@ -105,7 +208,8 @@ function arm(B: Builder, pos: [number, number], yaw: number, len: number, cfg: T
       z -= w + (rnd() < 0.2 ? 5 : 0.4); k++;
     }
   }
-  let i = 0; for (let z = 4; z > -len + 10; z -= 28, i++) { for (const s of [-1, 1]) { const p = W(s * 8.4, z - (s < 0 ? 0 : 12)); lamp(B, { x: p[0], z: p[1], yaw }, s, cfg); } const p = W(0, z); props(B, { x: p[0], z: p[1], yaw }, i, rnd); }
+  let i = 0; for (let z = 4; z > -len + 10; z -= 28, i++) { for (const s of [-1, 1]) { const p = W(s * 8.4, z - (s < 0 ? 0 : 12)); lamp(B, { x: p[0], z: p[1], yaw }, s, cfg); } }
+  dress(B, W, yaw, len, start, cfg, rnd, { cars: cfg.shops > 0.2 ? 0.2 : 0.12, roots: o.roots ?? 7, siren: true, poles: cfg.weather !== 'snow' });
 }
 function disc(B: Builder, x: number, z: number, r: number, c: string, y = 0.12, hgt = 0.3) { const g = new THREE.CylinderGeometry(r, r, hgt, 48); g.translate(x, y, z); B.extra.push({ geo: g, c, k: 'solid' }); }
 function cyl(B: Builder, x: number, y: number, z: number, r1: number, r2: number, h: number, c: string, seg = 14, k: Kind = 'solid') { const g = new THREE.CylinderGeometry(r2, r1, h, seg); g.translate(x, y + h / 2, z); B.extra.push({ geo: g, c, k }); }

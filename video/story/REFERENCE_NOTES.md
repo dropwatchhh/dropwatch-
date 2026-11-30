@@ -16,3 +16,12 @@ Sampled every 2 s (36 frames) and the earlier 2.5 s sheet. Shot types seen:
 Look: dark-maroon-to-red sky gradient, red ambient everywhere (pink-brown walls, pale pink-grey pavement), large soft out-of-focus white particles at several depths,
 distance fog/haze toward the horizon, soft shadows, strong bloom on lights, vignette, slightly soft image. Camera: low (about chest height), wide lens, slow push-ins, roll tilts, drifting handheld feel.
 Character: classic blocky avatar, rounded-edge head, stiff pose with arms slightly out.
+
+## Dense study, 1 frame per second (71 frames), reference 1 (analysis only)
+Houses: continuous 2-3 storey terraces; clapboard peach/pink siding over a brick base; white-framed sash windows (grid of panes); columned porches with railings and steps; white picket fences with gates; shopfronts with purple glass and striped red/white awnings; flat roofs with cornice ledges, chimneys, dormers.
+Street: grey asphalt with dashed centre line; pale pink-grey paving slabs; kerbs; lamp posts with rectangular heads; red siren posts; street signs; hatches/crates; continuous rows to a flat horizon; distant skyline.
+Roots: very thick black roots curling up facades and around porch columns; long thin black cables arching across the street.
+Characters: one hero (classic blocky avatar); at most 2-3 small background figures running; creature crawls from doors / street.
+Interiors: supermarket (shelves of cans, glossy tile, orange window glow, ceiling light panels), shelter (bulb, bunk bed, ladder, desk with radio and CRT), night-vision security cam view.
+Light/colour: strong red ambient, soft long shadows, deep maroon sky with brighter horizon band, large soft particles, vignette, bloom on bulbs.
+Camera: low and wide, dutch tilts, slow drifts, close-ups with strong perspective.

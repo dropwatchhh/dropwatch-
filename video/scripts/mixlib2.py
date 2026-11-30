@@ -19,13 +19,14 @@ def build(work, voice, music, amb, sfx_ev, total, mute=(), tail='', targets=None
     vL, _ = lufs_file(voice); mL, _ = lufs_file(music); aL, _ = lufs_file(amb) if amb else (0, 0)
     ins = ['-i', voice, '-i', music] + (['-i', amb] if amb else []); k0 = 3 if amb else 2
     sfx_names = [n for n, _ in sfx_ev]
-    for n in sfx_names: ins += ['-i', SFXDIR/f'{n}.wav']
+    sp = lambda n: n if str(n).startswith('/') else SFXDIR/f'{n}.wav'
+    for n in sfx_names: ins += ['-i', sp(n)]
     gm = (vL + t['music_db']) - mL; ga = (vL + t['amb_db']) - aL if amb else 0
     f = ['[0:a]asplit=2[v1][v2]', f'[1:a]volume={gm:.2f}dB[m0]', '[m0][v2]sidechaincompress=threshold=0.04:ratio=2.2:attack=40:release=600[md]']
     mix = ['[v1]', '[md]']
     if amb: f.append(f'[2:a]volume={ga:.2f}dB[am]'); mix.append('[am]')
     for k, (n, tt) in enumerate(sfx_ev):
-        pk = peak_db(SFXDIR/f'{n}.wav'); g = t['sfx_peak'] - pk; ms = int(tt * 1000)
+        pk = peak_db(sp(n)); g = t['sfx_peak'] - pk; ms = int(tt * 1000)
         f.append(f'[{k0+k}:a]asoftclip=type=tanh:param=0.5,highpass=f=70,volume={g:.2f}dB,adelay={ms}|{ms}[s{k}]'); mix.append(f'[s{k}]')
     # mute by zeroing a branch (keep sidechain key intact)
     names = ['voice', 'music'] + (['amb'] if amb else []) + ['sfx'] * len(sfx_ev)
