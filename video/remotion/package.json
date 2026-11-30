@@ -8,16 +8,23 @@
   },
   "dependencies": {
     "@fontsource/lilita-one": "5.3.0",
+    "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "3.2.2",
     "@remotion/captions": "4.0.547",
     "@remotion/cli": "4.0.547",
     "@remotion/google-fonts": "4.0.547",
     "@remotion/install-whisper-cpp": "4.0.547",
     "@remotion/media-utils": "4.0.547",
+    "@remotion/three": "4.0.547",
     "@remotion/transitions": "4.0.547",
     "@types/react": "19.3.3",
+    "@types/three": "0.187.0",
+    "n8ao": "2.1.0",
+    "postprocessing": "6.39.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.547",
+    "three": "0.187.0",
     "typescript": "7.0.2"
   }
 }

@@ -17,6 +17,13 @@ For the **daily batch of 5 videos** follow `DAILY.md` in this folder. It is the 
 - **Delivery:** dated folder `out/<date>/` plus a private Artifact page for phones, with title, caption and hashtags per video.
 - **Schedule:** one daily scheduled cloud task around 3:00 AM America/New_York (cloud, because the user's computer may be off and the library, story log, fonts, tools and this skill all live in the git branch `claude/cool-cannon-vekgu9`). The schedule is only turned on after the user approves a full sample video and the timed 5-video test; report plan usage (see DAILY.md) and the confirmed next run time.
 
+## Movie-mood theme and quality rules (user, 2026-11-30)
+- **Theme:** stories inspired by the *mood* of films and shows like Stranger Things: mystery, horror, small towns, strange worlds. Original characters, places, monsters and plots only. Never copy names, scenes, logos, dialogue or music (no "Upside Down", no franchise names, no lookalike creatures or character names). Hook of 8 words or fewer, clear story, twist, cliffhanger; check `state/story_log.json` for repeats.
+- **Visual quality:** clean, cinematic, true 3D (Three.js + @remotion/three, own procedural models, no placeholders), close to the reference style: wide lens, red sky, fog, particles, chunky roots, rounded blocky avatar, bloom and soft shadows, smooth animation.
+- **Technical bar:** at least 60 s, 1080x1920, 30 fps, readable one-word captions, clear voice, balanced sound (about -16.8 LUFS). The visuals must show what the narration says; no placeholders.
+- **Reuse:** reuse base avatar models and sets, but change outfits, hair and locations for each story.
+- **Delivery:** send each video as soon as it passes its checks. If time is short, deliver fewer good videos and say so rather than several poor ones. Never post anything.
+
 ## Style (analysed from a reference, nothing copied)
 1080x1920 @30fps, 60-85 s. Cuts about every 3 s with slow push-ins/pull-backs and handheld shake. ONE lowercase word at a time, heavy rounded
 Lilita One, lime-yellow #EDFD00, thick black outline and drop shadow, about 65% down the frame. Red sky, floating particles, black roots (our own

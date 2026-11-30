@@ -1,6 +1,7 @@
 import React from 'react';
 import { Composition } from 'remotion';
 import { Short, ShortProps } from './Short';
+import { ShotA, ShotB, ShotC, ShotD } from './three/Shots3D';
 import { AvatarFront, AvatarThreeQ, AvatarSide, AvatarClose } from './Avatar';
 import { StillStreet, StillInterior, StillCharacter, StillMonster } from './Stills';
 
@@ -28,5 +29,9 @@ export const Root: React.FC = () => (
   <Composition id="AvatarFront" component={AvatarFront} width={1080} height={1920} fps={30} durationInFrames={1} />
   <Composition id="AvatarThreeQ" component={AvatarThreeQ} width={1080} height={1920} fps={30} durationInFrames={1} />
   <Composition id="AvatarSide" component={AvatarSide} width={1080} height={1920} fps={30} durationInFrames={1} />
+  <Composition id="ShotA" component={ShotA} width={1080} height={1920} fps={30} durationInFrames={1} />
+  <Composition id="ShotB" component={ShotB} width={1080} height={1920} fps={30} durationInFrames={1} />
+  <Composition id="ShotC" component={ShotC} width={1080} height={1920} fps={30} durationInFrames={1} />
+  <Composition id="ShotD" component={ShotD} width={1080} height={1920} fps={30} durationInFrames={150} />
   </>
 );
