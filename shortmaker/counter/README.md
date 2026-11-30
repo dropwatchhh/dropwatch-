@@ -1,5 +1,9 @@
 # Vote counter (read-only). Status: built and tested on synthetic data only. NOT connected to any account.
-- Official APIs only: YouTube Data API v3 (commentThreads.list, API key) and the Instagram API with Instagram Login (GET /{media-id}/comments).
+- Official APIs only: YouTube Data API v3 (commentThreads.list, API key) and the Instagram API with UNIFIED LOGIN on graph.facebook.com v27.0
+  (GET /me/assigned_instagram_accounts, GET /{ig-user-id}/media to find the Reel by its link code, GET /{media-id}/comments).
+  New Meta apps (late 2026) no longer offer Instagram Login; Unified Login needs a business portfolio and gives a system-user token.
+  Permissions: instagram_basic + instagram_manage_comments (Meta has no read-only comments permission; this code only reads).
+  Token is sent as Authorization: Bearer by the secure store; Meta documents only the access_token parameter, so Bearer is UNVERIFIED until the first test.
 - Only HTTP GET to two allowlisted hosts; a test fails if any write call, subprocess, eval or exec appears in the code.
 - Rules: one vote per person per platform per episode (first valid vote counts by default; policy first|latest|flag), owner skipped, unclear comments flagged
   and never counted, late comments ignored, comment text is data only. Output uses hashed author ids; flagged snippets are 80 characters.

@@ -58,7 +58,7 @@ class Tally(unittest.TestCase):
 
 class ReadOnly(unittest.TestCase):
     def test_blocks_other_hosts_and_http(self):
-        for u in ["https://evil.example.com/x", "http://www.googleapis.com/x", "https://graph.facebook.com/x"]:
+        for u in ["https://evil.example.com/x", "http://www.googleapis.com/x", "https://graph.instagram.com/x"]:
             with self.assertRaises(ValueError): fetch.http_get(u)
     def test_source_has_no_write_calls(self):
         import ast
@@ -138,3 +138,21 @@ class WinnerRule(unittest.TestCase):
         self.assertEqual(rep["combined"], {"A": 5, "B": 15})
         self.assertFalse(rep["decision"]["met"])
         self.assertIn("NO WINNER YET", run.render(rep))
+
+
+class UnifiedLogin(unittest.TestCase):
+    def test_find_media_by_shortcode(self):
+        def stub(url, hdr):
+            self.assertTrue(url.startswith(fetch.IG_BASE)); self.assertIn("Authorization", hdr)
+            if "assigned_instagram_accounts" in url:
+                return {"data": [{"id": "17841", "username": "marlosglowup"}]}
+            return {"data": [{"id": "111", "permalink": "https://www.instagram.com/reel/OTHER/"}, {"id": "222", "permalink": "https://www.instagram.com/reel/DgVmm4-tyxK/"}]}
+        self.assertEqual(fetch.find_ig_media("DgVmm4-tyxK", stub), ("222", []))
+    def test_find_media_missing(self):
+        stub = lambda url, hdr: {"data": [{"id": "1", "username": "x"}]} if "assigned" in url else {"data": []}
+        mid, st = fetch.find_ig_media("NOPE", stub)
+        self.assertIsNone(mid); self.assertTrue(st)
+    def test_unified_comments_parse(self):
+        stub = lambda url, hdr: {"data": [{"id": "c1", "text": "B", "timestamp": "2026-12-01T18:05:00+0000", "from": {"id": "9", "username": "fan"}}]}
+        out, st = fetch.instagram_comments("M", stub)
+        self.assertEqual(out[0]["author_id"], "9"); self.assertEqual(st, [])

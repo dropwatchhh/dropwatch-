@@ -42,6 +42,11 @@ def build_report(cfg, ep, now, getters=None):
     salt, policy = cfg.get("salt", "change-me"), cfg.get("policy", "first")
     g = getters or {"youtube": fetch.youtube_comments, "instagram": fetch.instagram_comments}
     rows, reasons = [], []
+    if not e.get("instagram") and e.get("instagram_shortcode") and not getters:
+        mid, st = fetch.find_ig_media(e["instagram_shortcode"])
+        if mid:
+            e["instagram"] = mid
+        reasons += st
     for plat in ("youtube", "instagram"):
         vid = e.get(plat)
         if not vid:
