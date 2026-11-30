@@ -7,6 +7,16 @@ description: Make 60s+ vertical (9:16) Roblox-style horror storytime shorts for 
 
 For the **daily batch of 5 videos** follow `DAILY.md` in this folder. It is the full runbook used by the scheduled task.
 
+## Standing rules from the user (always apply)
+- **Free only:** no paid plans, paid API credits or watermarks. Verify licences from official sources, install only inside `video/`, and **ask before adding any new tool or dependency**.
+- **Never post anything to TikTok.** Output is files plus a private phone page only.
+- **Originality:** every story is new (narrator, setting, threat, twist) and logged in `state/story_log.json`; never repeat one; never reuse any creator's script, footage or audio (reference videos are for analysis only).
+- **Format:** 9:16, 1080x1920, 30 fps, at least 60 s, a new shot about every 3 s with push-ins, close-ups and camera movement; red sky, particles and black roots (own design); one lowercase word at a time, heavy rounded font, #EDFD00, black outline, drop shadow, about 65% down the frame; Kokoro voice (af_heart / am_michael / bm_george), quiet dark music, scary SFX, clear voice, about -16.8 LUFS.
+- **Footage:** a reusable library of the user's own Roblox clips, mixed differently per video. Always tell the user which clips are missing, mark the 5 most important, and explain recording to a beginner (`RECORDING_GUIDE.md`, `library/STATUS.md`). Without clips use animated placeholders and put `DRAFT` in the file name and in the report.
+- **Every run:** check length, resolution, audio and captions (the pipeline does), fix failures, and report anything that could not be fixed or finished. Save every script. No script approval is needed for scheduled runs.
+- **Delivery:** dated folder `out/<date>/` plus a private Artifact page for phones, with title, caption and hashtags per video.
+- **Schedule:** one daily scheduled cloud task around 3:00 AM America/New_York (cloud, because the user's computer may be off and the library, story log, fonts, tools and this skill all live in the git branch `claude/cool-cannon-vekgu9`). The schedule is only turned on after the user approves a full sample video and the timed 5-video test; report plan usage (see DAILY.md) and the confirmed next run time.
+
 ## Style (analysed from a reference, nothing copied)
 1080x1920 @30fps, 60-85 s. Cuts about every 3 s with slow push-ins/pull-backs and handheld shake. ONE lowercase word at a time, heavy rounded
 Lilita One, lime-yellow #EDFD00, thick black outline and drop shadow, about 65% down the frame. Red sky, floating particles, black roots (our own

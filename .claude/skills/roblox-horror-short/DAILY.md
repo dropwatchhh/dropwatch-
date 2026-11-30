@@ -21,7 +21,8 @@ creator's script, footage or audio; label videos DRAFT when any shot is a placeh
    (published path = file name; each file is under 15 MB). One publish carries at most 64 MB, so publish `index.html` with the first 3 videos,
    then republish to the same `url` with the other videos (files you leave out are kept). Title: "Shorts $DATE". Keep it private.
 10. If PushNotification is available, send: "5 shorts for $DATE are ready" (say how many are DRAFT).
-11. Final message: per video title/caption/hashtags, DRAFT or FINAL, QC result, the page URL, and the top missing clips (★ list in REPORT.md).
+11. Measure the run: note start/end times (`date +%s`) for bootstrap, story writing, pipeline and publishing, and the number of videos; report them so the user can judge plan usage. Be honest that exact plan-usage numbers are only visible in the user's claude.ai usage page unless a tool reports them.
+12. Final message: per video title/caption/hashtags, DRAFT or FINAL, QC result, the page URL, and the top missing clips (★ list in REPORT.md).
 
 ## Story rules
 - 5 different original stories: new narrator name, setting, threat and twist each. Compare against `story_log.json` first; vary the threat type
@@ -40,3 +41,6 @@ creator's script, footage or audio; label videos DRAFT when any shot is a placeh
 (the shot engine cuts about every 3 s, cycling through the tags of that line), `sfx`: `[{"line":N,"frac":0-1,"name":...}]` with names from
 knock, door_slam, heartbeat, whoosh, riser, sting, static, bell, creak, growl, wind, whisper (4-7 per video, put a sting on the twist), `music`: `{"seed": any integer}`.
 Use `video/daily/2026-11-30/` as the working example.
+
+## Final message must end with
+- **Could not finish / needs you:** every item that failed, was skipped or is a placeholder, and what the user must do (for example record the top missing clips).
