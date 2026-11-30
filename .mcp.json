@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "earshot": {
+      "command": "/home/user/dropwatch-/video/bin/earshot-mcp",
+      "args": []
+    }
+  }
+}

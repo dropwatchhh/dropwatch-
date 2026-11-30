@@ -14,3 +14,5 @@ remotion/public/clips.json
 remotion/public/jobs/
 remotion/public/sfx/
 out/
+.venv-earshot/
+.earshot-home/

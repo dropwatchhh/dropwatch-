@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Earshot CLI wrapper: project-local venv + project-local model cache, offline after the one-time fetch.
+# The optional Gemini upload ("llm") is disabled by removing any API keys from the environment.
+D="$(cd "$(dirname "$0")/.." && pwd)"
+exec env -u GEMINI_API_KEY -u GOOGLE_API_KEY EARSHOT_HOME="$D/.earshot-home" EARSHOT_OFFLINE=1 EARSHOT_THREADS="${EARSHOT_THREADS:-3}" "$D/.venv-earshot/bin/earshot" "$@"
