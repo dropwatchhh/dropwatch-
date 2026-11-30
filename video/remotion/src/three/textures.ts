@@ -57,34 +57,55 @@ export const signTex = (text: string, bg: string, fg: string) => canvasTex(`sign
 });
 
 // ---- avatar face decal (matches the 2D design, drawn on 0..100 coordinates) ----
-export type Expr = 'neutral' | 'worry' | 'fear' | 'talkA' | 'talkB' | 'creepy';
-export const faceTex = (e: Expr) => canvasTex(`face${e}`, 512, 512, (c) => {
+export type Expr = 'neutral' | 'worry' | 'fear' | 'talkA' | 'talkB' | 'creepy' | 'smile' | 'smirk' | 'shock' | 'angry';
+export type FaceOpt = { lash?: boolean; iris?: string; brow?: string; blink?: boolean; lip?: string };
+export const faceTex = (e: Expr, o: FaceOpt = {}) => canvasTex(`face${e}${o.lash ? 'L' : ''}${o.iris ?? ''}${o.brow ?? ''}${o.blink ? 'B' : ''}${o.lip ?? ''}`, 512, 512, (c) => {
   const S = 5.12; c.scale(S, S); c.lineCap = 'round'; c.lineJoin = 'round';
-  const brow = (x1: number, y1: number, x2: number, y2: number) => { c.strokeStyle = '#16100e'; c.lineWidth = 5.5; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); };
-  const eye = (cx: number, cy: number, rx = 8, ry = 11.5, clipTop = 0) => {
-    c.save(); if (clipTop) { c.beginPath(); c.rect(cx - 14, cy - ry + clipTop, 28, ry * 2); c.clip(); }
-    c.fillStyle = '#0d0a0a'; c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, 7); c.fill(); c.restore();
-    c.fillStyle = '#fff'; c.beginPath(); c.arc(cx + rx * 0.3, cy - ry * 0.35 + clipTop * 0.4, rx * 0.32, 0, 7); c.fill();
+  const bc = o.brow ?? '#16100e', ic = o.iris ?? '#3a2412';
+  const brow = (x1: number, y1: number, x2: number, y2: number) => { c.strokeStyle = bc; c.lineWidth = o.lash ? 4.2 : 5.5; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); };
+  const eye = (cx: number, cy: number, rx = 8.5, ry = 11.5, clipTop = 0, look = 0) => {
+    if (o.blink) { c.strokeStyle = '#16100e'; c.lineWidth = 3.4; c.beginPath(); c.moveTo(cx - rx, cy + 1); c.quadraticCurveTo(cx, cy + 5, cx + rx, cy + 1); c.stroke(); if (o.lash) { c.beginPath(); c.moveTo(cx + rx, cy + 1); c.lineTo(cx + rx + 3.5, cy - 2.5); c.stroke(); } return; }
+    c.save(); if (clipTop) { c.beginPath(); c.rect(cx - 16, cy - ry + clipTop, 32, ry * 2); c.clip(); }
+    c.fillStyle = '#fbf8f2'; c.beginPath(); c.ellipse(cx, cy, rx + 1.2, ry, 0, 0, 7); c.fill();                 // eye white
+    c.strokeStyle = '#2a1a16'; c.lineWidth = 1.6; c.stroke();
+    c.fillStyle = ic; c.beginPath(); c.ellipse(cx + look, cy + 0.5, rx * 0.72, ry * 0.8, 0, 0, 7); c.fill();     // iris
+    c.fillStyle = '#0d0a0a'; c.beginPath(); c.ellipse(cx + look, cy + 0.5, rx * 0.38, ry * 0.42, 0, 0, 7); c.fill(); // pupil
+    c.fillStyle = '#fff'; c.beginPath(); c.arc(cx + look + rx * 0.28, cy - ry * 0.32 + clipTop * 0.4, rx * 0.26, 0, 7); c.fill();   // catch light
+    c.fillStyle = 'rgba(255,255,255,0.55)'; c.beginPath(); c.arc(cx + look - rx * 0.3, cy + ry * 0.35, rx * 0.12, 0, 7); c.fill();
+    c.restore();
+    c.strokeStyle = '#16100e'; c.lineWidth = o.lash ? 3.4 : 2.4; c.beginPath(); c.ellipse(cx, cy, rx + 1.2, ry, 0, Math.PI * 1.08, Math.PI * 1.92); c.stroke();   // upper lid line
+    if (o.lash) { c.lineWidth = 2.4; const sd = cx < 50 ? -1 : 1; c.beginPath(); c.moveTo(cx + sd * (rx + 0.8), cy - 3); c.lineTo(cx + sd * (rx + 5), cy - 7); c.stroke(); c.beginPath(); c.moveTo(cx + sd * (rx - 1), cy - ry + 1); c.lineTo(cx + sd * (rx + 2.5), cy - ry - 3); c.stroke(); }
   };
   const mouthOpen = (cx: number, cy: number, rx: number, ry: number, tongue = true) => {
     c.fillStyle = '#4a0d0f'; c.strokeStyle = '#16100e'; c.lineWidth = 2.4; c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, 7); c.fill(); c.stroke();
-    if (tongue) { c.fillStyle = '#a8484a'; c.beginPath(); c.ellipse(cx, cy + ry * 0.45, rx * 0.62, ry * 0.4, 0, 0, 7); c.fill(); }
+    c.fillStyle = '#f4efe6'; c.beginPath(); c.ellipse(cx, cy - ry * 0.55, rx * 0.78, ry * 0.32, 0, 0, Math.PI); c.fill();               // upper teeth
+    if (tongue) { c.fillStyle = '#b04e50'; c.beginPath(); c.ellipse(cx, cy + ry * 0.5, rx * 0.6, ry * 0.38, 0, 0, 7); c.fill(); }
+    if (o.lip) { c.strokeStyle = o.lip; c.lineWidth = 2.2; c.beginPath(); c.ellipse(cx, cy, rx + 0.8, ry + 0.8, 0, 0, 7); c.stroke(); }
   };
+  const smile = (w: number, up: number, thick = 3.4) => { c.strokeStyle = o.lip ?? '#16100e'; c.lineWidth = thick; c.beginPath(); c.moveTo(50 - w, 76); c.quadraticCurveTo(50, 76 + up, 50 + w, 76); c.stroke(); };
+  const nose = () => { c.strokeStyle = 'rgba(60,30,20,0.35)'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(48, 60); c.quadraticCurveTo(50, 66, 54, 64); c.stroke(); };
+  nose();
   if (e === 'fear') {
-    brow(14, 38, 38, 29); brow(86, 38, 62, 29);
-    [27, 73].forEach((x) => { c.fillStyle = '#fff'; c.strokeStyle = '#0d0a0a'; c.lineWidth = 2.6; c.beginPath(); c.arc(x, 48, 13, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#0d0a0a'; c.beginPath(); c.arc(x + (x < 50 ? 1.5 : -1.5), 49, 5.2, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(x + (x < 50 ? 3 : 0), 46.5, 1.8, 0, 7); c.fill(); });
-    mouthOpen(50, 79, 8, 11);
+    brow(14, 36, 38, 27); brow(86, 36, 62, 27); eye(27, 48, 9.5, 13.5); eye(73, 48, 9.5, 13.5); mouthOpen(50, 79, 8, 11);
+  } else if (e === 'shock') {
+    brow(14, 33, 38, 31); brow(86, 33, 62, 31); eye(27, 49, 10, 14); eye(73, 49, 10, 14); mouthOpen(50, 80, 6, 9, false);
+  } else if (e === 'angry') {
+    brow(14, 30, 39, 41); brow(86, 30, 61, 41); eye(27, 53, 8.5, 10, 3); eye(73, 53, 8.5, 10, 3); c.strokeStyle = '#16100e'; c.lineWidth = 3.4; c.beginPath(); c.moveTo(38, 82); c.quadraticCurveTo(50, 74, 62, 82); c.stroke();
   } else if (e === 'creepy') {
     brow(14, 32, 38, 39); brow(86, 32, 62, 39); eye(27, 52, 9.5, 13, 6); eye(73, 52, 9.5, 13, 6);
     c.fillStyle = '#f4efe6'; c.strokeStyle = '#16100e'; c.lineWidth = 2.8; c.beginPath(); c.moveTo(12, 66); c.quadraticCurveTo(50, 104, 88, 66); c.quadraticCurveTo(50, 84, 12, 66); c.closePath(); c.fill(); c.stroke();
     c.lineWidth = 1.4; [24, 34, 44, 56, 66, 76].forEach((x) => { c.beginPath(); c.moveTo(x, 73 + (x < 50 ? (x - 24) * 0.25 : (76 - x) * 0.25)); c.lineTo(x, 80 + Math.sin(((x - 12) / 76) * Math.PI) * 6); c.stroke(); });
   } else if (e === 'worry') {
-    brow(15, 40, 38, 31); brow(85, 40, 62, 31); eye(27, 52); eye(73, 52);
-    c.strokeStyle = '#16100e'; c.lineWidth = 3.2; c.beginPath(); c.moveTo(38, 80); c.quadraticCurveTo(50, 72, 62, 80); c.stroke();
+    brow(15, 40, 38, 31); brow(85, 40, 62, 31); eye(27, 52); eye(73, 52); c.strokeStyle = '#16100e'; c.lineWidth = 3.2; c.beginPath(); c.moveTo(38, 80); c.quadraticCurveTo(50, 72, 62, 80); c.stroke();
+  } else if (e === 'smile') {
+    brow(15, 35, 37, 32); brow(85, 35, 63, 32); eye(27, 50, 8.5, 10.5); eye(73, 50, 8.5, 10.5); mouthOpen(50, 77, 12, 7.5, false);
+    c.strokeStyle = 'rgba(60,30,20,0.3)'; c.lineWidth = 2; c.beginPath(); c.moveTo(34, 72); c.quadraticCurveTo(36, 78, 38, 82); c.moveTo(66, 72); c.quadraticCurveTo(64, 78, 62, 82); c.stroke();
+  } else if (e === 'smirk') {
+    brow(15, 36, 37, 34); brow(85, 31, 63, 35); eye(27, 51, 8.5, 10.5, 1.5, 1.5); eye(73, 50, 8.5, 11, 0, 1.5);
+    c.strokeStyle = o.lip ?? '#16100e'; c.lineWidth = 3.4; c.beginPath(); c.moveTo(40, 79); c.quadraticCurveTo(54, 78, 64, 72); c.stroke();
   } else {
     brow(15, 36, 37, 34); brow(85, 36, 63, 34); eye(27, 50); eye(73, 50);
-    if (e === 'talkA') mouthOpen(50, 78, 11, 9); else if (e === 'talkB') mouthOpen(50, 77, 9, 4.2, false);
-    else { c.strokeStyle = '#16100e'; c.lineWidth = 3.2; c.beginPath(); c.moveTo(40, 77); c.quadraticCurveTo(50, 73, 60, 77); c.stroke(); }
+    if (e === 'talkA') mouthOpen(50, 78, 11, 9); else if (e === 'talkB') mouthOpen(50, 77, 9, 4.2, false); else smile(10, -4);
   }
 }, undefined);
 

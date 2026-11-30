@@ -35,8 +35,8 @@ export const Crowd3D: React.FC<{ cfg: CrowdCfg; doors: [number, number][]; frame
       if (camPos && Math.hypot(p.x - camPos[0], p.z - camPos[2]) < 5.0) vis = false;                    // never block the camera
       if (avoid.some((a) => Math.hypot(p.x - a[0], p.z - a[1]) < 2.6)) vis = false;                      // never clip into the hero
       let aL = 0.1, aR = -0.1, lL = 0, lR = 0, bob = 0, lean = 0, crouch = 0;
-      if (p.anim === 'walk') { const s = Math.sin(tt * 6.2) * 0.62; aL = -s * 0.9; aR = s * 0.9; lL = s; lR = -s; bob = Math.abs(Math.cos(tt * 6.2)) * 0.08; }
-      else if (p.anim === 'run') { const s = Math.sin(tt * 11) * 1.0; aL = -s * 0.9; aR = s * 0.9; lL = s; lR = -s; bob = Math.abs(Math.cos(tt * 11)) * 0.16; lean = -0.2; }
+      if (p.anim === 'walk') { const w = Math.min(9, Math.max(3.2, 1.366 * n.speed / n.scale)); const k = Math.min(1, (2 * Math.PI * n.speed) / (w * 4.6 * n.scale)); const s = Math.sin(tt * w) * 0.62 * k; aL = -s * 0.9; aR = s * 0.9; lL = s; lR = -s; bob = Math.abs(Math.cos(tt * w)) * 0.08 * k; }
+      else if (p.anim === 'run') { const w = Math.min(13, Math.max(8, 0.94 * n.speed / n.scale)); const k = Math.min(1, (2 * Math.PI * n.speed) / (w * 6.7 * n.scale)); const s = Math.sin(tt * w) * 1.0 * k; aL = -s * 0.9; aR = s * 0.9; lL = s; lR = -s; bob = Math.abs(Math.cos(tt * w)) * 0.16 * k; lean = -0.2; }
       else if (p.anim === 'cower') { aL = -2.5; aR = -2.5; lean = 0.18; crouch = 0.35; }
       else if (p.anim === 'wave') { aL = 0.1; aR = -1.3 + Math.sin(tt * 7) * 0.4; }
       else if (p.anim === 'talk') { aL = -0.5 + Math.sin(tt * 3) * 0.2; aR = -0.6 + Math.sin(tt * 2.4) * 0.2; }

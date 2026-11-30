@@ -51,10 +51,11 @@ const Scene: React.FC<{ shot: ShotSpec; frame: number; town: string; crowd?: Cro
   const focusW = W([fx, fy, fz]); const pos: V3 = [focusW[0] + Math.sin(ang) * d + sh, focusW[1] + h + sh2, focusW[2] + Math.cos(ang) * d];
   const act = (a: ActorSpec, i: number) => {
     const p0 = W([a.x, a.y ?? 0, a.z]); const p1 = a.to ? W([a.to[0], a.y ?? 0, a.to[1]]) : p0;
-    const px = lerp(p0[0], p1[0], a.to ? e : 0), pz = lerp(p0[2], p1[2], a.to ? e : 0);
+    const px = lerp(p0[0], p1[0], a.to ? u : 0), pz = lerp(p0[2], p1[2], a.to ? u : 0);
+    const dist = Math.hypot(p1[0] - p0[0], p1[2] - p0[2]), spd = a.to ? dist / Math.max(0.1, (shot.to - shot.from) / 30) : 0;
     const rot = a.to ? Math.atan2(p1[0] - p0[0], p1[2] - p0[2]) : a.r ?? 0;
     const ex: Expr = a.talk ? (['talkA', 'talkB', 'neutral', 'talkB'][Math.floor(frame / 4) % 4] as Expr) : a.e ?? 'neutral';
-    return <Avatar3D key={i} outfit={a.o} position={[px, p0[1], pz]} rotationY={rot} scale={a.s ?? 1} expr={ex} anim={a.a ?? (a.to ? 'walk' : 'idle')} t={t + i} headYaw={a.look ?? 0} />;
+    return <Avatar3D key={i} outfit={a.o} position={[px, p0[1], pz]} rotationY={rot} scale={a.s ?? 1} expr={ex} anim={a.a ?? (a.to ? (spd > 6 ? 'run' : 'walk') : a.talk ? 'talk' : 'idle')} t={t + i} headYaw={a.look ?? 0} speed={a.to ? spd : undefined} talking={!!a.talk} />;
   };
   const mon = shot.monster, busS = shot.bus;
   const mp0 = mon ? W([mon.x, 0, mon.z]) : null, mp1 = mon?.to ? W([mon.to[0], 0, mon.to[1]]) : mp0;
