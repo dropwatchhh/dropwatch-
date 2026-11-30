@@ -1,11 +1,12 @@
-N| Fireflies don't send coordinates. These did.
-R| Gatorlight Bayou, after dark. Nova guides tourists by boat, and tonight the lights above the water spelled numbers.
-N| Rico, you are the ranger. I pinned them on the map. They count down to dawn.
-R| Mission one. Find the missing researcher, Doctor Okafor, before the water rises. Nova took the boat. I took the map.
-N| We crossed the cypress channel and found the stilt chapel. Inside, a lamp wired to a battery. Someone had built the fireflies.
-R| Then the warden, Pike, told us to turn back. He called the swamp unsafe. He wanted it closed, and sold.
-N| The coordinates led to a hidden pump house. Rico forced the door. Okafor was inside, hurt but alive, beside a broken boat.
-R| Here is the twist. The lights were her rescue beacons. And Pike had been draining the farms next door through that pump, to bury the evidence.
-N| At dawn, Pike opened the floodgate to wash it all away. I steered through the rising current.
-R| I turned the wheel by hand. The gate held.
-N| Okafor's notes exposed Pike. The bayou was protected, and the fireflies went back to blinking like fireflies.
+N| Fireflies spelled coordinates. Who sent them?
+R| Gatorlight Bayou, after dark. Nova guides boats here, and tonight the lights over the water counted down to dawn.
+N| Mission one. Find Doctor Okafor, the missing researcher, before the water rises.
+R| The cypress channel leads to a stilt chapel. A lamp wired to a battery. Someone built these fireflies.
+N| Then Warden Pike steps onto the dock. Turn back, he says. He wants the swamp closed and sold.
+R| The coordinates end at his pump house. Okafor is inside, hurt but alive.
+N| The lights were her rescue beacons. And Pike has been draining the farms next door through that pump.
+R| At dawn, Pike opens the floodgate to wash away the proof.
+N| I steer through the rising current.
+R| I turn the wheel by hand. The gate holds.
+N| Okafor's notes expose Pike. The bayou is protected, and the fireflies go back to blinking.
+R| But the chapel lamp has a teal wing carved in its base. Someone taught her those signals. The Mapmaker again.

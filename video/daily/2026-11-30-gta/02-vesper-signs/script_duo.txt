@@ -1,11 +1,12 @@
-N| Eleven signs spelled names. Hers first.
-R| Neon Vesper, midnight. Nova delivered packages all night, and then the signs began to flicker.
-N| I marked every sign on our map. Eleven names, and a hidden pattern. They were following a list. Rico, you fix these signs. Could someone hack them?
-R| No hacker. The wiring is too old. Mission one, take the control board to my shop. Mission two, trace the cable under the arcade.
-N| The cable led to the master sign on the clock tower. And Voss, the new owner, was waiting. He said the list had to be shut down by midnight, or the whole grid would overload.
-R| I found the old painter's notebook. Every name was someone who kept the city lit, and was never thanked.
-N| Here is the twist. The list was a memorial program. Selling the shop had started it, and Voss had cut the wrong cable and made it unstoppable.
-R| Ten minutes to midnight, we climbed the tower. Nova held the cable.
-N| Rico rerouted the power. Voss finally helped.
-R| The last sign lit up slowly. Thank you for keeping the light on.
-N| The city glowed till morning, and the shop stayed open.
+N| Eleven signs lit up. Hers came first.
+R| Neon Vesper, midnight. Nova delivers packages all night, and her name just flickered over the arcade.
+N| Then the pharmacy. Then the bus stop. Eleven names, Rico. I pinned every sign on the map.
+R| I fix these signs for a living. No hacker did this. Mission one, get the control board to my shop.
+N| Every cable leads to the clock tower, and Voss, the new owner, is waiting. Shut the list down by midnight, he says, or the grid overloads.
+R| Nova, the old painter's notebook. Every name is someone who kept this city lit and was never thanked.
+N| It is a memorial program. Selling the shop started it, and Voss cut the wrong cable, so nobody can stop it.
+R| Ten minutes to midnight. Up the tower.
+N| I hold the cable. You reroute the power. Voss, help us.
+R| He helps. The last sign lights up slowly. Thank you for keeping the light on.
+N| The city glows till morning, and the shop stays open.
+R| But the painter signed that last sign. A teal wing, like the lids in Saltgrass. Who is the Mapmaker?

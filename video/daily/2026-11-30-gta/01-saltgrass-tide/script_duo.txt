@@ -1,12 +1,13 @@
-N| Nine hatches. One hour. No ocean.
-R| Noon on Saltgrass Key, and the whole ocean just left. A mile of wet sand, boats lying on their sides.
-N| I pinned it on our map the second I saw it. A rusted hatch in the seabed, painted with a number. Then eight more, in one curved line.
-R| Mission one. Find the key to the old lighthouse. Nova, your dad's whistle codes. Do you remember them?
-N| One long, two short. That matches hatch number one. Rico, it is a puzzle, and my father built it.
-R| Then Calder, the harbormaster, blocked the stairs. He said the sea had to stay gone, and he would not say why.
-N| Sunset was one hour away. The clock tower rang, and I understood. The sea was stored behind a gate. At sunset it would crash back over the whole boardwalk crowd.
-R| Here is the twist. Her father built that gate, with a timer. Calder was not draining the sea. He was trying to stop what he thought was sabotage.
-N| So we ran the lighthouse stairs together. I whistled the crowd off the sand.
-R| I opened the hatches in order, one to nine.
-N| The sea came home slowly, like it had never left. Calder apologized, and I took my father's keys.
-R| Mystery solved. Saltgrass Key had a new keeper of the tide.
+N| Nine hatches opened. The ocean vanished.
+R| Saltgrass Key, noon. A mile of wet sand, and boats lying on their sides.
+N| Look at the lids. Each one has a number and a small teal wing. I have seen that wing on my father's old charts.
+R| Mission one. The lighthouse key. But Calder, the harbormaster, is blocking the stairs.
+N| He says the sea has to stay gone. Rico, the clock tower just rang, and the sand is full of tourists. Sunset is one hour away.
+N| Because he is not draining the sea. My father's timer is. Calder has been trying to stop it all week.
+R| So the sea is stored behind that gate, and at sunset it comes back all at once.
+N| One long, two short. My father's whistle code. That is the order for the hatches.
+R| I run the lighthouse stairs. You clear the beach.
+N| Everyone off the sand! Now!
+R| Hatch one. Two. Three. All the way to nine.
+N| The sea comes home slowly, like it never left. Calder shakes my hand.
+R| But look at the last lid. A map with four teal wings. Saltgrass is only one of them.

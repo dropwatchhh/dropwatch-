@@ -18,7 +18,7 @@ def role(i, n, line):
     if re.search(r'\b(said|whispered|says|whisper)\b', line, re.I): return 'dialogue'
     if ACTION.search(line): return 'action'
     return 'normal'
-SPEED = {'hook': 1.12, 'ending': 0.90, 'rules': 0.93, 'dialogue': 0.93, 'action': 1.05, 'normal': 1.0}
+SPEED = {'hook': 1.22, 'ending': 0.90, 'rules': 0.93, 'dialogue': 0.93, 'action': 1.05, 'normal': 1.0}
 GAP = {'.': 0.30, '?': 0.40, '!': 0.30}
 VOICES = {'N': 'af_heart', 'R': 'am_adam'}
 def main(src, out, voice='duo', base=1.0):
@@ -42,7 +42,7 @@ def main(src, out, voice='duo', base=1.0):
             if len(nz): a = a[: min(len(a), nz[-1] + int(0.05 * SR))]      # trim Kokoro's trailing silence; gaps below are then exact
             for w, st, en in ws: words.append({'text': w, 'start': round(t + st, 3), 'end': round(t + en, 3), 'line': i})
             audio.append(a); t += len(a) / SR
-            gap = GAP.get(s[-1], 0.2) + (0.10 if rl == 'rules' else 0) + (0.10 if rl == 'ending' else 0)
+            gap = (0.12 if rl == 'hook' else GAP.get(s[-1], 0.2)) + (0.10 if rl == 'rules' else 0) + (0.10 if rl == 'ending' else 0)
             if j == len(ss) - 1: gap += 0.45 if rl == 'hook' else 0.12
             audio.append(np.zeros(int(gap * SR), dtype=np.float32)); t += gap
         lout.append({'i': i, 'who': who[i], 'text': line, 'start': round(start, 3), 'end': round(t - 0.2, 3), 'role': rl})

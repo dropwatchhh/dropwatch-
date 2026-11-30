@@ -1,11 +1,14 @@
-N| Tomorrow at six, the bridge falls. Radio said.
-R| Pelican Hollow. I run the little town station, and Nova is our reporter. Every night, one old broadcast crackles through the static, and every night, it comes true.
-N| Tonight that old broadcast said the harbor bridge closes forever. I pinned the tower on our map. The signal came from the hill.
-R| Mission one, trace the signal. Mission two, find the tape reels in the school basement. Dust, wires, and one reel marked nineteen eighty seven.
-N| Haskell, the station owner, laughed. He said bridges do not fall because of an old tape.
-R| Here is the twist. The tape was not the future. It was the past. The day the bridge almost failed, played on a loop.
-N| And the same bolt was still loose. The voice reading the news was my grandmother.
-R| At five forty, I held the broadcast and cleared the bridge.
-N| I climbed the cables with her old wrench, and tightened the bolt.
-R| The bridge held. Haskell shook her hand.
-N| The next headline read: Nothing happened. And that was the best news in years.
+N| Radio says: bridge falls at six.
+R| Pelican Hollow. I run the little town station, and every night one old broadcast crackles through the static.
+N| Every broadcast so far came true. I pinned the signal on the map. It comes from the hill.
+R| Mission one, the tower. Mission two, the school basement. One reel is marked nineteen eighty seven.
+N| Haskell, the station owner, laughs. Bridges do not fall because of an old tape.
+R| Nova, listen to the voice reading the news.
+N| That is my grandmother. And this is not the future. It is the day the bridge almost failed, playing on a loop.
+R| And the same bolt is still loose. It is five forty.
+N| Rico, hold the broadcast and clear the bridge.
+R| Everyone off the bridge! Now!
+N| I climb the cables with her old wrench, and I tighten the bolt.
+R| The bridge holds. Haskell shakes your hand.
+N| The next headline reads: Nothing happened.
+R| But the reel has a teal wing on its label. Four towns, one mark. Who is the Mapmaker?

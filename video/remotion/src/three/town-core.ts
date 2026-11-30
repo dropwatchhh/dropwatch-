@@ -298,6 +298,13 @@ export function buildTown(cfg: TownCfg) {
   } else if (L === 'ring') {
     for (let k = 0; k < 3; k++) { const a = Math.PI + (k * 2 * Math.PI) / 3; arm(B, [Math.sin(a) * 34, Math.cos(a) * 34], a + Math.PI, 260, cfg, rnd, { start: 66, shopRate: cfg.shops }); }
     disc(B, 0, 0, 34, cfg.pave, 0.3, 0.6); disc(B, 0, 0, 10, '#3a2a34', 0.9, 1.4); landmark(B, cfg, [0, 0, 0]);
+    for (let k = 0; k < 3; k++) {                                                    // every street ends in a plaza with a fountain, gazebo and a ring of houses
+      const a0 = Math.PI + (k * 2 * Math.PI) / 3, ex = Math.sin(a0) * 304, ez = Math.cos(a0) * 304;
+      disc(B, ex, ez, 40, cfg.pave, 0.3, 0.6); disc(B, ex, ez, 9, '#7a6a5e', 0.9, 1.1); disc(B, ex, ez, 7.4, '#58b8e0', 1.2, 0.2); B.add([ex, 4, ez], [1.2, 8, 1.2], '#e8e0d0'); B.add([ex, 8.4, ez], [4, 1, 4], '#58b8e0', 'glass');
+      for (const [gx, gz] of [[-14, -14], [14, -14], [-14, 14], [14, 14]]) B.add([ex + gx, 5, ez + gz], [0.9, 10, 0.9], cfg.trim); B.add([ex, 10.6, ez], [32, 0.8, 32], cfg.roof); B.add([ex, 11.8, ez], [22, 1.6, 22], cfg.roof);
+      for (let i = 0; i < 14; i++) { const ang = (i / 14) * Math.PI * 2; let d = Math.abs(((ang - (a0 + Math.PI) + Math.PI * 3) % (Math.PI * 2)) - Math.PI); if (d < 0.32) continue; house(B, { x: ex + Math.sin(ang) * 58, z: ez + Math.cos(ang) * 58, yaw: ang + Math.PI }, { w: 16, h: 17 + (i % 3) * 4, d: 24, kind: i % 2 ? 'porch' : 'flat', wall: cfg.walls[(i + k) % cfg.walls.length], cfg, rnd, lit: 0.5, fence: true }); }
+      if (cfg.palms) for (let i = 0; i < 8; i++) { const ang = (i / 8) * Math.PI * 2 + 0.2; palm(B, ex + Math.sin(ang) * 26, ez + Math.cos(ang) * 26, 18 + (i % 3) * 3, rnd); }
+    }
     for (let k = 0; k < 3; k++) { const mid = Math.PI + (k * 2 * Math.PI) / 3 + Math.PI / 3; for (const rad of [78, 112, 150, 190, 232, 276]) for (let j = -1; j <= 1; j++) { const a = mid + j * (0.34 - rad * 0.0008); const x = Math.sin(a) * rad, z = Math.cos(a) * rad; house(B, { x, z, yaw: a + Math.PI }, { w: 16, h: 17 + ((k + j + rad) % 3) * 4, d: 24, kind: (j + k) % 2 ? 'porch' : 'flat', wall: cfg.walls[(k + j + 5) % cfg.walls.length], cfg, rnd, lit: 0.4, fence: true }); } }
   } else {
     arm(B, [0, 20], 0, 180, cfg, rnd, o);
