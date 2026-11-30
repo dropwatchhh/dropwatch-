@@ -1,0 +1,97 @@
+[
+ {
+  "name": "01-lantern-row-dimmers",
+  "file": "01-lantern-row-dimmers_DRAFT.mp4",
+  "qc": {
+   "duration": 81.3,
+   "resolution": "1080x1920",
+   "fps": "30/1",
+   "size_mb": 12.8,
+   "lufs": -15.8,
+   "peak_db": -3.3,
+   "caption_samples": "14/14",
+   "shots": 25,
+   "longest_shot": 4.4,
+   "hook_seconds": 2.6
+  },
+  "fails": [],
+  "draft": true,
+  "real_pct": 0
+ },
+ {
+  "name": "02-aisle-thirteen",
+  "file": "02-aisle-thirteen_DRAFT.mp4",
+  "qc": {
+   "duration": 90.1,
+   "resolution": "1080x1920",
+   "fps": "30/1",
+   "size_mb": 12.8,
+   "lufs": -15.8,
+   "peak_db": -3.0,
+   "caption_samples": "14/14",
+   "shots": 28,
+   "longest_shot": 4.2,
+   "hook_seconds": 4.2
+  },
+  "fails": [],
+  "draft": true,
+  "real_pct": 0
+ },
+ {
+  "name": "03-blackwood-roll-call",
+  "file": "03-blackwood-roll-call_DRAFT.mp4",
+  "qc": {
+   "duration": 100.1,
+   "resolution": "1080x1920",
+   "fps": "30/1",
+   "size_mb": 12.9,
+   "lufs": -15.8,
+   "peak_db": -3.5,
+   "caption_samples": "14/14",
+   "shots": 33,
+   "longest_shot": 4.4,
+   "hook_seconds": 4.2
+  },
+  "fails": [],
+  "draft": true,
+  "real_pct": 0
+ },
+ {
+  "name": "04-stairwell-flight-forty-one",
+  "file": "04-stairwell-flight-forty-one_DRAFT.mp4",
+  "qc": {
+   "duration": 76.3,
+   "resolution": "1080x1920",
+   "fps": "30/1",
+   "size_mb": 12.8,
+   "lufs": -15.8,
+   "peak_db": -3.4,
+   "caption_samples": "14/14",
+   "shots": 24,
+   "longest_shot": 4.3,
+   "hook_seconds": 3.3
+  },
+  "fails": [],
+  "draft": true,
+  "real_pct": 0
+ },
+ {
+  "name": "05-ice-cream-truck-owes",
+  "file": "05-ice-cream-truck-owes_DRAFT.mp4",
+  "qc": {
+   "duration": 87.1,
+   "resolution": "1080x1920",
+   "fps": "30/1",
+   "size_mb": 12.8,
+   "lufs": -15.8,
+   "peak_db": -3.2,
+   "caption_samples": "14/14",
+   "shots": 28,
+   "longest_shot": 4.4,
+   "hook_seconds": 3.2
+  },
+  "fails": [],
+  "draft": true,
+  "real_pct": 0
+ }
+]
