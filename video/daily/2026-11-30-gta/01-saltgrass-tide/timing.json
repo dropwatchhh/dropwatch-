@@ -1,0 +1,1431 @@
+{
+ "duration": 80.901,
+ "voice": "duo",
+ "speed": 1.0,
+ "lines": [
+  {
+   "i": 0,
+   "who": "N",
+   "text": "The tide never came back.",
+   "start": 0.0,
+   "end": 2.375,
+   "role": "hook"
+  },
+  {
+   "i": 1,
+   "who": "R",
+   "text": "Noon on Saltgrass Key, and the whole ocean just left. A mile of wet sand, boats lying on their sides.",
+   "start": 2.575,
+   "end": 9.421,
+   "role": "normal"
+  },
+  {
+   "i": 2,
+   "who": "N",
+   "text": "I pinned it on our map the second I saw it. A rusted hatch in the seabed, painted with a number. Then eight more, in one curved line.",
+   "start": 9.621,
+   "end": 18.219,
+   "role": "normal"
+  },
+  {
+   "i": 3,
+   "who": "R",
+   "text": "Mission one. Find the key to the old lighthouse. Nova, your dad's whistle codes. Do you remember them?",
+   "start": 18.419,
+   "end": 26.253,
+   "role": "normal"
+  },
+  {
+   "i": 4,
+   "who": "N",
+   "text": "One long, two short. That matches hatch number one. Rico, it is a puzzle, and my father built it.",
+   "start": 26.453,
+   "end": 33.529,
+   "role": "normal"
+  },
+  {
+   "i": 5,
+   "who": "R",
+   "text": "Then Calder, the harbormaster, blocked the stairs. He said the sea had to stay gone, and he would not say why.",
+   "start": 33.729,
+   "end": 40.545,
+   "role": "dialogue"
+  },
+  {
+   "i": 6,
+   "who": "N",
+   "text": "Sunset was one hour away. The clock tower rang, and I understood. The sea was stored behind a gate. At sunset it would crash back over the whole boardwalk crowd.",
+   "start": 40.745,
+   "end": 51.119,
+   "role": "normal"
+  },
+  {
+   "i": 7,
+   "who": "R",
+   "text": "Here is the twist. Her father built that gate, with a timer. Calder was not draining the sea. He was trying to stop what he thought was sabotage.",
+   "start": 51.319,
+   "end": 60.586,
+   "role": "normal"
+  },
+  {
+   "i": 8,
+   "who": "N",
+   "text": "So we ran the lighthouse stairs together. I whistled the crowd off the sand.",
+   "start": 60.786,
+   "end": 65.215,
+   "role": "action"
+  },
+  {
+   "i": 9,
+   "who": "R",
+   "text": "I opened the hatches in order, one to nine.",
+   "start": 65.415,
+   "end": 68.303,
+   "role": "normal"
+  },
+  {
+   "i": 10,
+   "who": "N",
+   "text": "The sea came home slowly, like it had never left. Calder apologized, and I took my father's keys.",
+   "start": 68.503,
+   "end": 75.648,
+   "role": "ending"
+  },
+  {
+   "i": 11,
+   "who": "R",
+   "text": "Mystery solved. Saltgrass Key had a new keeper of the tide.",
+   "start": 75.848,
+   "end": 80.701,
+   "role": "ending"
+  }
+ ],
+ "words": [
+  {
+   "text": "The",
+   "start": 0.3,
+   "end": 0.412,
+   "line": 0
+  },
+  {
+   "text": "tide",
+   "start": 0.412,
+   "end": 0.825,
+   "line": 0
+  },
+  {
+   "text": "never",
+   "start": 0.825,
+   "end": 1.1,
+   "line": 0
+  },
+  {
+   "text": "came",
+   "start": 1.1,
+   "end": 1.375,
+   "line": 0
+  },
+  {
+   "text": "back",
+   "start": 1.375,
+   "end": 2.0,
+   "line": 0
+  },
+  {
+   "text": "Noon",
+   "start": 2.85,
+   "end": 3.037,
+   "line": 1
+  },
+  {
+   "text": "on",
+   "start": 3.037,
+   "end": 3.2,
+   "line": 1
+  },
+  {
+   "text": "Saltgrass",
+   "start": 3.2,
+   "end": 3.737,
+   "line": 1
+  },
+  {
+   "text": "Key",
+   "start": 3.737,
+   "end": 4.175,
+   "line": 1
+  },
+  {
+   "text": "and",
+   "start": 4.3,
+   "end": 4.412,
+   "line": 1
+  },
+  {
+   "text": "the",
+   "start": 4.412,
+   "end": 4.5,
+   "line": 1
+  },
+  {
+   "text": "whole",
+   "start": 4.5,
+   "end": 4.725,
+   "line": 1
+  },
+  {
+   "text": "ocean",
+   "start": 4.725,
+   "end": 5.1,
+   "line": 1
+  },
+  {
+   "text": "just",
+   "start": 5.1,
+   "end": 5.362,
+   "line": 1
+  },
+  {
+   "text": "left",
+   "start": 5.362,
+   "end": 6.1,
+   "line": 1
+  },
+  {
+   "text": "A",
+   "start": 6.373,
+   "end": 6.448,
+   "line": 1
+  },
+  {
+   "text": "mile",
+   "start": 6.448,
+   "end": 6.735,
+   "line": 1
+  },
+  {
+   "text": "of",
+   "start": 6.735,
+   "end": 6.823,
+   "line": 1
+  },
+  {
+   "text": "wet",
+   "start": 6.823,
+   "end": 7.06,
+   "line": 1
+  },
+  {
+   "text": "sand",
+   "start": 7.06,
+   "end": 7.598,
+   "line": 1
+  },
+  {
+   "text": "boats",
+   "start": 7.698,
+   "end": 8.023,
+   "line": 1
+  },
+  {
+   "text": "lying",
+   "start": 8.023,
+   "end": 8.335,
+   "line": 1
+  },
+  {
+   "text": "on",
+   "start": 8.335,
+   "end": 8.435,
+   "line": 1
+  },
+  {
+   "text": "their",
+   "start": 8.435,
+   "end": 8.61,
+   "line": 1
+  },
+  {
+   "text": "sides",
+   "start": 8.61,
+   "end": 9.498,
+   "line": 1
+  },
+  {
+   "text": "I",
+   "start": 9.896,
+   "end": 10.059,
+   "line": 2
+  },
+  {
+   "text": "pinned",
+   "start": 10.059,
+   "end": 10.334,
+   "line": 2
+  },
+  {
+   "text": "it",
+   "start": 10.334,
+   "end": 10.409,
+   "line": 2
+  },
+  {
+   "text": "on",
+   "start": 10.409,
+   "end": 10.509,
+   "line": 2
+  },
+  {
+   "text": "our",
+   "start": 10.509,
+   "end": 10.646,
+   "line": 2
+  },
+  {
+   "text": "map",
+   "start": 10.646,
+   "end": 11.021,
+   "line": 2
+  },
+  {
+   "text": "the",
+   "start": 11.021,
+   "end": 11.159,
+   "line": 2
+  },
+  {
+   "text": "second",
+   "start": 11.159,
+   "end": 11.484,
+   "line": 2
+  },
+  {
+   "text": "I",
+   "start": 11.484,
+   "end": 11.634,
+   "line": 2
+  },
+  {
+   "text": "saw",
+   "start": 11.634,
+   "end": 11.871,
+   "line": 2
+  },
+  {
+   "text": "it",
+   "start": 11.871,
+   "end": 12.271,
+   "line": 2
+  },
+  {
+   "text": "A",
+   "start": 12.678,
+   "end": 12.765,
+   "line": 2
+  },
+  {
+   "text": "rusted",
+   "start": 12.765,
+   "end": 13.203,
+   "line": 2
+  },
+  {
+   "text": "hatch",
+   "start": 13.203,
+   "end": 13.515,
+   "line": 2
+  },
+  {
+   "text": "in",
+   "start": 13.515,
+   "end": 13.59,
+   "line": 2
+  },
+  {
+   "text": "the",
+   "start": 13.59,
+   "end": 13.678,
+   "line": 2
+  },
+  {
+   "text": "seabed",
+   "start": 13.678,
+   "end": 14.303,
+   "line": 2
+  },
+  {
+   "text": "painted",
+   "start": 14.428,
+   "end": 14.79,
+   "line": 2
+  },
+  {
+   "text": "with",
+   "start": 14.79,
+   "end": 14.915,
+   "line": 2
+  },
+  {
+   "text": "a",
+   "start": 14.915,
+   "end": 14.978,
+   "line": 2
+  },
+  {
+   "text": "number",
+   "start": 14.978,
+   "end": 15.628,
+   "line": 2
+  },
+  {
+   "text": "Then",
+   "start": 16.02,
+   "end": 16.145,
+   "line": 2
+  },
+  {
+   "text": "eight",
+   "start": 16.145,
+   "end": 16.32,
+   "line": 2
+  },
+  {
+   "text": "more",
+   "start": 16.32,
+   "end": 16.695,
+   "line": 2
+  },
+  {
+   "text": "in",
+   "start": 16.795,
+   "end": 16.945,
+   "line": 2
+  },
+  {
+   "text": "one",
+   "start": 16.945,
+   "end": 17.195,
+   "line": 2
+  },
+  {
+   "text": "curved",
+   "start": 17.195,
+   "end": 17.545,
+   "line": 2
+  },
+  {
+   "text": "line",
+   "start": 17.545,
+   "end": 18.17,
+   "line": 2
+  },
+  {
+   "text": "Mission",
+   "start": 18.694,
+   "end": 19.069,
+   "line": 3
+  },
+  {
+   "text": "one",
+   "start": 19.069,
+   "end": 19.744,
+   "line": 3
+  },
+  {
+   "text": "Find",
+   "start": 20.102,
+   "end": 20.314,
+   "line": 3
+  },
+  {
+   "text": "the",
+   "start": 20.314,
+   "end": 20.414,
+   "line": 3
+  },
+  {
+   "text": "key",
+   "start": 20.414,
+   "end": 20.752,
+   "line": 3
+  },
+  {
+   "text": "to",
+   "start": 20.752,
+   "end": 20.839,
+   "line": 3
+  },
+  {
+   "text": "the",
+   "start": 20.839,
+   "end": 20.977,
+   "line": 3
+  },
+  {
+   "text": "old",
+   "start": 20.977,
+   "end": 21.227,
+   "line": 3
+  },
+  {
+   "text": "lighthouse",
+   "start": 21.227,
+   "end": 22.177,
+   "line": 3
+  },
+  {
+   "text": "Nova",
+   "start": 22.463,
+   "end": 22.788,
+   "line": 3
+  },
+  {
+   "text": "your",
+   "start": 22.838,
+   "end": 22.988,
+   "line": 3
+  },
+  {
+   "text": "dad's",
+   "start": 22.988,
+   "end": 23.363,
+   "line": 3
+  },
+  {
+   "text": "whistle",
+   "start": 23.363,
+   "end": 23.663,
+   "line": 3
+  },
+  {
+   "text": "codes",
+   "start": 23.663,
+   "end": 24.488,
+   "line": 3
+  },
+  {
+   "text": "Do",
+   "start": 24.767,
+   "end": 24.954,
+   "line": 3
+  },
+  {
+   "text": "you",
+   "start": 24.954,
+   "end": 25.117,
+   "line": 3
+  },
+  {
+   "text": "remember",
+   "start": 25.117,
+   "end": 25.592,
+   "line": 3
+  },
+  {
+   "text": "them",
+   "start": 25.592,
+   "end": 26.217,
+   "line": 3
+  },
+  {
+   "text": "One",
+   "start": 26.778,
+   "end": 27.003,
+   "line": 4
+  },
+  {
+   "text": "long",
+   "start": 27.003,
+   "end": 27.303,
+   "line": 4
+  },
+  {
+   "text": "two",
+   "start": 27.353,
+   "end": 27.565,
+   "line": 4
+  },
+  {
+   "text": "short",
+   "start": 27.565,
+   "end": 28.178,
+   "line": 4
+  },
+  {
+   "text": "That",
+   "start": 28.603,
+   "end": 28.803,
+   "line": 4
+  },
+  {
+   "text": "matches",
+   "start": 28.803,
+   "end": 29.278,
+   "line": 4
+  },
+  {
+   "text": "hatch",
+   "start": 29.278,
+   "end": 29.565,
+   "line": 4
+  },
+  {
+   "text": "number",
+   "start": 29.565,
+   "end": 29.803,
+   "line": 4
+  },
+  {
+   "text": "one",
+   "start": 29.803,
+   "end": 30.353,
+   "line": 4
+  },
+  {
+   "text": "Rico",
+   "start": 30.792,
+   "end": 31.267,
+   "line": 4
+  },
+  {
+   "text": "it",
+   "start": 31.342,
+   "end": 31.442,
+   "line": 4
+  },
+  {
+   "text": "is",
+   "start": 31.442,
+   "end": 31.555,
+   "line": 4
+  },
+  {
+   "text": "a",
+   "start": 31.555,
+   "end": 31.617,
+   "line": 4
+  },
+  {
+   "text": "puzzle",
+   "start": 31.617,
+   "end": 32.142,
+   "line": 4
+  },
+  {
+   "text": "and",
+   "start": 32.217,
+   "end": 32.33,
+   "line": 4
+  },
+  {
+   "text": "my",
+   "start": 32.33,
+   "end": 32.467,
+   "line": 4
+  },
+  {
+   "text": "father",
+   "start": 32.467,
+   "end": 32.767,
+   "line": 4
+  },
+  {
+   "text": "built",
+   "start": 32.767,
+   "end": 33.067,
+   "line": 4
+  },
+  {
+   "text": "it",
+   "start": 33.067,
+   "end": 33.492,
+   "line": 4
+  },
+  {
+   "text": "Then",
+   "start": 34.004,
+   "end": 34.191,
+   "line": 5
+  },
+  {
+   "text": "Calder",
+   "start": 34.191,
+   "end": 34.629,
+   "line": 5
+  },
+  {
+   "text": "the",
+   "start": 34.666,
+   "end": 34.754,
+   "line": 5
+  },
+  {
+   "text": "harbormaster",
+   "start": 34.754,
+   "end": 35.504,
+   "line": 5
+  },
+  {
+   "text": "blocked",
+   "start": 35.579,
+   "end": 35.916,
+   "line": 5
+  },
+  {
+   "text": "the",
+   "start": 35.916,
+   "end": 36.004,
+   "line": 5
+  },
+  {
+   "text": "stairs",
+   "start": 36.004,
+   "end": 36.954,
+   "line": 5
+  },
+  {
+   "text": "He",
+   "start": 37.207,
+   "end": 37.332,
+   "line": 5
+  },
+  {
+   "text": "said",
+   "start": 37.332,
+   "end": 37.545,
+   "line": 5
+  },
+  {
+   "text": "the",
+   "start": 37.545,
+   "end": 37.645,
+   "line": 5
+  },
+  {
+   "text": "sea",
+   "start": 37.645,
+   "end": 37.857,
+   "line": 5
+  },
+  {
+   "text": "had",
+   "start": 37.857,
+   "end": 38.02,
+   "line": 5
+  },
+  {
+   "text": "to",
+   "start": 38.02,
+   "end": 38.107,
+   "line": 5
+  },
+  {
+   "text": "stay",
+   "start": 38.107,
+   "end": 38.42,
+   "line": 5
+  },
+  {
+   "text": "gone",
+   "start": 38.42,
+   "end": 39.007,
+   "line": 5
+  },
+  {
+   "text": "and",
+   "start": 39.107,
+   "end": 39.22,
+   "line": 5
+  },
+  {
+   "text": "he",
+   "start": 39.22,
+   "end": 39.295,
+   "line": 5
+  },
+  {
+   "text": "would",
+   "start": 39.295,
+   "end": 39.395,
+   "line": 5
+  },
+  {
+   "text": "not",
+   "start": 39.395,
+   "end": 39.645,
+   "line": 5
+  },
+  {
+   "text": "say",
+   "start": 39.645,
+   "end": 39.907,
+   "line": 5
+  },
+  {
+   "text": "why",
+   "start": 39.907,
+   "end": 40.682,
+   "line": 5
+  },
+  {
+   "text": "Sunset",
+   "start": 41.045,
+   "end": 41.433,
+   "line": 6
+  },
+  {
+   "text": "was",
+   "start": 41.433,
+   "end": 41.595,
+   "line": 6
+  },
+  {
+   "text": "one",
+   "start": 41.595,
+   "end": 41.795,
+   "line": 6
+  },
+  {
+   "text": "hour",
+   "start": 41.795,
+   "end": 42.045,
+   "line": 6
+  },
+  {
+   "text": "away",
+   "start": 42.045,
+   "end": 42.645,
+   "line": 6
+  },
+  {
+   "text": "The",
+   "start": 43.009,
+   "end": 43.084,
+   "line": 6
+  },
+  {
+   "text": "clock",
+   "start": 43.084,
+   "end": 43.384,
+   "line": 6
+  },
+  {
+   "text": "tower",
+   "start": 43.384,
+   "end": 43.709,
+   "line": 6
+  },
+  {
+   "text": "rang",
+   "start": 43.709,
+   "end": 44.159,
+   "line": 6
+  },
+  {
+   "text": "and",
+   "start": 44.259,
+   "end": 44.371,
+   "line": 6
+  },
+  {
+   "text": "I",
+   "start": 44.371,
+   "end": 44.471,
+   "line": 6
+  },
+  {
+   "text": "understood",
+   "start": 44.471,
+   "end": 45.259,
+   "line": 6
+  },
+  {
+   "text": "The",
+   "start": 45.654,
+   "end": 45.766,
+   "line": 6
+  },
+  {
+   "text": "sea",
+   "start": 45.766,
+   "end": 46.004,
+   "line": 6
+  },
+  {
+   "text": "was",
+   "start": 46.004,
+   "end": 46.129,
+   "line": 6
+  },
+  {
+   "text": "stored",
+   "start": 46.129,
+   "end": 46.441,
+   "line": 6
+  },
+  {
+   "text": "behind",
+   "start": 46.441,
+   "end": 46.766,
+   "line": 6
+  },
+  {
+   "text": "a",
+   "start": 46.766,
+   "end": 46.829,
+   "line": 6
+  },
+  {
+   "text": "gate",
+   "start": 46.829,
+   "end": 47.429,
+   "line": 6
+  },
+  {
+   "text": "At",
+   "start": 47.809,
+   "end": 47.997,
+   "line": 6
+  },
+  {
+   "text": "sunset",
+   "start": 47.997,
+   "end": 48.609,
+   "line": 6
+  },
+  {
+   "text": "it",
+   "start": 48.609,
+   "end": 48.697,
+   "line": 6
+  },
+  {
+   "text": "would",
+   "start": 48.697,
+   "end": 48.834,
+   "line": 6
+  },
+  {
+   "text": "crash",
+   "start": 48.834,
+   "end": 49.184,
+   "line": 6
+  },
+  {
+   "text": "back",
+   "start": 49.184,
+   "end": 49.472,
+   "line": 6
+  },
+  {
+   "text": "over",
+   "start": 49.472,
+   "end": 49.647,
+   "line": 6
+  },
+  {
+   "text": "the",
+   "start": 49.647,
+   "end": 49.734,
+   "line": 6
+  },
+  {
+   "text": "whole",
+   "start": 49.734,
+   "end": 49.984,
+   "line": 6
+  },
+  {
+   "text": "boardwalk",
+   "start": 49.984,
+   "end": 50.459,
+   "line": 6
+  },
+  {
+   "text": "crowd",
+   "start": 50.459,
+   "end": 51.084,
+   "line": 6
+  },
+  {
+   "text": "Here",
+   "start": 51.569,
+   "end": 51.844,
+   "line": 7
+  },
+  {
+   "text": "is",
+   "start": 51.844,
+   "end": 51.994,
+   "line": 7
+  },
+  {
+   "text": "the",
+   "start": 51.994,
+   "end": 52.132,
+   "line": 7
+  },
+  {
+   "text": "twist",
+   "start": 52.132,
+   "end": 52.869,
+   "line": 7
+  },
+  {
+   "text": "Her",
+   "start": 53.222,
+   "end": 53.372,
+   "line": 7
+  },
+  {
+   "text": "father",
+   "start": 53.372,
+   "end": 53.697,
+   "line": 7
+  },
+  {
+   "text": "built",
+   "start": 53.697,
+   "end": 53.947,
+   "line": 7
+  },
+  {
+   "text": "that",
+   "start": 53.947,
+   "end": 54.222,
+   "line": 7
+  },
+  {
+   "text": "gate",
+   "start": 54.222,
+   "end": 54.522,
+   "line": 7
+  },
+  {
+   "text": "with",
+   "start": 54.559,
+   "end": 54.684,
+   "line": 7
+  },
+  {
+   "text": "a",
+   "start": 54.684,
+   "end": 54.759,
+   "line": 7
+  },
+  {
+   "text": "timer",
+   "start": 54.759,
+   "end": 55.647,
+   "line": 7
+  },
+  {
+   "text": "Calder",
+   "start": 55.876,
+   "end": 56.213,
+   "line": 7
+  },
+  {
+   "text": "was",
+   "start": 56.213,
+   "end": 56.351,
+   "line": 7
+  },
+  {
+   "text": "not",
+   "start": 56.351,
+   "end": 56.576,
+   "line": 7
+  },
+  {
+   "text": "draining",
+   "start": 56.576,
+   "end": 56.963,
+   "line": 7
+  },
+  {
+   "text": "the",
+   "start": 56.963,
+   "end": 57.088,
+   "line": 7
+  },
+  {
+   "text": "sea",
+   "start": 57.088,
+   "end": 57.776,
+   "line": 7
+  },
+  {
+   "text": "He",
+   "start": 58.027,
+   "end": 58.114,
+   "line": 7
+  },
+  {
+   "text": "was",
+   "start": 58.114,
+   "end": 58.227,
+   "line": 7
+  },
+  {
+   "text": "trying",
+   "start": 58.227,
+   "end": 58.489,
+   "line": 7
+  },
+  {
+   "text": "to",
+   "start": 58.489,
+   "end": 58.577,
+   "line": 7
+  },
+  {
+   "text": "stop",
+   "start": 58.577,
+   "end": 58.914,
+   "line": 7
+  },
+  {
+   "text": "what",
+   "start": 58.914,
+   "end": 59.039,
+   "line": 7
+  },
+  {
+   "text": "he",
+   "start": 59.039,
+   "end": 59.164,
+   "line": 7
+  },
+  {
+   "text": "thought",
+   "start": 59.164,
+   "end": 59.439,
+   "line": 7
+  },
+  {
+   "text": "was",
+   "start": 59.439,
+   "end": 59.564,
+   "line": 7
+  },
+  {
+   "text": "sabotage",
+   "start": 59.564,
+   "end": 60.677,
+   "line": 7
+  },
+  {
+   "text": "So",
+   "start": 61.061,
+   "end": 61.149,
+   "line": 8
+  },
+  {
+   "text": "we",
+   "start": 61.149,
+   "end": 61.286,
+   "line": 8
+  },
+  {
+   "text": "ran",
+   "start": 61.286,
+   "end": 61.524,
+   "line": 8
+  },
+  {
+   "text": "the",
+   "start": 61.524,
+   "end": 61.611,
+   "line": 8
+  },
+  {
+   "text": "lighthouse",
+   "start": 61.611,
+   "end": 62.011,
+   "line": 8
+  },
+  {
+   "text": "stairs",
+   "start": 62.011,
+   "end": 62.361,
+   "line": 8
+  },
+  {
+   "text": "together",
+   "start": 62.361,
+   "end": 63.036,
+   "line": 8
+  },
+  {
+   "text": "I",
+   "start": 63.401,
+   "end": 63.526,
+   "line": 8
+  },
+  {
+   "text": "whistled",
+   "start": 63.526,
+   "end": 63.839,
+   "line": 8
+  },
+  {
+   "text": "the",
+   "start": 63.839,
+   "end": 63.926,
+   "line": 8
+  },
+  {
+   "text": "crowd",
+   "start": 63.926,
+   "end": 64.251,
+   "line": 8
+  },
+  {
+   "text": "off",
+   "start": 64.251,
+   "end": 64.439,
+   "line": 8
+  },
+  {
+   "text": "the",
+   "start": 64.439,
+   "end": 64.526,
+   "line": 8
+  },
+  {
+   "text": "sand",
+   "start": 64.526,
+   "end": 65.151,
+   "line": 8
+  },
+  {
+   "text": "I",
+   "start": 65.665,
+   "end": 65.815,
+   "line": 9
+  },
+  {
+   "text": "opened",
+   "start": 65.815,
+   "end": 66.078,
+   "line": 9
+  },
+  {
+   "text": "the",
+   "start": 66.078,
+   "end": 66.165,
+   "line": 9
+  },
+  {
+   "text": "hatches",
+   "start": 66.165,
+   "end": 66.59,
+   "line": 9
+  },
+  {
+   "text": "in",
+   "start": 66.59,
+   "end": 66.715,
+   "line": 9
+  },
+  {
+   "text": "order",
+   "start": 66.715,
+   "end": 67.165,
+   "line": 9
+  },
+  {
+   "text": "one",
+   "start": 67.265,
+   "end": 67.49,
+   "line": 9
+  },
+  {
+   "text": "to",
+   "start": 67.49,
+   "end": 67.615,
+   "line": 9
+  },
+  {
+   "text": "nine",
+   "start": 67.615,
+   "end": 68.415,
+   "line": 9
+  },
+  {
+   "text": "The",
+   "start": 68.803,
+   "end": 68.916,
+   "line": 10
+  },
+  {
+   "text": "sea",
+   "start": 68.916,
+   "end": 69.153,
+   "line": 10
+  },
+  {
+   "text": "came",
+   "start": 69.153,
+   "end": 69.378,
+   "line": 10
+  },
+  {
+   "text": "home",
+   "start": 69.378,
+   "end": 69.666,
+   "line": 10
+  },
+  {
+   "text": "slowly",
+   "start": 69.666,
+   "end": 70.303,
+   "line": 10
+  },
+  {
+   "text": "like",
+   "start": 70.428,
+   "end": 70.616,
+   "line": 10
+  },
+  {
+   "text": "it",
+   "start": 70.616,
+   "end": 70.691,
+   "line": 10
+  },
+  {
+   "text": "had",
+   "start": 70.691,
+   "end": 70.853,
+   "line": 10
+  },
+  {
+   "text": "never",
+   "start": 70.853,
+   "end": 71.153,
+   "line": 10
+  },
+  {
+   "text": "left",
+   "start": 71.153,
+   "end": 71.828,
+   "line": 10
+  },
+  {
+   "text": "Calder",
+   "start": 72.328,
+   "end": 72.678,
+   "line": 10
+  },
+  {
+   "text": "apologized",
+   "start": 72.678,
+   "end": 73.653,
+   "line": 10
+  },
+  {
+   "text": "and",
+   "start": 73.753,
+   "end": 73.865,
+   "line": 10
+  },
+  {
+   "text": "I",
+   "start": 73.865,
+   "end": 74.003,
+   "line": 10
+  },
+  {
+   "text": "took",
+   "start": 74.003,
+   "end": 74.19,
+   "line": 10
+  },
+  {
+   "text": "my",
+   "start": 74.19,
+   "end": 74.353,
+   "line": 10
+  },
+  {
+   "text": "father's",
+   "start": 74.353,
+   "end": 74.778,
+   "line": 10
+  },
+  {
+   "text": "keys",
+   "start": 74.778,
+   "end": 75.503,
+   "line": 10
+  },
+  {
+   "text": "Mystery",
+   "start": 76.148,
+   "end": 76.648,
+   "line": 11
+  },
+  {
+   "text": "solved",
+   "start": 76.648,
+   "end": 77.548,
+   "line": 11
+  },
+  {
+   "text": "Saltgrass",
+   "start": 78.0,
+   "end": 78.538,
+   "line": 11
+  },
+  {
+   "text": "Key",
+   "start": 78.538,
+   "end": 78.8,
+   "line": 11
+  },
+  {
+   "text": "had",
+   "start": 78.8,
+   "end": 78.963,
+   "line": 11
+  },
+  {
+   "text": "a",
+   "start": 78.963,
+   "end": 79.063,
+   "line": 11
+  },
+  {
+   "text": "new",
+   "start": 79.063,
+   "end": 79.313,
+   "line": 11
+  },
+  {
+   "text": "keeper",
+   "start": 79.313,
+   "end": 79.663,
+   "line": 11
+  },
+  {
+   "text": "of",
+   "start": 79.663,
+   "end": 79.738,
+   "line": 11
+  },
+  {
+   "text": "the",
+   "start": 79.738,
+   "end": 79.838,
+   "line": 11
+  },
+  {
+   "text": "tide",
+   "start": 79.838,
+   "end": 80.75,
+   "line": 11
+  }
+ ]
+}

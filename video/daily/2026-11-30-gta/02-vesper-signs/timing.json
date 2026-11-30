@@ -1,0 +1,1327 @@
+{
+ "duration": 77.82,
+ "voice": "duo",
+ "speed": 1.0,
+ "lines": [
+  {
+   "i": 0,
+   "who": "N",
+   "text": "Every neon sign spelled her name.",
+   "start": 0.0,
+   "end": 2.749,
+   "role": "hook"
+  },
+  {
+   "i": 1,
+   "who": "R",
+   "text": "Neon Vesper, midnight. Nova delivered packages all night, and then the signs began to flicker. Names, one by one, down every street. Hers was first.",
+   "start": 2.949,
+   "end": 13.474,
+   "role": "normal"
+  },
+  {
+   "i": 2,
+   "who": "N",
+   "text": "I marked every sign on our map. Eleven names, and a hidden pattern. They were following a list. Rico, you fix these signs. Could someone hack them?",
+   "start": 13.674,
+   "end": 24.117,
+   "role": "normal"
+  },
+  {
+   "i": 3,
+   "who": "R",
+   "text": "No hacker. The wiring is too old. Mission one, take the control board to my shop. Mission two, trace the cable under the arcade.",
+   "start": 24.317,
+   "end": 33.36,
+   "role": "normal"
+  },
+  {
+   "i": 4,
+   "who": "N",
+   "text": "The cable led to the master sign on the clock tower. And Voss, the new owner, was waiting. He said the list had to be shut down by midnight, or the whole grid would overload.",
+   "start": 33.56,
+   "end": 44.346,
+   "role": "dialogue"
+  },
+  {
+   "i": 5,
+   "who": "R",
+   "text": "I found the old painter's notebook. Every name was someone who kept the city lit, and was never thanked.",
+   "start": 44.546,
+   "end": 50.921,
+   "role": "normal"
+  },
+  {
+   "i": 6,
+   "who": "N",
+   "text": "Here is the twist. The list was a memorial program. Selling the shop had started it, and Voss had cut the wrong cable and made it unstoppable.",
+   "start": 51.121,
+   "end": 60.338,
+   "role": "normal"
+  },
+  {
+   "i": 7,
+   "who": "R",
+   "text": "Ten minutes to midnight, we climbed the tower. Nova held the cable.",
+   "start": 60.538,
+   "end": 65.086,
+   "role": "normal"
+  },
+  {
+   "i": 8,
+   "who": "N",
+   "text": "Rico rerouted the power. Voss finally helped.",
+   "start": 65.286,
+   "end": 68.941,
+   "role": "normal"
+  },
+  {
+   "i": 9,
+   "who": "R",
+   "text": "The last sign lit up slowly. Thank you for keeping the light on.",
+   "start": 69.141,
+   "end": 73.841,
+   "role": "ending"
+  },
+  {
+   "i": 10,
+   "who": "N",
+   "text": "The city glowed till morning, and the shop stayed open.",
+   "start": 74.041,
+   "end": 77.62,
+   "role": "ending"
+  }
+ ],
+ "words": [
+  {
+   "text": "Every",
+   "start": 0.325,
+   "end": 0.625,
+   "line": 0
+  },
+  {
+   "text": "neon",
+   "start": 0.625,
+   "end": 0.988,
+   "line": 0
+  },
+  {
+   "text": "sign",
+   "start": 0.988,
+   "end": 1.35,
+   "line": 0
+  },
+  {
+   "text": "spelled",
+   "start": 1.35,
+   "end": 1.663,
+   "line": 0
+  },
+  {
+   "text": "her",
+   "start": 1.663,
+   "end": 1.775,
+   "line": 0
+  },
+  {
+   "text": "name",
+   "start": 1.775,
+   "end": 2.425,
+   "line": 0
+  },
+  {
+   "text": "Neon",
+   "start": 3.224,
+   "end": 3.574,
+   "line": 1
+  },
+  {
+   "text": "Vesper",
+   "start": 3.574,
+   "end": 3.974,
+   "line": 1
+  },
+  {
+   "text": "midnight",
+   "start": 4.024,
+   "end": 4.799,
+   "line": 1
+  },
+  {
+   "text": "Nova",
+   "start": 5.132,
+   "end": 5.457,
+   "line": 1
+  },
+  {
+   "text": "delivered",
+   "start": 5.457,
+   "end": 5.907,
+   "line": 1
+  },
+  {
+   "text": "packages",
+   "start": 5.907,
+   "end": 6.482,
+   "line": 1
+  },
+  {
+   "text": "all",
+   "start": 6.482,
+   "end": 6.682,
+   "line": 1
+  },
+  {
+   "text": "night",
+   "start": 6.682,
+   "end": 7.232,
+   "line": 1
+  },
+  {
+   "text": "and",
+   "start": 7.332,
+   "end": 7.445,
+   "line": 1
+  },
+  {
+   "text": "then",
+   "start": 7.445,
+   "end": 7.57,
+   "line": 1
+  },
+  {
+   "text": "the",
+   "start": 7.57,
+   "end": 7.67,
+   "line": 1
+  },
+  {
+   "text": "signs",
+   "start": 7.67,
+   "end": 8.132,
+   "line": 1
+  },
+  {
+   "text": "began",
+   "start": 8.132,
+   "end": 8.457,
+   "line": 1
+  },
+  {
+   "text": "to",
+   "start": 8.457,
+   "end": 8.595,
+   "line": 1
+  },
+  {
+   "text": "flicker",
+   "start": 8.595,
+   "end": 9.432,
+   "line": 1
+  },
+  {
+   "text": "Names",
+   "start": 9.668,
+   "end": 9.968,
+   "line": 1
+  },
+  {
+   "text": "one",
+   "start": 10.018,
+   "end": 10.218,
+   "line": 1
+  },
+  {
+   "text": "by",
+   "start": 10.218,
+   "end": 10.393,
+   "line": 1
+  },
+  {
+   "text": "one",
+   "start": 10.393,
+   "end": 10.643,
+   "line": 1
+  },
+  {
+   "text": "down",
+   "start": 10.693,
+   "end": 10.943,
+   "line": 1
+  },
+  {
+   "text": "every",
+   "start": 10.943,
+   "end": 11.218,
+   "line": 1
+  },
+  {
+   "text": "street",
+   "start": 11.218,
+   "end": 11.968,
+   "line": 1
+  },
+  {
+   "text": "Hers",
+   "start": 12.216,
+   "end": 12.466,
+   "line": 1
+  },
+  {
+   "text": "was",
+   "start": 12.466,
+   "end": 12.704,
+   "line": 1
+  },
+  {
+   "text": "first",
+   "start": 12.704,
+   "end": 13.441,
+   "line": 1
+  },
+  {
+   "text": "I",
+   "start": 13.949,
+   "end": 14.099,
+   "line": 2
+  },
+  {
+   "text": "marked",
+   "start": 14.099,
+   "end": 14.437,
+   "line": 2
+  },
+  {
+   "text": "every",
+   "start": 14.437,
+   "end": 14.762,
+   "line": 2
+  },
+  {
+   "text": "sign",
+   "start": 14.762,
+   "end": 15.037,
+   "line": 2
+  },
+  {
+   "text": "on",
+   "start": 15.037,
+   "end": 15.137,
+   "line": 2
+  },
+  {
+   "text": "our",
+   "start": 15.137,
+   "end": 15.262,
+   "line": 2
+  },
+  {
+   "text": "map",
+   "start": 15.262,
+   "end": 15.774,
+   "line": 2
+  },
+  {
+   "text": "Eleven",
+   "start": 16.21,
+   "end": 16.585,
+   "line": 2
+  },
+  {
+   "text": "names",
+   "start": 16.585,
+   "end": 17.135,
+   "line": 2
+  },
+  {
+   "text": "and",
+   "start": 17.21,
+   "end": 17.322,
+   "line": 2
+  },
+  {
+   "text": "a",
+   "start": 17.322,
+   "end": 17.385,
+   "line": 2
+  },
+  {
+   "text": "hidden",
+   "start": 17.385,
+   "end": 17.66,
+   "line": 2
+  },
+  {
+   "text": "pattern",
+   "start": 17.66,
+   "end": 18.385,
+   "line": 2
+  },
+  {
+   "text": "They",
+   "start": 18.759,
+   "end": 18.846,
+   "line": 2
+  },
+  {
+   "text": "were",
+   "start": 18.846,
+   "end": 19.009,
+   "line": 2
+  },
+  {
+   "text": "following",
+   "start": 19.009,
+   "end": 19.459,
+   "line": 2
+  },
+  {
+   "text": "a",
+   "start": 19.459,
+   "end": 19.534,
+   "line": 2
+  },
+  {
+   "text": "list",
+   "start": 19.534,
+   "end": 20.134,
+   "line": 2
+  },
+  {
+   "text": "Rico",
+   "start": 20.614,
+   "end": 21.014,
+   "line": 2
+  },
+  {
+   "text": "you",
+   "start": 21.089,
+   "end": 21.214,
+   "line": 2
+  },
+  {
+   "text": "fix",
+   "start": 21.214,
+   "end": 21.451,
+   "line": 2
+  },
+  {
+   "text": "these",
+   "start": 21.451,
+   "end": 21.614,
+   "line": 2
+  },
+  {
+   "text": "signs",
+   "start": 21.614,
+   "end": 22.289,
+   "line": 2
+  },
+  {
+   "text": "Could",
+   "start": 22.73,
+   "end": 22.905,
+   "line": 2
+  },
+  {
+   "text": "someone",
+   "start": 22.905,
+   "end": 23.18,
+   "line": 2
+  },
+  {
+   "text": "hack",
+   "start": 23.18,
+   "end": 23.455,
+   "line": 2
+  },
+  {
+   "text": "them",
+   "start": 23.455,
+   "end": 23.955,
+   "line": 2
+  },
+  {
+   "text": "No",
+   "start": 24.592,
+   "end": 24.792,
+   "line": 3
+  },
+  {
+   "text": "hacker",
+   "start": 24.792,
+   "end": 25.592,
+   "line": 3
+  },
+  {
+   "text": "The",
+   "start": 25.935,
+   "end": 26.035,
+   "line": 3
+  },
+  {
+   "text": "wiring",
+   "start": 26.035,
+   "end": 26.435,
+   "line": 3
+  },
+  {
+   "text": "is",
+   "start": 26.435,
+   "end": 26.598,
+   "line": 3
+  },
+  {
+   "text": "too",
+   "start": 26.598,
+   "end": 26.81,
+   "line": 3
+  },
+  {
+   "text": "old",
+   "start": 26.81,
+   "end": 27.56,
+   "line": 3
+  },
+  {
+   "text": "Mission",
+   "start": 27.839,
+   "end": 28.164,
+   "line": 3
+  },
+  {
+   "text": "one",
+   "start": 28.164,
+   "end": 28.539,
+   "line": 3
+  },
+  {
+   "text": "take",
+   "start": 28.614,
+   "end": 28.852,
+   "line": 3
+  },
+  {
+   "text": "the",
+   "start": 28.852,
+   "end": 28.939,
+   "line": 3
+  },
+  {
+   "text": "control",
+   "start": 28.939,
+   "end": 29.339,
+   "line": 3
+  },
+  {
+   "text": "board",
+   "start": 29.339,
+   "end": 29.564,
+   "line": 3
+  },
+  {
+   "text": "to",
+   "start": 29.564,
+   "end": 29.652,
+   "line": 3
+  },
+  {
+   "text": "my",
+   "start": 29.652,
+   "end": 29.827,
+   "line": 3
+  },
+  {
+   "text": "shop",
+   "start": 29.827,
+   "end": 30.489,
+   "line": 3
+  },
+  {
+   "text": "Mission",
+   "start": 30.716,
+   "end": 31.053,
+   "line": 3
+  },
+  {
+   "text": "two",
+   "start": 31.053,
+   "end": 31.441,
+   "line": 3
+  },
+  {
+   "text": "trace",
+   "start": 31.541,
+   "end": 31.816,
+   "line": 3
+  },
+  {
+   "text": "the",
+   "start": 31.816,
+   "end": 31.916,
+   "line": 3
+  },
+  {
+   "text": "cable",
+   "start": 31.916,
+   "end": 32.253,
+   "line": 3
+  },
+  {
+   "text": "under",
+   "start": 32.253,
+   "end": 32.428,
+   "line": 3
+  },
+  {
+   "text": "the",
+   "start": 32.428,
+   "end": 32.541,
+   "line": 3
+  },
+  {
+   "text": "arcade",
+   "start": 32.541,
+   "end": 33.466,
+   "line": 3
+  },
+  {
+   "text": "The",
+   "start": 33.86,
+   "end": 33.96,
+   "line": 4
+  },
+  {
+   "text": "cable",
+   "start": 33.96,
+   "end": 34.36,
+   "line": 4
+  },
+  {
+   "text": "led",
+   "start": 34.36,
+   "end": 34.61,
+   "line": 4
+  },
+  {
+   "text": "to",
+   "start": 34.61,
+   "end": 34.697,
+   "line": 4
+  },
+  {
+   "text": "the",
+   "start": 34.697,
+   "end": 34.785,
+   "line": 4
+  },
+  {
+   "text": "master",
+   "start": 34.785,
+   "end": 35.222,
+   "line": 4
+  },
+  {
+   "text": "sign",
+   "start": 35.222,
+   "end": 35.61,
+   "line": 4
+  },
+  {
+   "text": "on",
+   "start": 35.61,
+   "end": 35.722,
+   "line": 4
+  },
+  {
+   "text": "the",
+   "start": 35.722,
+   "end": 35.81,
+   "line": 4
+  },
+  {
+   "text": "clock",
+   "start": 35.81,
+   "end": 36.11,
+   "line": 4
+  },
+  {
+   "text": "tower",
+   "start": 36.11,
+   "end": 36.81,
+   "line": 4
+  },
+  {
+   "text": "And",
+   "start": 37.153,
+   "end": 37.303,
+   "line": 4
+  },
+  {
+   "text": "Voss",
+   "start": 37.303,
+   "end": 37.803,
+   "line": 4
+  },
+  {
+   "text": "the",
+   "start": 37.878,
+   "end": 37.978,
+   "line": 4
+  },
+  {
+   "text": "new",
+   "start": 37.978,
+   "end": 38.153,
+   "line": 4
+  },
+  {
+   "text": "owner",
+   "start": 38.153,
+   "end": 38.453,
+   "line": 4
+  },
+  {
+   "text": "was",
+   "start": 38.49,
+   "end": 38.653,
+   "line": 4
+  },
+  {
+   "text": "waiting",
+   "start": 38.653,
+   "end": 39.353,
+   "line": 4
+  },
+  {
+   "text": "He",
+   "start": 39.729,
+   "end": 39.891,
+   "line": 4
+  },
+  {
+   "text": "said",
+   "start": 39.891,
+   "end": 40.116,
+   "line": 4
+  },
+  {
+   "text": "the",
+   "start": 40.116,
+   "end": 40.204,
+   "line": 4
+  },
+  {
+   "text": "list",
+   "start": 40.204,
+   "end": 40.554,
+   "line": 4
+  },
+  {
+   "text": "had",
+   "start": 40.554,
+   "end": 40.691,
+   "line": 4
+  },
+  {
+   "text": "to",
+   "start": 40.691,
+   "end": 40.766,
+   "line": 4
+  },
+  {
+   "text": "be",
+   "start": 40.766,
+   "end": 40.941,
+   "line": 4
+  },
+  {
+   "text": "shut",
+   "start": 40.941,
+   "end": 41.229,
+   "line": 4
+  },
+  {
+   "text": "down",
+   "start": 41.229,
+   "end": 41.479,
+   "line": 4
+  },
+  {
+   "text": "by",
+   "start": 41.479,
+   "end": 41.654,
+   "line": 4
+  },
+  {
+   "text": "midnight",
+   "start": 41.654,
+   "end": 42.404,
+   "line": 4
+  },
+  {
+   "text": "or",
+   "start": 42.541,
+   "end": 42.679,
+   "line": 4
+  },
+  {
+   "text": "the",
+   "start": 42.679,
+   "end": 42.779,
+   "line": 4
+  },
+  {
+   "text": "whole",
+   "start": 42.779,
+   "end": 43.029,
+   "line": 4
+  },
+  {
+   "text": "grid",
+   "start": 43.029,
+   "end": 43.291,
+   "line": 4
+  },
+  {
+   "text": "would",
+   "start": 43.291,
+   "end": 43.404,
+   "line": 4
+  },
+  {
+   "text": "overload",
+   "start": 43.404,
+   "end": 44.354,
+   "line": 4
+  },
+  {
+   "text": "I",
+   "start": 44.796,
+   "end": 44.921,
+   "line": 5
+  },
+  {
+   "text": "found",
+   "start": 44.921,
+   "end": 45.184,
+   "line": 5
+  },
+  {
+   "text": "the",
+   "start": 45.184,
+   "end": 45.296,
+   "line": 5
+  },
+  {
+   "text": "old",
+   "start": 45.296,
+   "end": 45.546,
+   "line": 5
+  },
+  {
+   "text": "painter's",
+   "start": 45.546,
+   "end": 46.021,
+   "line": 5
+  },
+  {
+   "text": "notebook",
+   "start": 46.021,
+   "end": 46.871,
+   "line": 5
+  },
+  {
+   "text": "Every",
+   "start": 47.195,
+   "end": 47.47,
+   "line": 5
+  },
+  {
+   "text": "name",
+   "start": 47.47,
+   "end": 47.795,
+   "line": 5
+  },
+  {
+   "text": "was",
+   "start": 47.795,
+   "end": 47.92,
+   "line": 5
+  },
+  {
+   "text": "someone",
+   "start": 47.92,
+   "end": 48.232,
+   "line": 5
+  },
+  {
+   "text": "who",
+   "start": 48.232,
+   "end": 48.37,
+   "line": 5
+  },
+  {
+   "text": "kept",
+   "start": 48.37,
+   "end": 48.607,
+   "line": 5
+  },
+  {
+   "text": "the",
+   "start": 48.607,
+   "end": 48.732,
+   "line": 5
+  },
+  {
+   "text": "city",
+   "start": 48.732,
+   "end": 49.02,
+   "line": 5
+  },
+  {
+   "text": "lit",
+   "start": 49.02,
+   "end": 49.495,
+   "line": 5
+  },
+  {
+   "text": "and",
+   "start": 49.595,
+   "end": 49.707,
+   "line": 5
+  },
+  {
+   "text": "was",
+   "start": 49.707,
+   "end": 49.87,
+   "line": 5
+  },
+  {
+   "text": "never",
+   "start": 49.87,
+   "end": 50.182,
+   "line": 5
+  },
+  {
+   "text": "thanked",
+   "start": 50.182,
+   "end": 51.02,
+   "line": 5
+  },
+  {
+   "text": "Here",
+   "start": 51.446,
+   "end": 51.671,
+   "line": 6
+  },
+  {
+   "text": "is",
+   "start": 51.671,
+   "end": 51.809,
+   "line": 6
+  },
+  {
+   "text": "the",
+   "start": 51.809,
+   "end": 51.896,
+   "line": 6
+  },
+  {
+   "text": "twist",
+   "start": 51.896,
+   "end": 52.596,
+   "line": 6
+  },
+  {
+   "text": "The",
+   "start": 53.026,
+   "end": 53.126,
+   "line": 6
+  },
+  {
+   "text": "list",
+   "start": 53.126,
+   "end": 53.551,
+   "line": 6
+  },
+  {
+   "text": "was",
+   "start": 53.551,
+   "end": 53.714,
+   "line": 6
+  },
+  {
+   "text": "a",
+   "start": 53.714,
+   "end": 53.776,
+   "line": 6
+  },
+  {
+   "text": "memorial",
+   "start": 53.776,
+   "end": 54.301,
+   "line": 6
+  },
+  {
+   "text": "program",
+   "start": 54.301,
+   "end": 55.051,
+   "line": 6
+  },
+  {
+   "text": "Selling",
+   "start": 55.475,
+   "end": 55.788,
+   "line": 6
+  },
+  {
+   "text": "the",
+   "start": 55.788,
+   "end": 55.888,
+   "line": 6
+  },
+  {
+   "text": "shop",
+   "start": 55.888,
+   "end": 56.138,
+   "line": 6
+  },
+  {
+   "text": "had",
+   "start": 56.138,
+   "end": 56.275,
+   "line": 6
+  },
+  {
+   "text": "started",
+   "start": 56.275,
+   "end": 56.675,
+   "line": 6
+  },
+  {
+   "text": "it",
+   "start": 56.675,
+   "end": 57.075,
+   "line": 6
+  },
+  {
+   "text": "and",
+   "start": 57.175,
+   "end": 57.313,
+   "line": 6
+  },
+  {
+   "text": "Voss",
+   "start": 57.313,
+   "end": 57.663,
+   "line": 6
+  },
+  {
+   "text": "had",
+   "start": 57.663,
+   "end": 57.8,
+   "line": 6
+  },
+  {
+   "text": "cut",
+   "start": 57.8,
+   "end": 57.988,
+   "line": 6
+  },
+  {
+   "text": "the",
+   "start": 57.988,
+   "end": 58.1,
+   "line": 6
+  },
+  {
+   "text": "wrong",
+   "start": 58.1,
+   "end": 58.425,
+   "line": 6
+  },
+  {
+   "text": "cable",
+   "start": 58.425,
+   "end": 58.988,
+   "line": 6
+  },
+  {
+   "text": "and",
+   "start": 58.988,
+   "end": 59.125,
+   "line": 6
+  },
+  {
+   "text": "made",
+   "start": 59.125,
+   "end": 59.313,
+   "line": 6
+  },
+  {
+   "text": "it",
+   "start": 59.313,
+   "end": 59.388,
+   "line": 6
+  },
+  {
+   "text": "unstoppable",
+   "start": 59.388,
+   "end": 60.35,
+   "line": 6
+  },
+  {
+   "text": "Ten",
+   "start": 60.788,
+   "end": 60.976,
+   "line": 7
+  },
+  {
+   "text": "minutes",
+   "start": 60.976,
+   "end": 61.288,
+   "line": 7
+  },
+  {
+   "text": "to",
+   "start": 61.288,
+   "end": 61.388,
+   "line": 7
+  },
+  {
+   "text": "midnight",
+   "start": 61.388,
+   "end": 61.913,
+   "line": 7
+  },
+  {
+   "text": "we",
+   "start": 61.988,
+   "end": 62.138,
+   "line": 7
+  },
+  {
+   "text": "climbed",
+   "start": 62.138,
+   "end": 62.451,
+   "line": 7
+  },
+  {
+   "text": "the",
+   "start": 62.451,
+   "end": 62.551,
+   "line": 7
+  },
+  {
+   "text": "tower",
+   "start": 62.551,
+   "end": 63.388,
+   "line": 7
+  },
+  {
+   "text": "Nova",
+   "start": 63.677,
+   "end": 64.027,
+   "line": 7
+  },
+  {
+   "text": "held",
+   "start": 64.027,
+   "end": 64.265,
+   "line": 7
+  },
+  {
+   "text": "the",
+   "start": 64.265,
+   "end": 64.352,
+   "line": 7
+  },
+  {
+   "text": "cable",
+   "start": 64.352,
+   "end": 65.152,
+   "line": 7
+  },
+  {
+   "text": "Rico",
+   "start": 65.611,
+   "end": 66.011,
+   "line": 8
+  },
+  {
+   "text": "rerouted",
+   "start": 66.011,
+   "end": 66.423,
+   "line": 8
+  },
+  {
+   "text": "the",
+   "start": 66.423,
+   "end": 66.511,
+   "line": 8
+  },
+  {
+   "text": "power",
+   "start": 66.511,
+   "end": 67.186,
+   "line": 8
+  },
+  {
+   "text": "Voss",
+   "start": 67.625,
+   "end": 67.925,
+   "line": 8
+  },
+  {
+   "text": "finally",
+   "start": 67.925,
+   "end": 68.275,
+   "line": 8
+  },
+  {
+   "text": "helped",
+   "start": 68.275,
+   "end": 68.875,
+   "line": 8
+  },
+  {
+   "text": "The",
+   "start": 69.416,
+   "end": 69.516,
+   "line": 9
+  },
+  {
+   "text": "last",
+   "start": 69.516,
+   "end": 69.816,
+   "line": 9
+  },
+  {
+   "text": "sign",
+   "start": 69.816,
+   "end": 70.141,
+   "line": 9
+  },
+  {
+   "text": "lit",
+   "start": 70.141,
+   "end": 70.279,
+   "line": 9
+  },
+  {
+   "text": "up",
+   "start": 70.279,
+   "end": 70.454,
+   "line": 9
+  },
+  {
+   "text": "slowly",
+   "start": 70.454,
+   "end": 71.391,
+   "line": 9
+  },
+  {
+   "text": "Thank",
+   "start": 71.755,
+   "end": 72.03,
+   "line": 9
+  },
+  {
+   "text": "you",
+   "start": 72.03,
+   "end": 72.18,
+   "line": 9
+  },
+  {
+   "text": "for",
+   "start": 72.18,
+   "end": 72.305,
+   "line": 9
+  },
+  {
+   "text": "keeping",
+   "start": 72.305,
+   "end": 72.643,
+   "line": 9
+  },
+  {
+   "text": "the",
+   "start": 72.643,
+   "end": 72.755,
+   "line": 9
+  },
+  {
+   "text": "light",
+   "start": 72.755,
+   "end": 73.08,
+   "line": 9
+  },
+  {
+   "text": "on",
+   "start": 73.08,
+   "end": 73.83,
+   "line": 9
+  },
+  {
+   "text": "The",
+   "start": 74.341,
+   "end": 74.453,
+   "line": 10
+  },
+  {
+   "text": "city",
+   "start": 74.453,
+   "end": 74.766,
+   "line": 10
+  },
+  {
+   "text": "glowed",
+   "start": 74.766,
+   "end": 75.141,
+   "line": 10
+  },
+  {
+   "text": "till",
+   "start": 75.141,
+   "end": 75.291,
+   "line": 10
+  },
+  {
+   "text": "morning",
+   "start": 75.291,
+   "end": 75.916,
+   "line": 10
+  },
+  {
+   "text": "and",
+   "start": 76.016,
+   "end": 76.129,
+   "line": 10
+  },
+  {
+   "text": "the",
+   "start": 76.129,
+   "end": 76.228,
+   "line": 10
+  },
+  {
+   "text": "shop",
+   "start": 76.228,
+   "end": 76.541,
+   "line": 10
+  },
+  {
+   "text": "stayed",
+   "start": 76.541,
+   "end": 76.841,
+   "line": 10
+  },
+  {
+   "text": "open",
+   "start": 76.841,
+   "end": 77.516,
+   "line": 10
+  }
+ ]
+}
