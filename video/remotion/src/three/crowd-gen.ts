@@ -6,14 +6,20 @@ export type Npc = {
   skin: string; hair: string; style: 0 | 1 | 2; shirt: string; pants: string; boots: string; hat: string | null; pack: boolean;
   partner: number; door: [number, number]; reactDelay: number; face: 'neutral' | 'worry';
 };
-export type CrowdCfg = { n: number; seed: string; event?: number; area: { xs: [number, number]; zs: [number, number] }; panic?: boolean; mix?: Partial<Record<NpcKind, number>> };
+export type CrowdCfg = { n: number; seed: string; event?: number; area: { xs: [number, number]; zs: [number, number] }; theme?: 'beach' | 'neon' | 'bayou' | 'harbor'; panic?: boolean; mix?: Partial<Record<NpcKind, number>> };
 const SKIN = ['#f1c9a5', '#e6ac88', '#d29a72', '#b9825c', '#9a6a48', '#7a4e34', '#f4d8bc'];
 const HAIR = ['#14100e', '#2a1c14', '#4a2a1c', '#6a3a1c', '#a8782a', '#c8a050', '#8a2a1a', '#3a3a44'];
 const SHIRT = ['#c0392b', '#2f6a8a', '#d8a82a', '#4a8a5a', '#8a4aa0', '#d8d0c0', '#e07a30', '#2a2a30', '#5a7ab8', '#a83a6a', '#6a8a30', '#e8e8e8'];
 const PANTS = ['#2a3446', '#3a3a3e', '#4a3a2a', '#2a4a4a', '#5a5a64', '#1e1e24', '#4a2a2a'];
+const TH: Record<string, { shirt: string[]; pants: string[]; hat: number }> = {
+  beach: { shirt: ['#ff6a8a', '#18b8c8', '#ffd23a', '#7ae05a', '#ff8a2a', '#f4f0e0', '#c05af0'], pants: ['#f4f0e0', '#2a9ab8', '#e8dcc0', '#ff9a6a'], hat: 0.5 },
+  neon: { shirt: ['#ff2ad0', '#18e8ff', '#7a5aff', '#2a2a30', '#ffe83a', '#ff5a2a', '#101018'], pants: ['#1e1e30', '#2a2a46', '#101018', '#4a2a5a'], hat: 0.3 },
+  bayou: { shirt: ['#e8d878', '#6a7a3a', '#a8782a', '#d8d0c0', '#4a6a5a', '#8a3a2a'], pants: ['#4a4a30', '#3a3a2e', '#5a4a30', '#2a3a3a'], hat: 0.55 },
+  harbor: { shirt: ['#e8884a', '#3a6a8a', '#f4f0e0', '#d84a3a', '#2f4a6a', '#e8c34a'], pants: ['#e8dcc0', '#2a3446', '#5a5a64', '#c8b898'], hat: 0.4 },
+};
 export function makeCrowd(cfg: CrowdCfg, doors: [number, number][]): Npc[] {
   const r = rngOf('crowd' + cfg.seed); const out: Npc[] = []; const mix = { walk: 0.34, talk: 0.28, stand: 0.14, kid: 0.14, sit: 0.04, late: 0.06, ...(cfg.mix ?? {}) } as Record<NpcKind, number>;
-  const pick = <T,>(a: T[]) => a[Math.floor(r() * a.length)];
+  const pick = <T,>(a: T[]) => a[Math.floor(r() * a.length)]; const th = cfg.theme ? TH[cfg.theme] : null;
   const kinds: NpcKind[] = []; for (const k of Object.keys(mix) as NpcKind[]) for (let i = 0; i < Math.round(mix[k] * cfg.n); i++) kinds.push(k); while (kinds.length < cfg.n) kinds.push('walk'); kinds.length = cfg.n;
   const [x0, x1] = cfg.area.xs, [z0, z1] = cfg.area.zs;
   for (let i = 0; i < cfg.n; i++) {
@@ -23,7 +29,7 @@ export function makeCrowd(cfg: CrowdCfg, doors: [number, number][]): Npc[] {
     let best: [number, number] = doors[0] ?? [x, z], bd = 1e9; for (const d of doors) { const dd = Math.hypot(d[0] - (cfg.area.xs[0] * 0 + x), d[1] - z); if (dd < bd) { bd = dd; best = d; } }
     const len = 14 + r() * 40; const dir = r() < 0.5 ? -1 : 1;
     out.push({ id: i, kind, x, z, to: [x + (kind === 'walk' || kind === 'kid' || kind === 'late' ? 0 : 0), z + dir * len], speed: kind === 'kid' ? 5 + r() * 3 : kind === 'late' ? 7 : 2.4 + r() * 1.6, phase: r() * 20, scale: sc,
-      skin: pick(SKIN), hair: pick(HAIR), style, shirt: pick(SHIRT), pants: pick(PANTS), boots: pick(['#3a2a22', '#1e1a1a', '#5a3a28', '#e8e0d0']), hat: r() < 0.22 ? pick(SHIRT) : null, pack: r() < 0.28,
+      skin: pick(SKIN), hair: pick(HAIR), style, shirt: pick(th ? th.shirt : SHIRT), pants: pick(th ? th.pants : PANTS), boots: pick(['#3a2a22', '#1e1a1a', '#5a3a28', '#e8e0d0']), hat: r() < (th ? th.hat : 0.22) ? pick(th ? th.shirt : SHIRT) : null, pack: r() < 0.28,
       partner: -1, door: best, reactDelay: r() * 1.0, face: 'neutral' });
   }
   // pair up talkers

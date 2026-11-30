@@ -21,8 +21,10 @@ export const Sky: React.FC<{ top?: string; mid?: string; horizon?: string }> = (
   return <mesh geometry={geo}><meshBasicMaterial vertexColors side={THREE.BackSide} fog={false} depthWrite={false} /></mesh>;
 };
 
+export const NO_ROOTS = true;
 // ---------- chunky black roots: chain of tapered spheres along a spline ----------
 export const Root: React.FC<{ pts: V3[]; r0: number; r1: number }> = ({ pts, r0, r1 }) => {
+  if (NO_ROOTS) return null; // user rule: no black roots/cables anywhere
   const ref = useRef<THREE.InstancedMesh>(null);
   const n = useMemo(() => { const c = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))); return Math.max(20, Math.ceil(c.getLength() / (Math.min(r0, r1) * 0.45))); }, [pts, r0, r1]);
   useLayoutEffect(() => {
@@ -39,6 +41,7 @@ export const Root: React.FC<{ pts: V3[]; r0: number; r1: number }> = ({ pts, r0,
 
 // ---------- drifting particles (large soft dots at many depths) ----------
 export const Particles: React.FC<{ frame: number; n?: number; center?: V3; spread?: V3; seed?: string }> = ({ frame, n = 260, center = [0, 14, -30], spread = [50, 30, 80], seed = 'pt' }) => {
+  if (NO_ROOTS) return null; // user rule: no floating white particles
   const ref = useRef<THREE.InstancedMesh>(null);
   useLayoutEffect(() => {
     const m = new THREE.Matrix4(); const q = new THREE.Quaternion();

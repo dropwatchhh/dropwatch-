@@ -2,11 +2,13 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
+export const NO_ROOTS_TOWN = true; // user rule: no black roots / hanging cables
 export type V3 = [number, number, number];
 export type TownCfg = {
   id: string; layout: 'mainStreet' | 'crossroads' | 'ring' | 'culdesac'; landmark: 'radioTower' | 'clockTower' | 'waterTower' | 'church';
   walls: string[]; trim: string; roof: string; roofStyle: 'flat' | 'gable'; glow: string; shopGlass: string; asphalt: string; pave: string; yard: string;
   sky: [string, string, string]; fog: [string, number]; weather: 'ash' | 'snow' | 'rain' | 'fireflies' | 'dust'; ambience: 'wind' | 'rain' | 'snow' | 'ash' | 'night' | 'hum';
+  palms?: number; water?: 'bay' | 'swamp'; neon?: boolean; trunk?: string;
   key: string; keyI: number; hemi: [string, string, number]; mirrored?: boolean; lampsOn: boolean; shops: number; treeRing: boolean;
   /** local frames: spec coordinates are relative to these anchors */
   anchors: { street: [number, number, number]; landmark: [number, number, number]; woods: [number, number, number] };
@@ -57,10 +59,25 @@ function sash(B: Builder, fr: Fr, x: number, y: number, o: { lit: boolean; cfg: 
   if (o.shutters) for (const sg of [-1, 1]) B.addF(fr, [x + sg * (w / 2 + 1.35), y, -0.1], [1.2, h + 0.4, 0.3], '#3a4a5a');
   if (o.box) { B.addF(fr, [x, y - h / 2 - 0.9, 0.5], [w + 0.4, 0.8, 0.9], '#5a3a2a'); plant(B, fr, [x - 0.8, y - h / 2 - 0.3, 0.5], 0.9); plant(B, fr, [x + 0.9, y - h / 2 - 0.3, 0.5], 0.8, '#4a2a3a'); }
 }
+
+function palm(B: Builder, x: number, z: number, h: number, rnd: () => number) {
+  const lean = (rnd() - 0.5) * 2.4; const segs = 6;
+  for (let i = 0; i < segs; i++) { const t = i / segs; B.add([x + lean * t * t * 2, (h / segs) * (i + 0.5), z], [1.3 - t * 0.5, h / segs + 0.15, 1.3 - t * 0.5], i % 2 ? '#9a7a56' : '#8a6a48', 'solid'); }
+  const tx = x + lean * 2, ty = h;
+  for (let i = 0; i < 8; i++) { const ry = (i / 8) * Math.PI * 2 + rnd() * 0.3; const L = 7.5 + rnd() * 2; B.add([tx + Math.sin(ry) * L * 0.42, ty - L * 0.2 + 0.4, z + Math.cos(ry) * L * 0.42], [1.8, 0.22, L], i % 2 ? '#2f8c3c' : '#3da048', 'solid', ry, 0.5); }
+  B.add([tx, ty - 0.4, z], [1.1, 1.1, 1.1], '#5a3a22');
+}
+function neonSign(B: Builder, fr: Fr, w: number, h: number, rnd: () => number) {
+  const cols = ['#ff2ad0', '#18e8ff', '#ffe83a', '#ff5a2a', '#7a5aff']; const c = cols[Math.floor(rnd() * cols.length)], c2 = cols[Math.floor(rnd() * cols.length)];
+  B.addF(fr, [0, h - 3.2, 0.7], [w * 0.8, 0.6, 0.4], c, 'glass');                                   // fascia tube
+  B.addF(fr, [-w / 2 + 0.2, 8, 1.4], [0.5, 5.5, 2.4], c2, 'glass'); B.addF(fr, [-w / 2 + 0.2, 8, 1.4], [0.7, 5.9, 0.4], '#1a1620', 'solid');   // blade sign
+  B.addF(fr, [0, 2.4, 0.5], [w * 0.5, 0.3, 0.3], c2, 'glass');                                        // window tube
+}
 function house(B: Builder, fr: Fr, o: { w: number; h: number; d: number; kind: 'porch' | 'flat' | 'shop'; wall: string; cfg: TownCfg; rnd: () => number; lit: number; fence: boolean }) {
   const { w, h, d, kind, wall, cfg, rnd } = o; const T = cfg.trim;
   B.addF(fr, [0, h / 2, -0.4 - d / 2], [w, h, d], wall, 'wall', 0, 0, 8);
-  B.addF(fr, [0, 0.9, -0.1], [w + 0.3, 1.8, 1], '#5a3a34');                                                            // plinth
+  B.addF(fr, [0, 0.9, -0.1], [w + 0.3, 1.8, 1], '#5a3a34');
+  if (cfg.neon && kind !== 'porch') neonSign(B, fr, w, h, rnd);                                                            // plinth
   // brick base course on the ground floor of some houses
   if (rnd() < 0.5) B.addF(fr, [0, 4.2, -0.05], [w + 0.1, 8.4, 0.6], '#8a5446');
   B.addF(fr, [0, h + 0.2, -0.2], [w + 1.2, 0.9, 1.6], T); B.addF(fr, [0, h - 1.2, 0.1], [w + 1.2, 0.5, 0.5], T);
@@ -156,7 +173,7 @@ function tubeGeo(pts: V3[], r0: number, r1: number, seg = 40, radial = 8) {
     for (let j = 0; j < cnt; j++) { const id = i * cnt + j; pos.setXYZ(id, c.x + (pos.getX(id) - c.x) * r, c.y + (pos.getY(id) - c.y) * r, c.z + (pos.getZ(id) - c.z) * r); } }
   g.computeVertexNormals(); return g;
 }
-function root(B: Builder, pts: V3[], r0: number, r1: number, seg = 44) { B.extra.push({ geo: tubeGeo(pts, r0, r1, seg), c: '#0a0507', k: 'solid' }); }
+function root(B: Builder, pts: V3[], r0: number, r1: number, seg = 44) { if (NO_ROOTS_TOWN) return; B.extra.push({ geo: tubeGeo(pts, r0, r1, seg), c: '#0a0507', k: 'solid' }); }
 /** street dressing + roots along one arm (local frame: z runs along the arm, houses at |x| ~ 25) */
 function dress(B: Builder, W: (lx: number, lz: number) => [number, number], yaw: number, len: number, start: number, cfg: TownCfg, rnd: () => number, kinds: { cars: number; roots: number; siren: boolean; poles: boolean }) {
   const F = (lx: number, lz: number): Fr => { const p = W(lx, lz); return { x: p[0], z: p[1], yaw }; };
@@ -168,10 +185,12 @@ function dress(B: Builder, W: (lx: number, lz: number) => [number, number], yaw:
       else if (r < kinds.cars + 0.16) bench(B, F(s * 14.2, z), [0, 0, 0]);
       else if (r < kinds.cars + 0.3) trash(B, F(s * 10.6, z), [0, 0, 0], rnd);
       else if (r < kinds.cars + 0.4) signpost(B, F(s * 9.8, z), [0, 0, 0], Math.floor(rnd() * 2), rnd);
+      else if (cfg.palms && r < kinds.cars + 0.52 && rnd() < cfg.palms) { const q = W(s * 16.8, z); palm(B, q[0], q[1], 17 + rnd() * 9, rnd); }
       else if (r < kinds.cars + 0.52) bush(B, F(s * 16.4, z), [0, 0, 0], 1.6 + rnd() * 1.2);
       if (rnd() < 0.5) debris(B, F(0, z - 4), rnd, 0);
     }
   }
+  if (cfg.palms) for (let z = start - 14; z > -len + 16; z -= 22) for (const sd of [-1, 1]) { if (rnd() < cfg.palms) { const q = W(sd * 16.6, z); palm(B, q[0], q[1], 17 + rnd() * 9, rnd); } }
   if (kinds.siren) for (let z = start - 30; z > -len + 20; z -= 80) { siren(B, F(-10.4, z), [0, 0, 0]); }
   if (kinds.poles) for (let z = start - 14; z > -len + 20; z -= 56) pole(B, F(17.6, z), [0, 0, 0]);
   // roots: thick ones climbing the facades, thin cables arching over the road, low ones creeping on the pavement
@@ -242,13 +261,30 @@ function forest(B: Builder, cfg: TownCfg) {
     if (cfg.layout === 'culdesac' && Math.abs(x) < 34 && z > -140) return true;
     return false;
   };
-  const tree = (x: number, z: number) => { if (blocked(x, z)) return; const h = 26 + r() * 22, w = 0.9 + r() * 0.9; cyl(B, x, 0, z, w * 1.25, w * 0.8, h, '#241210', 9); if (cfg.weather !== 'snow' && r() < 0.5) cyl(B, x, h * 0.55, z, 0.3, 0.12, h * 0.5, '#241210', 5); };
+  const leaf = cfg.walls.length ? (cfg.yard === '#2a4a2a' ? '#2c5a34' : '#3a6a3a') : '#3a6a3a';
+  const tree = (x: number, z: number) => { if (blocked(x, z)) return; if (cfg.palms && r() < cfg.palms) { palm(B, x, z, 17 + r() * 11, r); return; } const h = 22 + r() * 16, w = 0.9 + r() * 0.8; cyl(B, x, 0, z, w * 1.25, w * 0.8, h, cfg.trunk ?? '#5a3a28', 9); cyl(B, x, h * 0.7, z, 7 + r() * 3, 2, h * 0.5, leaf, 8); cyl(B, x, h * 0.5, z, 9 + r() * 3, 5, h * 0.3, leaf, 8); };
   for (let i = 0; i < 150; i++) { const a = r() * Math.PI * 2, rad = 14 + Math.pow(r(), 0.7) * 110; tree(W[0] + Math.cos(a) * rad, W[2] - 20 + Math.sin(a) * rad); }
   if (cfg.landmark === 'radioTower') for (let i = 0; i < 110; i++) { const a = r() * Math.PI * 2, rad = 26 + Math.pow(r(), 0.6) * 90; tree(L[0] + Math.cos(a) * rad, L[2] - 60 + Math.sin(a) * rad); }
   if (cfg.treeRing) for (let i = 0; i < 140; i++) { const a = (i / 140) * Math.PI * 2, rad = 330 + r() * 90; tree(Math.cos(a) * rad, -100 + Math.sin(a) * rad); }
 }
+
+function waters(B: Builder, cfg: TownCfg) {
+  if (!cfg.water) return; const r = rngOf(cfg.id + 'water');
+  if (cfg.water === 'bay') {
+    if (cfg.layout === 'ring') {
+      B.add([-300, 0.3, -120], [440, 0.5, 700], '#2a9ad8'); B.add([-300, 0.6, -120], [440, 0.1, 700], '#58c8f0', 'glass'); B.add([-73, 0.9, -60], [8, 1.2, 300], '#b89a78');
+    } else {
+      B.add([0, 0.3, -430], [1100, 0.5, 380], '#2a9ad8'); B.add([0, 0.62, -430], [1100, 0.1, 380], '#58c8f0', 'glass');
+      B.add([0, 0.9, -222], [60, 1.2, 8], '#b89a78'); B.add([0, 1.0, -262], [9, 0.7, 70], '#a8845e');
+      for (let k = 0; k < 8; k++) B.add([k % 2 ? 5 : -5, -0.5, -232 - k * 8], [0.8, 4, 0.8], '#6a4a32');
+      for (let i = 0; i < 9; i++) { const x = -150 + i * 38 + r() * 10, z = -270 - r() * 90; B.add([x, 1.2, z], [5, 1.6, 12], ['#f4f4f0', '#ffe8c8', '#c8e8ff'][i % 3]); B.add([x, 3.2, z - 1], [3.4, 2.4, 5], '#e8e8e4'); B.add([x, 6.5, z + 1], [0.4, 8, 0.4], '#8a8a90'); }
+    }
+  } else {
+    for (let i = 0; i < 26; i++) { const sx = r() < 0.5 ? -1 : 1; const x = sx * (42 + r() * 120), z = 40 - r() * 330; if (cfg.layout === 'culdesac' && Math.hypot(x, z + 190) < 70) continue; disc(B, x, z, 10 + r() * 22, '#2c5a42', 0.3, 0.4); if (r() < 0.6) disc(B, x + 2, z + 1, 6 + r() * 8, '#7ab85a', 0.62, 0.1); }
+  }
+}
 export function buildTown(cfg: TownCfg) {
-  const B = new Builder(); const rnd = rngOf(cfg.id); forest(B, cfg);
+  const B = new Builder(); const rnd = rngOf(cfg.id); forest(B, cfg); waters(B, cfg);
   const o = { shopRate: cfg.shops };
   const L = cfg.layout;
   if (L === 'mainStreet') {

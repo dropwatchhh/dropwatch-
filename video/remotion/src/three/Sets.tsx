@@ -25,7 +25,6 @@ export const Room: React.FC<{ kind: RoomKind; frame?: number }> = ({ kind, frame
       <Bx s={[34, 0.7, 0.5]} p={[0, 0.35, -16.6]} color="#2a2220" />
       {/* hanging bulb */}
       <mesh position={[0, 11, -2]}><sphereGeometry args={[0.55, 14, 10]} /><meshStandardMaterial color="#fff" emissive="#ffe6b8" emissiveIntensity={5 * flick} /></mesh>
-      <Bx s={[0.06, 3, 0.06]} p={[0, 12.5, -2]} color="#111" />
       <pointLight position={[0, 10.2, -2]} intensity={620 * flick} distance={55} color="#ffdcae" decay={2} castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.0006} />
       {kind === 'basement' && (<group>
         <mesh position={[-11, 5, -12]} castShadow><cylinderGeometry args={[2.6, 2.6, 10, 18]} /><meshStandardMaterial color="#3a3836" roughness={0.45} metalness={0.4} /></mesh>

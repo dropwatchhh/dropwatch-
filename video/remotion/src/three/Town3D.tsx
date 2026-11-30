@@ -25,7 +25,9 @@ const Inst: React.FC<{ n: number; fill: (m: THREE.Matrix4, i: number, c: THREE.C
   return <instancedMesh ref={ref} args={[undefined as any, undefined as any, n]} frustumCulled={false} castShadow receiveShadow>{geo}{mat ?? <meshStandardMaterial color={color} roughness={0.9} />}</instancedMesh>;
 };
 
+const WEATHER_OFF = true;
 const Weather: React.FC<{ kind: TownCfg['weather']; frame: number; center: [number, number, number] }> = ({ kind, frame, center }) => {
+  if (WEATHER_OFF) return null; // user rule: no floating white dots; rain pending user decision
   const ref = useRef<THREE.InstancedMesh>(null); const n = kind === 'rain' ? 240 : 150;
   useLayoutEffect(() => {
     const m = new THREE.Matrix4(); const q = new THREE.Quaternion(); const sp = kind === 'rain' ? [40, 30, 50] : [46, 26, 56];
@@ -60,7 +62,7 @@ export const TownScene: React.FC<{ cfg: TownCfg; frame: number; weatherCenter: [
       {built.solid && <mesh geometry={built.solid} castShadow receiveShadow><meshStandardMaterial vertexColors roughness={0.85} /></mesh>}
       {built.glass && <mesh geometry={built.glass}><meshBasicMaterial vertexColors /></mesh>}
       {/* landmark hill + red beacon */}
-      <mesh position={[L[0], -6, L[2] - 60]} scale={[90, 18, 70]} receiveShadow><sphereGeometry args={[1, 24, 12]} /><meshStandardMaterial color={cfg.yard} roughness={1} /></mesh>
+      {!(cfg.water === 'bay' && cfg.layout !== 'ring') && <mesh position={[L[0], -6, L[2] - 60]} scale={[90, 18, 70]} receiveShadow><sphereGeometry args={[1, 24, 12]} /><meshStandardMaterial color={cfg.yard} roughness={1} /></mesh>}
       {cfg.landmark === 'radioTower' && <mesh position={[L[0], 78, L[2] - 60]}><sphereGeometry args={[1.1, 12, 10]} /><meshStandardMaterial color="#ff2a1a" emissive="#ff1a0a" emissiveIntensity={frame % 30 < 15 ? 5 : 0.4} /></mesh>}
       {/* skyline ring so every direction ends in buildings/trees, never in empty ground */}
       <Inst n={70} deps={[cfg.id, 'sky']} color={cfg.fog[0]} geo={<boxGeometry args={[1, 1, 1]} />} fill={(m, i) => { const a = (i / 70) * Math.PI * 2, r = 420 + random(`sr${i}`) * 60; const w = 24 + random(`sw${i}`) * 40, h = 24 + random(`sh${i}`) * 60; m.compose(new THREE.Vector3(Math.cos(a) * r, h / 2, -100 + Math.sin(a) * r), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, a, 0)), new THREE.Vector3(w, h, w)); }} />

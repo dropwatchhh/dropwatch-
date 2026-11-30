@@ -40,7 +40,7 @@ const Placeholder: React.FC<{ shot: ShotP }> = ({ shot }) => {
         {skyline.map((b, i) => <rect key={i} x={b.x} y={1170 - b.h} width={b.w} height={b.h} fill="#120304" />)}
         {skyline.map((b, i) => i % 2 === 0 && <rect key={'w' + i} x={b.x + 18} y={1170 - b.h + 40} width={14} height={20} fill="#ff6a3a" opacity={0.5 + 0.4 * Math.sin(f / 9 + i)} />)}
       </svg>
-      <Roots seed={s} f={f} />
+      {/* roots removed by user rule */}
       {Array.from({ length: 34 }, (_, i) => (
         <div key={i} style={{ position: 'absolute', borderRadius: '50%', background: 'rgba(255,230,220,0.55)',
           width: 5 + random(`pw${s}${i}`) * 9, height: 5 + random(`pw${s}${i}`) * 9, left: `${random(`px${s}${i}`) * 100}%`,
