@@ -123,7 +123,8 @@ def frame_image(t):
             act = max(i for i, (a, b) in enumerate(c["times"]) if a <= t + 0.001) if t >= c["times"][0][0] else 0
             age = t - c["times"][act][0]
             pop = 1.0 + 0.22 * (1 - ease_out(age / 0.14)) if 0 <= age < 0.14 else 1.0
-            draw.draw_caption_words(v, c["words"], act, y=cy, size=104, pop=pop, max_w=W - 40)
+            cx = getattr(s, "CAPTION_X", W / 2)                   # optional per-story safe-zone settings (defaults = old behaviour)
+            draw.draw_caption_words(v, c["words"], act, x=cx, y=cy, size=104, pop=pop, max_w=getattr(s, "CAPTION_MAXW", W - 40))
             break
     img = v.out()
     for tc, hw in getattr(s, "WHIPS", []):
