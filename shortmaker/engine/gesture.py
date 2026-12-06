@@ -150,7 +150,58 @@ def g_guard(u, dur, x, y, k, **_):
     return p
 
 
-GESTURES = {"wave": g_wave, "point": g_point, "think": g_think, "facepalm": g_facepalm, "shrug": g_shrug, "hips": g_hips,
+def g_chop(u, dur, x, y, k, **_):
+    """knife hand chops on a board in front of him; other hand holds the food"""
+    p = {}
+    c = abs(math.sin(u * 9))
+    _hand(p, "R", x, y, k, x + 150 * k, y + (470 + 70 * (1 - c)) * k)
+    _hand(p, "L", x, y, k, x - 110 * k, y + 540 * k)
+    return p
+
+
+def g_heart(u, dur, x, y, k, side="L", **_):
+    """hand on heart (sincere), the other relaxed and open"""
+    p = {}
+    sg = -1 if side == "L" else 1
+    _hand(p, side, x, y, k, x + sg * 70 * k, y + 330 * k)
+    o = "R" if side == "L" else "L"
+    _hand(p, o, x, y, k, x - sg * 300 * k, y + 520 * k - 30 * k * math.sin(min(1.0, u / 0.5) * math.pi / 2))
+    return p
+
+
+def g_tug(u, dur, x, y, k, tx=None, ty=None, **_):
+    """both hands pull on a handle at (tx, ty), jerking back"""
+    p = {}
+    j = 30 * k * abs(math.sin(u * 10))
+    tx = x + 300 * k if tx is None else tx
+    ty = y + 420 * k if ty is None else ty
+    _hand(p, "R", x, y, k, tx - j, ty)
+    _hand(p, "L", x, y, k, tx - 60 * k - j, ty + 20 * k)
+    p["headdx"] = -4 * abs(math.sin(u * 10))
+    return p
+
+
+def g_shake(u, dur, x, y, k, **_):
+    """shaking a jar over a pot in front of him"""
+    p = {}
+    s_ = math.sin(u * 16)
+    _hand(p, "R", x, y, k, x + (180 + 25 * s_) * k, y + (380 + 30 * s_) * k)
+    _hand(p, "L", x, y, k, x - 150 * k, y + 520 * k)
+    return p
+
+
+def g_spray(u, dur, x, y, k, tx=None, ty=None, **_):
+    """two hands aim a hose/extinguisher at (tx, ty)"""
+    p = {}
+    tx = x + 500 * k if tx is None else tx
+    ty = y + 500 * k if ty is None else ty
+    w = 12 * k * math.sin(u * 25)
+    _hand(p, "R", x, y, k, x + 230 * k + w, y + 430 * k)
+    _hand(p, "L", x, y, k, x + 90 * k + w, y + 470 * k)
+    return p
+
+
+GESTURES = {"chop": g_chop, "heart": g_heart, "tug": g_tug, "shake": g_shake, "spray": g_spray,"wave": g_wave, "point": g_point, "think": g_think, "facepalm": g_facepalm, "shrug": g_shrug, "hips": g_hips,
             "fistpump": g_fistpump, "phone": g_phone, "flail": g_flail, "guard": g_guard}
 
 
