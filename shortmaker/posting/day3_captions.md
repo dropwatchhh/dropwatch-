@@ -1,4 +1,4 @@
-# Day 3: "The Tears" (DRAFT, not approved). Each platform has its own caption. AI label toggles OFF (owner decision 2026-12-06).
+# Day 3: "The Tears" (APPROVED by owner 2026-12-06). Each platform has its own caption. AI label toggles OFF (owner decision 2026-12-06).
 # No mention of any future look.
 
 ## YouTube Short
