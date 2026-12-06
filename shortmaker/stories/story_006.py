@@ -35,7 +35,7 @@ NARRATION = [
     N("e7", "Marlo goes easy on her. Dot does not go easy on Marlo.", gap=0.15, speed=1.2),
     N("e7b", "Dot has trained for sixty years. She jumps rope backwards. Blindfolded. Marlo stops trying to look cool.", gap=0.15, speed=1.2),
     N("e8", "Between rounds, the coach says, every fighter needs a walk out speech.", gap=0.15, speed=1.2),
-    N("e9", "The best man speech. He has not written a word. So he writes it on his towel.", gap=0.15, speed=1.2),
+    N("e9", "The best man speech. He has not written a word. So he writes it on his gym towel.", gap=0.15, speed=1.2),
     N("m1", "Priya, I would take a punch for you. I did. Today. Several.", gap=0.2, speed=1.1, voice_name="am_michael"),
     N("e10", "Dot reads it. She cries. Then she knocks him down.", gap=0.2, speed=1.2),
     N("e11", "Eight. Nine. Marlo gets up. Barely.", gap=0.15, speed=1.1),
