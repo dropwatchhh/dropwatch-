@@ -15,3 +15,7 @@ Captions carry an AI disclosure line, but that never replaces a platform's own l
 ## Decision
 Label all three (low cost: YouTube says disclosure does not limit audience or monetization). Buffer's pages document NO AI-label or visibility setting,
 so Buffer AUTOMATIC mode is not used on any platform. Use Buffer NOTIFY ME (finish in each app and switch the label on there), or each platform's own scheduler.
+
+## Owner decision, 2026-12-06
+AI label toggles OFF on YouTube, TikTok and Instagram (owner chose option A after being told Meta's rule covers
+"realistic-sounding audio" and Instagram may add a label or limit the post). Revisit if any platform flags a post.
