@@ -10,8 +10,8 @@ Comment A for SPICY CHILI or B for FANCY PASTA 👇 Most votes wins! And tell us
 #Shorts #animation #funny #cooking #storytime
 Settings: not made for kids; altered/synthetic content: No; visibility Public.
 
-## TikTok
-POV: you're cooking for 40 people and you've only ever made toast 🔥 A = spicy chili, B = fancy pasta 👇 #fyp #foryou #viral #animation #cookingfail #funny #storytime #relatable
+## TikTok (owner rule: exactly 5 hashtags)
+POV: you're cooking for 40 people and you've only ever made toast 🔥 A = spicy chili, B = fancy pasta 👇 #fyp #viral #animation #cookingfail #funny
 Settings: AI-generated content label OFF; visibility Everyone.
 
 ## Instagram Reel
