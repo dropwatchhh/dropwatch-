@@ -36,7 +36,7 @@ NARRATION = [
     N("f6", "Step one. Point to the sky. He points at the ceiling fan. It is a habit now.", gap=0.15, speed=1.2),
     N("f7", "Step two. The spin. One spin. Two spins. He is still spinning. He cannot stop.", gap=0.15, speed=1.2),
     N("f8", "Step three. The dip. You need a partner for the dip. He uses the mop. The mop is a better dancer.", gap=0.15, speed=1.2),
-    N("f10", "Then the downstairs neighbor knocks. With a broom. On the ceiling. Like a drum.", gap=0.15, speed=1.2),
+    N("f10", "Suddenly, the downstairs neighbor knocks. With a broom. On the ceiling. Like a drum.", gap=0.5, speed=1.2),
     N("f11", "Marlo does not stop. He dances to the knocking. It is actually a good beat.", gap=0.15, speed=1.2),
     N("f11b", "The knocking stops. Then it starts again. In rhythm. They are a band now.", gap=0.15, speed=1.2),
     N("m1", "Priya, I am going to dance at your wedding. I am. Probably.", gap=0.2, speed=1.05, voice_name="am_michael"),
