@@ -75,3 +75,7 @@ Work proceeds in user-approved stages. Do not start the next stage, install tool
 ## 10. Stage 2 status (backend foundation)
 
 Approved/used in Stage 2: FastAPI, uvicorn, httpx, pydantic-settings, SQLAlchemy 2, Alembic, psycopg, cryptography; dev: pytest, pytest-asyncio, respx, ruff, mypy, bandit, pip-audit. No third-party skills, Kalshi SDKs, or monitoring stack. Lockfile/hash pinning is still to do. Run from `backend/`: `ruff check . && mypy app && pytest -q && bandit -r app`. The Kalshi client is read-only by construction (no order methods); `trading_enabled` defaults to false and nothing reads it yet.
+
+## 11. Stage 3 status (read-only market data)
+
+Added `app/orderbook.py` (integer-cent book math: derived YES ask = 100 − best NO bid, spread, imbalance, microprice) and `app/ingest.py` (REST polling of KXBTC15M markets + order books into PostgreSQL; run with `python -m app.ingest` against the demo environment). Still read-only: no order code, no BTC price feed (data-source decision pending), no WebSocket yet. The orderbook payload shape is parsed strictly and must be verified against docs.kalshi.com with a real demo response before relying on it.
