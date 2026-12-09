@@ -1,3 +1,5 @@
+import os
+
 import discord
 from discord.ext import commands
 
@@ -16,4 +18,4 @@ async def on_ready():
 async def ping(interaction: discord.Interaction):
     await interaction.response.send_message("🏓 Dropwatch is online!")
 
-bot.run("YOUR_BOT_TOKEN")
+bot.run(os.environ["DISCORD_BOT_TOKEN"])

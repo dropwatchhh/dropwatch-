@@ -71,3 +71,7 @@ If a check failed or was skipped, say so plainly. Don't claim success from code 
 ## 9. Stage discipline
 
 Work proceeds in user-approved stages. Do not start the next stage, install tools, add dependencies, or touch application code outside the current stage's scope. Stage 1 ends with the research report and a wait for approval.
+
+## 10. Stage 2 status (backend foundation)
+
+Approved/used in Stage 2: FastAPI, uvicorn, httpx, pydantic-settings, SQLAlchemy 2, Alembic, psycopg, cryptography; dev: pytest, pytest-asyncio, respx, ruff, mypy, bandit, pip-audit. No third-party skills, Kalshi SDKs, or monitoring stack. Lockfile/hash pinning is still to do. Run from `backend/`: `ruff check . && mypy app && pytest -q && bandit -r app`. The Kalshi client is read-only by construction (no order methods); `trading_enabled` defaults to false and nothing reads it yet.
